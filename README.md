@@ -62,6 +62,8 @@ Godot 4.7 đang để ở `D:\Source\.godot-validate\`. Đồng bộ dữ liệu
 ```powershell
 node D:\Source\AnPhong\server\tools\export-gamedata.js
 node D:\Source\AnPhong-App\tools\export\split_gamedata.js
+node D:\Source\AnPhong-App\tools\export\export_calc.js          # hằng số tính chỉ số + bảng cân bằng (BALANCE) -> data/calc.json
+node D:\Source\AnPhong-App\tools\export\export_quests.js        # nhiệm vụ + Ấn thức tỉnh -> data/quests/*.json
 powershell -ExecutionPolicy Bypass -File D:\Source\AnPhong-App\tools\sync\sync_maps.ps1
 powershell -ExecutionPolicy Bypass -File D:\Source\AnPhong-App\tools\sync\sync_assets.ps1
 ```

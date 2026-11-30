@@ -227,22 +227,20 @@ func summon_stats(id: String) -> Dictionary:
 		if b.has("def"): st["def"] = roundf(float(st["def"]) + float(b["def"]))
 	return st
 
-## Chỉ số một bóng ma (shadowStats): đường cong quái theo cấp của bóng.
+## Chỉ số một bóng ma (shadowStats): tỉ lệ cố định của người chơi chuẩn cùng cấp bóng (xem Formulas.shadow_stats).
 func shadow_stats(soul: Dictionary) -> Dictionary:
 	var mons: Dictionary = Game._as_dict(Data.calc.get("FUSION_MON", {}))
 	var mon: Dictionary = Game._as_dict(mons.get(str(soul.get("monster", "")), {}))
-	var curve: Array = Data.calc.get("MON_CURVE", [])
-	if mon.is_empty() or curve.is_empty(): return {}
+	if mon.is_empty(): return {}
 	var sstats: Dictionary = Game._as_dict(soul.get("stats", {}))
 	var lv := 1
 	if soul.get("lv", null) != null: lv = maxi(1, int(floorf(float(soul["lv"]))))
 	else: lv = maxi(1, int(sstats.get("level", 1)))
-	var base: Array = curve[clampi(int(mon.get("level", 1)) - 1, 0, curve.size() - 1)]
-	var now_c: Array = curve[clampi(lv - 1, 0, curve.size() - 1)]
-	return {"atk": float(mon.get("atk", 0)) * (float(now_c[1]) / float(base[1])), "level": lv}
+	return Formulas.shadow_stats(mon, lv)
 
 # ------------------------------------------------------------------ Tấn công
 func _attack(u: Dictionary, state: Dictionary, target: Node2D, dx: float, now: int) -> void:
+	if Socket.combat >= 2: return   # server mô phỏng đòn của thú / linh thú / bóng ma; client chỉ vẽ
 	var kind := str(u["kind"])
 	var id := str(u["id"])
 	var node: Node2D = u["node"]

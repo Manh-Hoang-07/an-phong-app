@@ -65,14 +65,14 @@ func _dict_values(d: Dictionary) -> Array:
 func build_teleport() -> Control:
 	var vb := _vb()
 	var pl := p()
-	vb.add_child(T.label("Chọn Tân Đô đã từng tới. Phí 300 xu/lượt, về Hiệp Hội miễn phí. Bạn có %s xu." % W.fmt_num(int(pl.get("gold", 0))), T.FS_S, T.C_MUTED))
+	vb.add_child(T.label("Chọn Tân Đô đã từng tới. Phí %s xu/lượt (tăng theo cấp), về Hiệp Hội miễn phí. Bạn có %s xu." % [W.fmt_num(Formulas.teleport_cost(int(pl.get("level", 1)))), W.fmt_num(int(pl.get("gold", 0)))], T.FS_S, T.C_MUTED))
 	var any := false
 	for mid in pl.get("villages", []):
 		var sid := str(mid)
 		if sid == str(pl.get("map", "")): continue
 		if not (Data.MAPS.get(sid, {}) as Dictionary).get("village", false): continue
 		any = true
-		var fee := 0 if sid == str(Data.raw.get("CONSTANTS", {}).get("START_MAP", "lang")) else 300
+		var fee := 0 if sid == str(Data.raw.get("CONSTANTS", {}).get("START_MAP", "lang")) else Formulas.teleport_cost(int(pl.get("level", 1)))
 		var enough := int(pl.get("gold", 0)) >= fee
 		var h := W.list_row(null, W.map_name(sid), "Tân Đô · " + ("miễn phí" if fee == 0 else "%s xu" % W.fmt_num(fee)))
 		var go := W.action_button("Đi", func(): act("teleport", {"to": sid, "hp": Game.hp, "mp": Game.mp}), not enough)

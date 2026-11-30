@@ -95,14 +95,10 @@ func build_mount() -> Control:
 		vb.add_child(W.card_row(card))
 	return vb
 
-## Chỉ số thú đồng hành: cố định theo loài + cộng trang bị thú (khớp companionStats của web).
+## Chỉ số thú đồng hành: đường cong thú theo cấp chủ × hệ số loài + trang bị thú (khớp companionStats của web).
 func _companion_stats(pl: Dictionary, mid: String) -> Dictionary:
-	var m := Data.mount(mid)
-	var s: Dictionary = m.get("stats", {}) if typeof(m.get("stats", {})) == TYPE_DICTIONARY else m
-	var st := {
-		"maxHp": int(s.get("hp", 1000)), "maxMp": int(s.get("mp", 60)), "maxSta": int(s.get("sta", 100)),
-		"atk": float(s.get("atk", 100)), "def": float(s.get("def", 100)),
-	}
+	var b0 := Formulas.companion_base(mid, int(pl.get("level", 1)))
+	var st := {"maxHp": int(b0["maxHp"]), "maxMp": int(b0["maxMp"]), "maxSta": int(b0["maxSta"]), "atk": float(b0["atk"]), "def": float(b0["def"])}
 	var gear: Dictionary = pl.get("petGear", {}) if typeof(pl.get("petGear", {})) == TYPE_DICTIONARY else {}
 	var gm: Dictionary = gear.get(mid, {}) if typeof(gear.get(mid, null)) == TYPE_DICTIONARY else {}
 	var table: Dictionary = Data.calc.get("PET_GEAR", {})

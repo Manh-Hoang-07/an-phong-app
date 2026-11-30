@@ -86,6 +86,7 @@ func _weapon() -> Dictionary:
 	return w.combat._weapon()
 
 func _share_to_companions(dmg: int) -> void:
+	if Socket.combat >= 2: return   # thú gánh sát thương do server tính
 	w.pets._share_to_companions(dmg)
 
 func _pets_tick(now: int) -> void:
@@ -108,6 +109,7 @@ func _carry(key: String, amount: float) -> int:
 
 ## `mult`: hệ số của đòn (giậm đất 1.5, chiêu trùm theo style); `enrage_scale`: đòn lao thường nhân thêm 1.25 khi quái phẫn nộ.
 func _hurt_player(m: Node2D, mult: float = 1.0, enrage_scale: bool = true) -> void:
+	if Socket.combat >= 2: return   # server tính trúng / sát thương và gửi php (xem on_server_msg)
 	var now := Time.get_ticks_msec()
 	if now < _invuln_until or _dead: return
 	var fx: Dictionary = Game.special_fx()
@@ -192,6 +194,7 @@ func _hurt_player(m: Node2D, mult: float = 1.0, enrage_scale: bool = true) -> vo
 
 ## Hết 5 giây Hộ Mệnh mà máu vẫn <= 0 thì gục (gọi mỗi giây từ _regen).
 func _laststand_tick(now: int) -> void:
+	if Socket.combat >= 2: return   # gục hay không do server quyết định (pdie)
 	if _laststand_until > 0 and now >= _laststand_until:
 		_laststand_until = 0
 		if Game.hp <= 0 and not _dead: _die()
@@ -202,6 +205,9 @@ func _regen(delta: float) -> void:
 	if _regen_acc < 1.0: return
 	_regen_acc = 0.0
 	var now := Time.get_ticks_msec()
+	if Socket.combat >= 2:   # hồi máu / MP / thú do server (cstate.js, assist.js), gửi qua ps / ast
+		_fusion_expire_tick()
+		return
 	_laststand_tick(now)
 	_pets_tick(now)
 	_fusion_expire_tick()
@@ -246,6 +252,87 @@ func _on_my_kill() -> void:
 	if mp_gain > 0 and Game.mp < mxm: Game.mp = mini(mxm, Game.mp + mp_gain)
 	_hud_dirty = true
 
+## Gói chiến đấu do server gửi (xem server/realtime/cstate.js, pcombat.js, assist.js).
+func on_server_msg(msg: Dictionary) -> void:
+	var now := Time.get_ticks_msec()
+	match str(msg.get("t", "")):
+		"ps":
+			Game.hp = int(msg.get("hp", Game.hp)); Game.mp = int(msg.get("mp", Game.mp)); Game.sta = int(msg.get("sta", Game.sta))
+			Game.sta_locked = int(msg.get("lk", 0)) == 1
+			_sta_frac = float(Game.sta)
+			_hud_dirty = true
+			if int(msg.get("dead", 0)) == 1 and not _dead: _die()   # vào lại khi đang gục: hiện bảng hồi sinh
+		"pb":
+			# Danh sách buff thật của server thay bảng buff cục bộ (cùng dạng dữ liệu)
+			var fresh := {}
+			for b in msg.get("l", []):
+				if typeof(b) != TYPE_DICTIONARY: continue
+				var id := str(b.get("id", ""))
+				fresh[id] = {"name": str(b.get("name", id)), "until": now + int(b.get("left", 0)), "dur": int(b.get("dur", 1000)), "skill": id,
+					"atk": float(b.get("atk", 0)), "crit": float(b.get("crit", 0)), "speed": float(b.get("speed", 0)), "reduce": float(b.get("reduce", 0)),
+					"reflect": float(b.get("reflect", 0)), "absorb": float(b.get("absorb", 0)), "regen": float(b.get("regen", 0)), "exec": b.get("exec", null)}
+			_buffs = fresh
+			_hud_dirty = true
+		"php": _on_player_hit(msg)
+		"pdie": if not _dead: _die()
+		"pheal":
+			if int(msg.get("hp", 0)) > 0: FloatText.spawn(_fx, _player.position + Vector2(0, -30), "+%d" % int(msg["hp"]), Color(0.41, 0.94, 0.68), 16)
+			if int(msg.get("mp", 0)) > 0: FloatText.spawn(_fx, _player.position + Vector2(0, -46), "+%d" % int(msg["mp"]), Color(0.39, 0.71, 0.96), 14)
+		"cast_no": w.combat.on_cast_denied(msg)
+		"ast":
+			# Máu / MP / thể lực của thú và linh thú do server giữ
+			var pets: Dictionary = Game._as_dict(msg.get("pets", {}))
+			if not pets.is_empty():
+				if typeof(Game.player.get("pets", null)) != TYPE_DICTIONARY: Game.player["pets"] = {}
+				for pid in pets.keys():
+					var st: Dictionary = Game._as_dict((Game.player["pets"] as Dictionary).get(pid, {}))
+					st.merge(Game._as_dict(pets[pid]), true)
+					(Game.player["pets"] as Dictionary)[pid] = st
+			var sum: Dictionary = Game._as_dict(msg.get("sum", {}))
+			if not sum.is_empty() and typeof(Game.player.get("summons", null)) == TYPE_DICTIONARY:
+				var sm: Dictionary = Game.player["summons"]
+				if typeof(sm.get("states", null)) != TYPE_DICTIONARY: sm["states"] = {}
+				for sid in sum.keys():
+					var ss: Dictionary = Game._as_dict((sm["states"] as Dictionary).get(sid, {}))
+					ss.merge(Game._as_dict(sum[sid]), true)
+					(sm["states"] as Dictionary)[sid] = ss
+		"pslow":
+			_slow_until = maxi(_slow_until, now + int(msg.get("ms", 0)))
+			FloatText.spawn(_fx, _player.position + Vector2(0, -40), "Chậm!", Color(0.56, 0.88, 1.0), 14)
+		"form_end": w.form._end_form(str(msg.get("why", "")), true)
+		_: pass
+
+## Mình bị quái đánh (server đã tính sát thương): chỉ dựng hiệu ứng.
+func _on_player_hit(msg: Dictionary) -> void:
+	var now := Time.get_ticks_msec()
+	if msg.has("hp"): Game.hp = int(msg["hp"])
+	var dirx := float(int(msg.get("dir", 1)))
+	match str(msg.get("k", "hit")):
+		"dodge":
+			FloatText.spawn(_fx, _player.position + Vector2(0, -34), "Né", Color(0.56, 0.94, 1.0), 17); Audio.play("cast", 1.4); _invuln_until = now + 300; return
+		"phase":
+			FloatText.spawn(_fx, _player.position + Vector2(0, -34), "Xuyên Không", Color(0.70, 0.53, 1.0), 16); _invuln_until = now + 300; return
+		"stone":
+			FloatText.spawn(_fx, _player.position + Vector2(0, -46), "Khiên Đá", Color(0.63, 0.53, 0.50), 15); _invuln_until = now + 400; return
+		"absorb":
+			FloatText.spawn(_fx, _player.position + Vector2(0, -46), "%d" % int(msg.get("ab", 0)), Color(0.56, 0.71, 1.0), 13); _invuln_until = now + 500; return
+		"laststand":
+			_invuln_until = now + 400; return
+	_last_hurt = now
+	_hurt_until = now + 260
+	_invuln_until = now + 700
+	_knock_vx = dirx * float(msg.get("push", 260))
+	_knock_until = now + 220
+	_vy = -220.0
+	FloatText.spawn(_fx, _player.position + Vector2(0, -34), "-%d" % int(msg.get("d", 0)), Color(1.0, 0.32, 0.32), 20)
+	Audio.play("hurt")
+	shake(3.0, 0.15)
+	if _hud_node: _hud_node.flash(Color(1.0, 0.1, 0.1), 0.28)
+	if Settings.haptics: Input.vibrate_handheld(40)
+	if str(msg.get("k", "")) == "laststand_on":
+		FloatText.spawn(_fx, _player.position + Vector2(0, -52), "Hộ Mệnh", Color(1.0, 0.88, 0.51), 16)
+	_hud_dirty = true
+
 func _die() -> void:
 	if _dead: return
 	_end_form("")
@@ -269,8 +356,8 @@ func _on_death_choice(where: String) -> void:
 
 func _save_state() -> void:
 	if _map_id.is_empty() or _changing: return
-	Net.action("save", {"map": _map_id, "x": roundi(_player.position.x), "y": roundi(_player.position.y),
-		"hp": Game.hp, "mp": Game.mp, "pets": _pets_payload()}, {"silent": true})
+	# Máu / MP / thú do server giữ: chỉ lưu vị trí
+	Net.action("save", {"map": _map_id, "x": roundi(_player.position.x), "y": roundi(_player.position.y)}, {"silent": true})
 
 func _queue_kill(kid: String) -> void:
 	_pending_kills.append({"kid": kid})
@@ -308,7 +395,7 @@ func _spend_sta(cost: float) -> bool:
 	return true
 
 func _stamina_tick(delta: float) -> void:
-	if _dead: return
+	if _dead or Socket.combat >= 2: return   # thể lực thật do server hồi
 	var max_sta := int(Game.stats.get("maxSta", 100))
 	if _sta_frac < 0.0 or absf(_sta_frac - float(Game.sta)) > 1.5: _sta_frac = float(Game.sta)
 	if _sta_frac < float(max_sta):

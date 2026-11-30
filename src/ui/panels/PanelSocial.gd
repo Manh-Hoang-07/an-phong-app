@@ -4,6 +4,7 @@ extends "res://src/ui/panels/PanelBase.gd"
 var social_tab := "near"
 
 var _social_data_requested := false   # chợ/khu: gửi request đúng 1 lần mỗi lần mở từ NPC
+var _khu_scroll := -1                 # vị trí cuộn của bảng khu; panel dựng lại thì khôi phục (-1 = cuộn tới khu đang ở)
 
 var market_tab := "buy"
 
@@ -60,15 +61,8 @@ func build_social() -> Control:
 		if not _social_data_requested:
 			Socket.send_chlist()
 			_social_data_requested = true
-		vb.add_child(T.heading("Chọn khu", T.C_GOLD))
-		var sc := TouchScroll.new()
-		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		var inner := _vb(8)
-		_social_khu(inner)
-		sc.add_child(inner)
-		vb.add_child(sc)
-		return W.fill(vb)
+			_khu_scroll = -1   # mở mới từ NPC: cuộn tới khu đang ở
+		return _build_khu()
 	if social_tab == "market":
 		if not _social_data_requested:
 			_market_refresh()
@@ -133,29 +127,170 @@ func _social_party(vb: VBoxContainer) -> void:
 		vb.add_child(W.card_row(inner))
 	vb.add_child(W.action_button("Rời đội", func(): Socket.send_party("leave")))
 
-func _social_khu(vb: VBoxContainer) -> void:
+# ---------------------------------------------------------------- Chọn khu (NPC Dẫn khu)
+# Bố cục: thẻ "đang ở khu nào" + hai nút vào nhanh + chú giải màu + lưới 5 cột (mỗi ô một khu, có thanh đông đúc) trong vùng cuộn.
+# Ô nhỏ gọn nên 30 khu chỉ cần cuộn nhẹ; vị trí cuộn được giữ qua mỗi lần dựng lại panel.
+const KHU_COLS := 5
+const KHU_CELL_H := 46
+
+## Trạng thái đông đúc: [nhãn, màu]. Đầy: đỏ; đông (>= 70%): vàng; còn chỗ: xanh lá; vắng: xanh dương.
+func _khu_state(n: int, cap: int) -> Array:
+	if n >= cap: return ["Đầy", T.C_RED]
+	if float(n) >= float(cap) * 0.7: return ["Đông", T.C_GOLD]
+	if n > 0: return ["Còn chỗ", T.C_GREEN]
+	return ["Vắng", T.C_BLUE]
+
+func _khu_pick(n: int) -> void:
+	Socket.send_channel(n)
+	host.toast("Đang chuyển sang Khu %d…" % n)
+	host.close_panel()
+
+## Một ô khu: nút phẳng, bên trong tên khu, thanh đông đúc và số người. mouse_filter của phần tử con = bỏ qua để kéo cuộn không bị nuốt.
+func _khu_cell(n: int, c: int, cap: int, here: bool) -> Button:
+	var st := _khu_state(c, cap)
+	var col: Color = st[1]
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(0, KHU_CELL_H)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.clip_contents = true
+	b.focus_mode = Control.FOCUS_NONE
+	var full := c >= cap
+	var bg := Color(col, 0.20) if here else Color(0.098, 0.121, 0.184, 0.96)
+	var border := T.C_GOLD if here else Color(col, 0.55 if not full else 0.35)
+	var sb := T.sb(bg, border, 2 if here else 1, T.R_M, 4)
+	for k in ["normal", "hover", "pressed", "disabled", "focus"]: b.add_theme_stylebox_override(k, sb)
+	var pressed_sb := T.sb(Color(col, 0.30), T.C_GOLD, 2, T.R_M, 4)
+	b.add_theme_stylebox_override("pressed", pressed_sb)
+	b.disabled = here or full
+	b.pressed.connect(func(): _khu_pick(n))
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 3)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var t := T.label("Khu %d" % n, T.FS_S, T.C_GOLD if here else (T.C_MUTED if full else T.C_TEXT), true)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(t)
+	var bar := ProgressBar.new()
+	bar.min_value = 0.0; bar.max_value = float(maxi(1, cap)); bar.value = float(c)
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(0, 5)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.add_theme_stylebox_override("background", T.sb(Color(1, 1, 1, 0.08), Color(0, 0, 0, 0), 0, 2, 0))
+	bar.add_theme_stylebox_override("fill", T.sb(col, Color(0, 0, 0, 0), 0, 2, 0))
+	var bw := MarginContainer.new()
+	bw.add_theme_constant_override("margin_left", 8); bw.add_theme_constant_override("margin_right", 8)
+	bw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bw.add_child(bar)
+	v.add_child(bw)
+	var cnt := T.label("%d/%d" % [c, cap], 11, T.C_GOLD if here else T.C_MUTED)
+	cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cnt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(cnt)
+	b.add_child(v)
+	return b
+
+func _khu_legend() -> Control:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	for e in [["Vắng", T.C_BLUE], ["Còn chỗ", T.C_GREEN], ["Đông", T.C_GOLD], ["Đầy", T.C_RED]]:
+		var dot := ColorRect.new()
+		dot.color = e[1]
+		dot.custom_minimum_size = Vector2(9, 9)
+		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var item := HBoxContainer.new()
+		item.add_theme_constant_override("separation", 4)
+		item.add_child(dot)
+		var lt := T.label(str(e[0]), 11, T.C_MUTED)
+		lt.autowrap_mode = TextServer.AUTOWRAP_OFF
+		item.add_child(lt)
+		h.add_child(item)
+	return h
+
+func _build_khu() -> Control:
+	var vb := _vb(8)
 	var ch: Dictionary = Social.channels
 	if ch.is_empty():
+		vb.add_child(T.heading("Chọn khu", T.C_GOLD))
 		vb.add_child(_empty("Đang tải danh sách khu…", "map"))
-		return
+		return vb
 	var cur: int = int(ch.get("cur", 1))
-	var cap: int = int(ch.get("cap", 20))
-	vb.add_child(T.label("Đang ở Khu %d · mỗi khu tối đa %d người" % [cur, cap], T.FS_S, T.C_MUTED))
-	var g := _grid(4)
+	var cap: int = maxi(1, int(ch.get("cap", 20)))
+	var entries: Array = []   # [n, c]
 	for e in ch.get("list", []):
-		if typeof(e) != TYPE_ARRAY or (e as Array).size() < 2: continue
-		var n: int = int(e[0]); var c: int = int(e[1])
-		var b := T.button("Khu %d\n%d/%d" % [n, c, cap], Vector2(0, 56))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var on := n == cur
-		var sb: StyleBox = T.UISkin.tab(on)
-		b.add_theme_stylebox_override("normal", sb)
-		b.add_theme_stylebox_override("hover", sb)
-		b.disabled = on or c >= cap
-		b.pressed.connect(func(): Socket.send_channel(n); host.toast("Đang chuyển khu…"))
-		g.add_child(b)
-	vb.add_child(g)
+		if typeof(e) == TYPE_ARRAY and (e as Array).size() >= 2: entries.append([int(e[0]), int(e[1])])
+	var cur_n := 0
+	for e in entries:
+		if int(e[0]) == cur: cur_n = int(e[1])
+	# --- Thẻ khu hiện tại + hai nút vào nhanh (cố định, không cuộn)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 8)
+	var info := _vb(0)
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var head := T.label("Khu %d" % cur, T.FS_L, T.C_GOLD, true)
+	head.autowrap_mode = TextServer.AUTOWRAP_OFF
+	info.add_child(head)
+	var mname := str(ch.get("map", ""))
+	var sub := T.label("%s%d/%d người" % [(W.map_name(mname) + " · ") if not mname.is_empty() else "", cur_n, cap], 12, T.C_MUTED)
+	sub.autowrap_mode = TextServer.AUTOWRAP_OFF
+	sub.clip_text = true
+	info.add_child(sub)
+	top.add_child(info)
+	# Vào nhanh: khu vắng nhất còn chỗ (ưu tiên số nhỏ) / khu đông nhất còn chỗ (để gặp người khác)
+	var quiet := -1; var quiet_c := 1 << 30
+	var busy := -1; var busy_c := -1
+	for e in entries:
+		var n2: int = e[0]; var c2: int = e[1]
+		if n2 == cur or c2 >= cap: continue
+		if c2 < quiet_c: quiet_c = c2; quiet = n2
+		if c2 > busy_c: busy_c = c2; busy = n2
+	var bq := T.button("Khu vắng" if quiet < 0 else "Khu vắng · %d" % quiet, Vector2(0, 38))
+	bq.disabled = quiet < 0
+	bq.pressed.connect(func(): _khu_pick(quiet))
+	var bb := T.button("Khu đông" if busy < 0 else "Khu đông · %d" % busy, Vector2(0, 38))
+	bb.disabled = busy < 0
+	bb.pressed.connect(func(): _khu_pick(busy))
+	top.add_child(bq)
+	top.add_child(bb)
+	vb.add_child(W.card_row(top))
+	# --- Lưới các khu trong vùng cuộn
+	var sc := TouchScroll.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var body := _vb(8)
+	var g := _grid(KHU_COLS)
+	g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for e in entries:
+		g.add_child(_khu_cell(int(e[0]), int(e[1]), cap, int(e[0]) == cur))
+	body.add_child(g)
+	# Chú giải màu + ghi chú nằm cuối vùng cuộn để lưới các khu chiếm tối đa chỗ nhìn
+	body.add_child(_khu_legend())
+	var note := T.label("Mỗi khu tối đa %d người, có quái riêng. Cùng đội muốn đi chung thì vào cùng một khu." % cap, 11, T.C_FAINT)
+	body.add_child(note)
+	sc.add_child(body)
+	vb.add_child(sc)
+	# Khôi phục / đặt vị trí cuộn sau khi bố cục xong (panel dựng lại mỗi khi có gói mới, không được nhảy về đầu)
+	var row_h := float(KHU_CELL_H + 6)
+	var want := _khu_scroll
+	if want < 0:
+		var idx := 0
+		for i in range(entries.size()):
+			if int(entries[i][0]) == cur: idx = i
+		want = maxi(0, int(floorf(float(idx) / float(KHU_COLS)) * row_h - row_h))
+	var loop := Engine.get_main_loop() as SceneTree
+	if loop != null:
+		for _i in 2:
+			await_frame_then(loop, func():
+				if is_instance_valid(sc): sc.scroll_vertical = want)
+	sc.get_v_scroll_bar().value_changed.connect(func(v: float): _khu_scroll = int(v))
+	return W.fill(vb)
 
+## Chạy cb ở khung kế tiếp (RefCounted không có get_tree).
+func await_frame_then(loop: SceneTree, cb: Callable) -> void:
+	loop.process_frame.connect(cb, CONNECT_ONE_SHOT)
 func _time_left(ms: float) -> String:
 	var h := int(ms / 3600000.0)
 	var m := int(fmod(ms, 3600000.0) / 60000.0)

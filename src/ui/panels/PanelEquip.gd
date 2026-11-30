@@ -342,6 +342,7 @@ func build_char() -> Control:
 		_stat_cell("@shield", "Phòng thủ", W.fmt_num(int(st.get("def", 0))), T.C_BLUE)])))
 	left.add_child(_group("Chi tiết", _grid2([
 		_stat_cell("@bolt", "Chí mạng", "%s%%" % str(snappedf(float(st.get("crit", 0)), 0.1)), T.C_GOLD),
+		_stat_cell("@bolt", "ST chí mạng", "+%s%%" % str(snappedf(float(st.get("critDmg", 0)), 0.1)), T.C_GOLD),
 		_stat_cell("@star", "Kỹ năng", "%d%%" % roundi(float(st.get("skillMul", 1.0)) * 100.0), T.C_PURPLE),
 		_stat_cell("@wind", "Tốc chạy", str(int(st.get("speed", 0))), T.C_GREEN)])))
 	var sets_box := _char_set_rows(pl)
@@ -365,8 +366,15 @@ func build_char() -> Control:
 	var free_pts := int(pl.get("freePoints", 0))
 	var pts: Dictionary = pl.get("points", {}) if typeof(pl.get("points", {})) == TYPE_DICTIONARY else {}
 	var pbox := _vb(6)
-	for e in [["str", "Sức mạnh", "@blade", "+2 tấn công"], ["vit", "Thể lực", "@heal", "+10 máu, +0.8 phòng thủ"],
-			["agi", "Nhanh nhẹn", "@wind", "+0.4% chí mạng, tốc chạy"], ["spi", "Tinh thần", "@drop", "+6 NL, +1.5% sức mạnh KN"]]:
+	# Mỗi điểm là một tỉ lệ cố định của chỉ số chuẩn theo cấp (balance.js POINT); chưa chọn class thì công thức cũ
+	var lv_p := int(pl.get("level", 1))
+	var has_cls := not str(pl.get("school", "")).is_empty()
+	var pv := func(k: String, old: float) -> String:
+		if not has_cls: return str(snappedf(old, 0.1))
+		var v: float = float(Formulas._dict(Formulas.bal("POINT")).get(k, 0.0)) * Formulas.ref(k, float(lv_p))
+		return str(roundi(v)) if v >= 10.0 else str(snappedf(v, 0.1))
+	for e in [["str", "Sức mạnh", "@blade", "+%s tấn công" % pv.call("atk", 2.0)], ["vit", "Thể lực", "@heal", "+%s máu, +%s phòng thủ" % [pv.call("hp", 10.0), pv.call("def", 0.8)]],
+			["agi", "Nhanh nhẹn", "@wind", "+0.4% chí mạng, tốc chạy"], ["spi", "Tinh thần", "@drop", "+%s NL, +1.5%% sức mạnh KN" % pv.call("mp", 6.0)]]:
 		var key := str(e[0])
 		var pr := PanelContainer.new()
 		pr.add_theme_stylebox_override("panel", T.UISkin.inset(7))

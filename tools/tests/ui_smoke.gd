@@ -144,7 +144,7 @@ func _process(_d: float) -> bool:
 		w.net._on_event({"t": "loot", "loot": {"lid": "L1", "map": "lang", "x": px + 30, "y": py + 30, "inst": {"id": "binh_mau_nho", "q": 0}}})
 		w.net._on_event({"t": "msg", "text": "Nhận 120 xu", "color": "#ffd54f"})
 		w.net._on_event({"t": "levelup", "level": 19})
-	if _frames == 20 and _what in ["bag", "menu", "char", "skills", "bagsel", "shop", "equip", "smith", "map", "npc", "config", "storage", "school", "daily", "teleport", "quest", "social", "trade", "skillsel", "npcq", "npcs", "gate", "code", "mount", "companion", "shadows", "kynguyen", "companionown", "form", "npcan", "confirm", "hint", "bagcmp", "equipsel", "petgear"]:
+	if _frames == 20 and _what in ["bag", "menu", "char", "skills", "bagsel", "shop", "equip", "smith", "map", "npc", "config", "storage", "school", "daily", "teleport", "quest", "social", "khu", "trade", "skillsel", "npcq", "npcs", "gate", "code", "mount", "companion", "shadows", "kynguyen", "companionown", "form", "npcan", "confirm", "hint", "bagcmp", "equipsel", "petgear"]:
 		var w := current_scene
 		if w and w.has_node("MobileHUD"):
 			_hud = w.get_node("MobileHUD").get_child(0)
@@ -156,6 +156,13 @@ func _process(_d: float) -> bool:
 			elif _what == "trade":
 				var so = root.get_node("Social")
 				so.on_message({"t": "trade", "id": 1, "lockAt": 0, "me": {"items": [{"uid": 1, "id": "binh_mau_nho", "qty": 2}], "gold": 500, "locked": false}, "them": {"id": 7, "name": "Linh Nguyệt", "lv": 22, "items": [], "gold": 0, "locked": true}})
+			elif _what == "khu":
+				# Bảng chọn khu (NPC Dẫn khu): 30 khu, đang ở khu 7
+				var so2 = root.get_node("Social")
+				var kl: Array = []
+				for i in range(1, 31): kl.append([i, (i * 7) % 21])
+				so2.on_message({"t": "chlist", "map": "lang", "cur": 7, "cap": 20, "list": kl})
+				_hud.open_panel("social", {"tab": "khu"})
 			elif _what == "skillsel":
 				_hud.open_panel("skills"); _hud._panels._select("skill", "pa1")
 			elif _what == "npc" or _what == "npcq":
@@ -205,7 +212,7 @@ func _process(_d: float) -> bool:
 		var pet_id := "ky_lan" if OS.get_environment("SMOKE_PET").is_empty() else OS.get_environment("SMOKE_PET")
 		root.get_node("Game").player["mounts"] = {"owned": [pet_id], "summoned": [pet_id], "skill": "bite", "skills": {pet_id: "bite"}}
 		current_scene.pets._sync_pet()
-	if _frames == (260 if _what == "combat" else (25 if _what == "fx" else (20 + int(OS.get_environment("SMOKE_FRAME")) if _what in ["skillfx", "buffs"] else (120 if _what.begins_with("npc") else 60)))):
+	if _frames == (260 if _what == "combat" else (170 if _what == "khu" else (25 if _what == "fx" else (20 + int(OS.get_environment("SMOKE_FRAME")) if _what in ["skillfx", "buffs"] else (120 if _what.begins_with("npc") else 60))))):
 		var img := root.get_texture().get_image()
 		img.save_png(_out)
 		print("saved ", _out, " ", img.get_size())

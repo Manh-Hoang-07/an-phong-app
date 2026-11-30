@@ -15,7 +15,7 @@
         "Vy: ...Thẻ bài của Minh. Cậu ấy vẫn luôn đi đầu, đúng là đồ ngốc.",
         "Vy: Cảm ơn. Tôi sẽ giữ nó cẩn thận."
       ],
-      "reward": {"exp": 900, "gold": 400, "items": [["binh_mau_vua", 3]]},
+      "reward": {"exp": 328, "gold": 750, "items": [["binh_mau_vua", 3]]},
       "choices": null,
       "minLevel": 0
     },
@@ -34,7 +34,7 @@
         "Vy: Đoạn... cậu vẫn cứng đầu như ngày nào.",
         "Vy: Tôi sẽ rèn lại nó thành một con dao nhỏ. Để không quên."
       ],
-      "reward": {"exp": 1200, "gold": 600, "items": [["da_cuong_hoa", 3]]},
+      "reward": {"exp": 426, "gold": 900, "items": [["da_cuong_hoa", 3]]},
       "choices": null,
       "minLevel": 0
     },
@@ -53,7 +53,7 @@
         "Vy: Khăn... Cô ấy luôn nói chiếc khăn này che được mọi thứ, trừ cái chết.",
         "Vy: Còn một người nữa. Lam Sương. Cô ấy vẫn còn sống."
       ],
-      "reward": {"exp": 1500, "gold": 800, "items": [["binh_mau_lon", 3]]},
+      "reward": {"exp": 593, "gold": 1125, "items": [["binh_mau_lon", 3]]},
       "choices": null,
       "minLevel": 0
     },
@@ -72,7 +72,7 @@
         "Vy: Đội Bình Minh không còn ai. Nhưng ít nhất, chúng tôi đã có người nhớ đến họ.",
         "[Hệ thống] Nhận nội tại: Đồng Đội Bình Minh."
       ],
-      "reward": {"exp": 2200, "gold": 1200, "items": [["huy_hieu_binh_minh", 1]], "perk": "binh_minh"},
+      "reward": {"exp": 1142, "gold": 1725, "items": [["huy_hieu_binh_minh", 1]], "perk": "binh_minh"},
       "choices": null,
       "minLevel": 0
     },
@@ -91,7 +91,7 @@
         "Tư: Ha! Đủ cả! Từ hôm nay, khách quen của Tư được giảm 10% mọi món.",
         "Tư: Cầm lấy ít xu, coi như tiền công. Lần sau nhớ ghé!"
       ],
-      "reward": {"exp": 600, "gold": 900, "shopDiscount": 0.1},
+      "reward": {"exp": 240, "gold": 600, "shopDiscount": 0.1},
       "choices": null,
       "minLevel": 0
     },
@@ -109,7 +109,7 @@
         "Tư: Tốt lắm! Từ giờ cậu là khách VIP của tiệm. Giảm 20%, nhớ đừng nói giá cho ai khác.",
         "Tư: Mà này, nếu thấy món gì lạ trong cổng, mang về đây. Tôi trả giá cao."
       ],
-      "reward": {"exp": 1400, "gold": 1800, "items": [["da_cuong_hoa_trung", 2]], "shopDiscount": 0.2},
+      "reward": {"exp": 535, "gold": 1050, "items": [["da_cuong_hoa_trung", 2]], "shopDiscount": 0.2},
       "choices": null,
       "minLevel": 0
     },
@@ -124,7 +124,7 @@
         "Bảo: Chắc nó rơi trong Đầm Lầy Mục lúc tôi đi kiểm kê. Nhặt giúp tôi sáu chiếc, tôi sẽ sửa lại kho cho cậu."
       ],
       "end": ["Bảo: Đây rồi! Từ hôm nay cậu được thêm 10 ô túi. Đừng nhồi nhét quá, hỏng hết đồ đấy."],
-      "reward": {"exp": 700, "gold": 500, "bagPlus": 1},
+      "reward": {"exp": 328, "gold": 750, "bagPlus": 1},
       "choices": null,
       "minLevel": 0
     },
@@ -139,7 +139,7 @@
         "Bảo: Tôi tìm thấy bản vẽ mở rộng tầng hai. Cần thêm tám chìa khóa nữa để mở cửa kho phụ."
       ],
       "end": ["Bảo: Xong! Thêm 10 ô nữa. Cậu mà làm hỏng kho là tôi bắt đền đấy."],
-      "reward": {"exp": 1200, "gold": 900, "bagPlus": 1},
+      "reward": {"exp": 426, "gold": 900, "bagPlus": 1},
       "choices": null,
       "minLevel": 0
     },
@@ -156,7 +156,7 @@
       "end": [
         "Bảo: Thành công! Túi cậu giờ rộng gấp đôi người thường. Đừng khoe với Hội trưởng, ông ấy sẽ bắt tôi dọn kho tiếp."
       ],
-      "reward": {"exp": 2000, "gold": 1500, "bagPlus": 1},
+      "reward": {"exp": 535, "gold": 1050, "bagPlus": 1},
       "choices": null,
       "minLevel": 0
     },
@@ -175,7 +175,7 @@
         "Lan: Đủ rồi... Cảm ơn cậu. Tôi sẽ bào chế ngay.",
         "Lan: Nếu cậu tìm thêm độc tố đặc, tôi có thể làm thuốc mạnh hơn."
       ],
-      "reward": {"exp": 800, "gold": 500, "items": [["binh_mau_vua", 5]]},
+      "reward": {"exp": 328, "gold": 750, "items": [["binh_mau_vua", 5]]},
       "choices": null,
       "minLevel": 0
     },
@@ -193,7 +193,7 @@
         "Lan: Được rồi... Em tôi sẽ sống.",
         "Lan: Đây là thuốc chữa nhiễm đỏ tôi làm từ công thức mới. Từ giờ cậu mua được ở tiệm tôi, và tôi tặng cậu 5 bình."
       ],
-      "reward": {"exp": 1600, "gold": 900, "items": [["thuoc_nhiem_do", 5]], "unlockShop": "thuoc_nhiem_do"},
+      "reward": {"exp": 479, "gold": 975, "items": [["thuoc_nhiem_do", 5]], "unlockShop": "thuoc_nhiem_do"},
       "choices": null,
       "minLevel": 0
     },
@@ -208,7 +208,7 @@
         "Thợ chế tác Thiết: Hạ 15 Người Tuyết quanh lò, để tôi thử độ bền của đồ rèn qua vết cắt của cậu."
       ],
       "end": ["Thợ chế tác Thiết: Hay lắm. Thép này vừa dai vừa sắc. Cầm lấy ít đá cường hóa."],
-      "reward": {"exp": 1142, "gold": 1500, "items": [["da_cuong_hoa_cao", 3]]},
+      "reward": {"exp": 952, "gold": 1438, "items": [["da_cuong_hoa_cao", 3]]},
       "choices": null,
       "minLevel": 0
     },
@@ -223,7 +223,7 @@
         "Thợ chế tác Thiết: Hạ 20 con Yêu Tinh Băng rồi quay lại."
       ],
       "end": ["Thợ chế tác Thiết: Than này cháy xanh. Lần đầu tôi thấy lửa mát."],
-      "reward": {"exp": 1424, "gold": 2000, "items": [["da_cuong_hoa_cao", 4]]},
+      "reward": {"exp": 1526, "gold": 2400, "items": [["da_cuong_hoa_cao", 4]]},
       "choices": null,
       "minLevel": 0
     },
@@ -240,7 +240,7 @@
       "end": [
         "Thợ chế tác Thiết: Khuôn đây rồi! Cậu giúp dòng họ tôi nhiều lắm. Từ nay ai hỏi, tôi nói cậu là học trò của ta."
       ],
-      "reward": {"exp": 2308, "gold": 3000, "title": "Học Trò Thợ Rèn", "items": [["sach_tiem_nang", 1]]},
+      "reward": {"exp": 2308, "gold": 6500, "title": "Học Trò Thợ Rèn", "items": [["sach_tiem_nang", 1]]},
       "choices": null,
       "minLevel": 0
     },
@@ -255,7 +255,7 @@
         "Hội trưởng Khải: Hạ 10 Lính Giáo Hắc Nguyệt. Mang chứng cứ về cho tôi, tôi thanh toán."
       ],
       "end": ["Hội trưởng Khải: Đúng danh sách rồi. Tiền thưởng đây. Cậu làm việc gọn."],
-      "reward": {"exp": 817, "gold": 1800, "items": [["binh_mau_lon", 5]]},
+      "reward": {"exp": 817, "gold": 1600, "items": [["binh_mau_lon", 5]]},
       "choices": null,
       "minLevel": 0
     },
@@ -270,7 +270,7 @@
         "Hội trưởng Khải: Hạ 10 Sát Thủ Bóng Tối. Chúng giỏi lẩn, nên cậu để ý bóng đổ."
       ],
       "end": ["Hội trưởng Khải: Bảng truy nã sạch rồi. Cậu xứng đáng với danh hiệu này."],
-      "reward": {"exp": 1628, "gold": 3500, "title": "Thợ Săn Truy Nã", "items": [["binh_mau_dac", 5]]},
+      "reward": {"exp": 1526, "gold": 2400, "title": "Thợ Săn Truy Nã", "items": [["binh_mau_dac", 5]]},
       "choices": null,
       "minLevel": 0
     },
@@ -285,7 +285,7 @@
         "Lữ khách: Hạ 15 con để ta lấy lại những gì còn sót."
       ],
       "end": ["Lữ khách: Những dòng chữ... Ta không nhớ mình từng sợ hãi đến vậy."],
-      "reward": {"exp": 2224, "gold": 3000, "items": [["da_cuong_hoa_than_thoai", 3]]},
+      "reward": {"exp": 1854, "gold": 3325, "items": [["da_cuong_hoa_than_thoai", 3]]},
       "choices": null,
       "minLevel": 0
     },
@@ -302,7 +302,7 @@
       "end": [
         "Lữ khách: Trang cuối chỉ có một dòng: \"Hãy là người chơi đầu tiên không bị nuốt.\" Cậu đã làm được rồi."
       ],
-      "reward": {"exp": 3879, "gold": 5000, "title": "Người Đọc Ký Ức", "items": [["sach_tiem_nang", 2]]},
+      "reward": {"exp": 3879, "gold": 14200, "title": "Người Đọc Ký Ức", "items": [["sach_tiem_nang", 2]]},
       "choices": null,
       "minLevel": 0
     },
@@ -317,7 +317,7 @@
         "Lam Sương: Hạ 25 Quái Hư Không giúp tôi."
       ],
       "end": ["Lam Sương: Cảm ơn. Lần đầu tôi thấy mình làm điều gì đó không vì ai ra lệnh."],
-      "reward": {"exp": 3462, "gold": 8000, "items": [["da_cuong_hoa_than_thoai", 3]]},
+      "reward": {"exp": 2885, "gold": 8800, "items": [["da_cuong_hoa_than_thoai", 3]]},
       "choices": null,
       "minLevel": 0
     },
@@ -334,7 +334,7 @@
       "end": ["Lam Sương: ...Xong rồi. Tôi sẽ ở lại Tân Đô, thật sự ở lại. Cảm ơn, đồng đội."],
       "reward": {
         "exp": 5976,
-        "gold": 12000,
+        "gold": 37600,
         "title": "Bạn Của Lam Sương",
         "items": [["da_cuong_hoa_than_thoai", 4]]
       },
@@ -352,7 +352,7 @@
         "Thợ chế tác Thiết: Hạ 20 con."
       ],
       "end": ["Thợ chế tác Thiết: Lưỡi bén như mới. Tôi ghi lại công thức này vào sổ rèn."],
-      "reward": {"exp": 3980, "gold": 9000, "items": [["loi_tinh_van", 2]]},
+      "reward": {"exp": 3980, "gold": 16000, "items": [["loi_tinh_van", 2]]},
       "choices": null,
       "minLevel": 0
     },
@@ -367,7 +367,7 @@
         "Lan: Hạ 20 con để tôi lấy nước ngọc về bào chế."
       ],
       "end": ["Lan: Thuốc này sẽ cứu được nhiều người. Cầm lấy phần của cậu."],
-      "reward": {"exp": 5216, "gold": 12000, "items": [["binh_mau_than_thoai", 5], ["binh_nl_than_thoai", 5]]},
+      "reward": {"exp": 5216, "gold": 23500, "items": [["binh_mau_than_thoai", 5], ["binh_nl_than_thoai", 5]]},
       "choices": null,
       "minLevel": 0
     },
@@ -386,7 +386,7 @@
       ],
       "reward": {
         "exp": 6301,
-        "gold": 14000,
+        "gold": 29500,
         "title": "Người Đo Sao",
         "items": [["da_cuong_hoa_than_thoai", 3]]
       },
@@ -406,7 +406,7 @@
       "end": ["Vy: Họ vẫn cười như hôm ấy. Cảm ơn cậu đã đi cùng tôi tới đây."],
       "reward": {
         "exp": 7470,
-        "gold": 16000,
+        "gold": 35000,
         "title": "Người Nhớ Bình Minh",
         "items": [["da_cuong_hoa_than_thoai", 5]]
       },
@@ -426,7 +426,7 @@
       "end": ["Lam Sương: Lối này an toàn rồi. Giờ tôi mới thật sự là người của Hiệp Hội."],
       "reward": {
         "exp": 9044,
-        "gold": 20000,
+        "gold": 41250,
         "title": "Người Giữ Lời Hứa",
         "items": [["da_cuong_hoa_than_thoai", 5], ["loi_tinh_van", 3]]
       },
@@ -444,7 +444,7 @@
         "Hội trưởng Khải: Chứng minh cậu đủ sức: hạ 20 Yêu Tinh Băng và 8 Quỷ Búa Băng."
       ],
       "end": ["Hội trưởng Khải: Đạt. Cuốn này dạy Thiên Địa Chấn Động. Đọc trong Túi đồ."],
-      "reward": {"exp": 2308, "gold": 4000, "items": [["sach_tk_ulChung1", 1]]},
+      "reward": {"exp": 2308, "gold": 6500, "items": [["sach_tk_ulChung1", 1]]},
       "choices": null,
       "minLevel": 1
     },
@@ -459,7 +459,7 @@
         "Hội trưởng Khải: Hạ 10 con. Xong việc, tôi trao Ý Chí Bất Diệt."
       ],
       "end": ["Hội trưởng Khải: Ý chí cậu đã được chứng minh. Cầm lấy."],
-      "reward": {"exp": 3174, "gold": 8000, "items": [["sach_tk_ulChung2", 1]]},
+      "reward": {"exp": 3174, "gold": 6400, "items": [["sach_tk_ulChung2", 1]]},
       "choices": null,
       "minLevel": 1
     },
@@ -474,7 +474,7 @@
         "Hội trưởng Khải: Hạ 10 Kỵ Sĩ Hư Không và 3 Ma Thần Trắng Trơn rồi tôi trao Hư Không Tuyệt Trảm."
       ],
       "end": ["Hội trưởng Khải: Cậu đủ tư cách. Hư Không Tuyệt Trảm là của cậu."],
-      "reward": {"exp": 5455, "gold": 15000, "items": [["sach_tk_ulChung3", 1]]},
+      "reward": {"exp": 5455, "gold": 22000, "items": [["sach_tk_ulChung3", 1]]},
       "choices": null,
       "minLevel": 1
     }

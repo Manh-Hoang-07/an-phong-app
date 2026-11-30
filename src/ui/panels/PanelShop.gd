@@ -191,10 +191,7 @@ func build_smith() -> Control:
 			var box := W.item_detail(iid3, plus, true, sm_entry)
 			var body := W.box_body(box)
 			var gold := int(pl.get("gold", 0))
-			var stones := 0
-			for b in pl.get("bag", []):
-				if typeof(b) == TYPE_DICTIONARY and str((b as Dictionary).get("id", "")) == "da_cuong_hoa":
-					stones += int((b as Dictionary).get("qty", (b as Dictionary).get("n", 1)))
+			var stones := Formulas.stone_total(pl.get("bag", []))   # quy ra đá thường (đá bậc cao tính theo giá trị)
 			var q := Data.smith_q(sm_entry)
 			var tab := smith_tab
 			var can := false
@@ -203,7 +200,7 @@ func build_smith() -> Control:
 				if plus >= Data.SMITH_UPGRADE_MAX:
 					body.add_child(T.label("Đã đạt tối đa +%d." % Data.SMITH_UPGRADE_MAX, T.FS_S, T.C_GOLD))
 				else:
-					var c := Data.smith_upgrade_cost(plus)
+					var c := Data.smith_upgrade_cost(plus, int(Data.item(iid3).get("level", 1)))
 					var rate := roundi(float(Data.SMITH_UPGRADE_RATES[mini(plus, Data.SMITH_UPGRADE_RATES.size() - 1)]) * 100.0)
 					body.add_child(T.label("Tỉ lệ %d%%%s" % [rate, " · thất bại giảm 1 cấp" if plus + 1 >= 12 else ""], T.FS_S, T.C_GREEN if rate >= 70 else (T.C_GOLD if rate >= 40 else T.C_RED)))
 					body.add_child(T.label("Chi phí: %s xu, %d đá cường hóa" % [W.fmt_num(int(c["gold"])), int(c["stones"])], T.FS_S, T.C_MUTED))

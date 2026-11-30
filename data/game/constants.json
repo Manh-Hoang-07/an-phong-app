@@ -7,6 +7,9 @@
     "START_MAP": "lang",
     "TILE": 32,
     "DEF_REDUCE_MAX": 0.75,
-    "RANK_ORDER": ["E", "D", "C", "B", "A", "S", "SS", "SSS", "X", "EX"]
+    "RANK_ORDER": ["E", "D", "C", "B", "A", "S", "SS", "SSS", "X", "EX"],
+    "CRIT_BASE": {"normal": 1.6, "cung_thu": 1.8, "sat_thu_first_after_dash": 2.5},
+    "CRIT_CAP": 60,
+    "CRIT_DMG_CAP": 120
   }
 }

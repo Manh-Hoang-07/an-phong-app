@@ -391,7 +391,7 @@ static func chip(text: String, color: Color = T.C_BORDER) -> PanelContainer:
 # ============================================================ Thành phần giao diện đợt 2
 const STAT_NAMES := {"atk": "Tấn công", "def": "Phòng thủ", "hp": "Máu", "mp": "Năng lượng", "crit": "Chí mạng",
 	"speed": "Tốc độ", "sta": "Thể lực", "skill": "Sức mạnh kỹ năng", "lifesteal": "Hút máu",
-	"cdr": "Hồi chiêu", "goldfind": "Xu rơi", "expfind": "Kinh nghiệm", "boss": "Sát thương trùm", "staRegen": "Hồi thể lực"}
+	"cdr": "Hồi chiêu", "goldfind": "Xu rơi", "expfind": "Kinh nghiệm", "boss": "Sát thương trùm", "staRegen": "Hồi thể lực", "critdmg": "Sát thương chí mạng"}
 const QUALITY_NAMES := ["Thường", "Thường", "Tốt", "Hiếm", "Huyền thoại", "Thần thoại"]
 
 static func chip_row(items: Array) -> HBoxContainer:
@@ -508,7 +508,7 @@ static func item_stat_lines(d: Dictionary) -> Array:
 	for k in st.keys():
 		var v := float(st[k])
 		var shown := ("%d" % int(v)) if is_equal_approx(v, roundf(v)) else ("%.1f" % v)
-		var unit := "%" if str(k) in ["crit", "cdr", "goldfind", "expfind", "boss", "lifesteal", "skill", "staRegen"] else ""
+		var unit := "%" if str(k) in ["crit", "critdmg", "cdr", "goldfind", "expfind", "boss", "lifesteal", "skill", "staRegen"] else ""
 		out.append("+%s%s %s" % [shown, unit, str(STAT_NAMES.get(k, k))])
 	if d.has("hp") and str(d.get("kind", "")) == "potion": out.append("Hồi %d máu" % int(d["hp"]))
 	if d.has("mp") and str(d.get("kind", "")) == "potion": out.append("Hồi %d MP" % int(d["mp"]))
@@ -536,8 +536,8 @@ static func compare_with_equipped(d: Dictionary) -> Array:
 
 const ALL_LABELS := {"atk": "Tấn công", "def": "Phòng thủ", "hp": "Máu", "mp": "Năng lượng", "crit": "Chí mạng", "lifesteal": "Hút máu",
 	"cdr": "Giảm hồi chiêu", "speed": "Tốc chạy", "boss": "Sát thương lên trùm", "goldfind": "Xu rơi thêm", "expfind": "Kinh nghiệm thêm",
-	"sta": "Thể lực", "staRegen": "Hồi thể lực", "skill": "Sát thương kỹ năng"}
-const PCT_STATS := ["crit", "staRegen", "skill", "cdr", "lifesteal", "boss", "goldfind", "expfind"]
+	"sta": "Thể lực", "staRegen": "Hồi thể lực", "skill": "Sát thương kỹ năng", "critdmg": "Sát thương chí mạng"}
+const PCT_STATS := ["crit", "critdmg", "staRegen", "skill", "cdr", "lifesteal", "boss", "goldfind", "expfind"]
 const SLOT_LABELS := {"weapon": "Vũ khí", "mu": "Mũ", "ao": "Áo", "gang_tay": "Găng tay", "dai_lung": "Đai lưng", "quan": "Quần",
 	"giay": "Giày", "nhan": "Nhẫn", "day_chuyen": "Dây chuyền", "ngoc_boi": "Ngọc bội"}
 
@@ -557,7 +557,7 @@ static func inst_main(entry: Dictionary) -> Dictionary:
 	var rv: Variant = entry.get("roll", null)
 	var roll := float(rv) if rv != null else 1.0
 	var nh := float(Data.calc.get("NHIEM_STAT_MUL", 1.18)) if float(entry.get("nhiem", 0)) > 0.0 else 1.0
-	var mul := roll * float(qm.get(str(q), 1.0)) * (1.0 + 0.08 * float(entry.get("plus", 0))) * nh
+	var mul := roll * float(qm.get(str(q), 1.0)) * Formulas.upgrade_mul(int(d.get("level", 1)), int(entry.get("plus", 0))) * nh
 	for k in st.keys():
 		out[k] = Formulas.r1(float(st[k])) if str(k) == "crit" else float(roundi(float(st[k]) * mul))
 	return out

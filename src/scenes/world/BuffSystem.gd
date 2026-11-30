@@ -67,6 +67,7 @@ func _add_buff(id: String, sk: Dictionary, stype: String) -> void:
 
 ## Hồi máu theo % máu tối đa; Trị Liệu Sư hồi thêm 20% (skillHeal của web).
 func _skill_heal(ratio: float) -> void:
+	if Socket.combat >= 2: return   # server hồi máu và gửi pheal
 	var boost := 1.2 if Game.has_passive("tri_lieu_su") else 1.0
 	var mx := int(Game.stats.get("maxHp", 1))
 	var amount := int(roundf(float(mx) * ratio * boost))

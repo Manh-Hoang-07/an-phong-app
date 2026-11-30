@@ -12,7 +12,7 @@ func _initialize() -> void:
 		game.form_active = bool(c["player"].get("formActive", false))
 		game.recalc_stats()
 		var exp: Dictionary = c["expected"]
-		for k in ["maxHp", "maxMp", "atk", "def", "crit", "speed", "maxSta", "cdr", "lifesteal", "boss", "goldfind", "expfind", "staRegen"]:
+		for k in ["maxHp", "maxMp", "atk", "def", "crit", "critDmg", "speed", "maxSta", "cdr", "lifesteal", "boss", "goldfind", "expfind", "staRegen"]:
 			var a := float(game.stats.get(k, -999)); var b := float(exp.get(k, -999))
 			if absf(a - b) > 0.06:
 				bad += 1

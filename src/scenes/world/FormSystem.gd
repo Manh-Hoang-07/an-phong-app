@@ -62,8 +62,13 @@ func _toggle_form() -> void:
 		return
 	var now := Time.get_ticks_msec()
 	if now < _form_ready_at: return
+	# Hồi chiêu sau khi tắt biến hình: server lưu mốc ở player.formCdUntil (ms), không bật khi chưa hết
+	var cd_left := float(Game.player.get("formCdUntil", 0)) - Time.get_unix_time_from_system() * 1000.0
+	if cd_left > 0.0:
+		_hud_node.toast("Biến hình đang hồi chiêu (còn %d giây)." % ceili(cd_left / 1000.0), "warn")
+		return
 	var aw := _active_awaken()
-	var drain := float(aw.get("drain", 3))
+	var drain := float(_mp_drain(aw))
 	var need := drain * 3.0
 	if float(Game.mp) < need or float(Game.sta) < need or Game.sta_locked:
 		_hud_node.toast("Không đủ năng lượng / thể lực để biến hình (cần %d)." % int(need), "warn")
@@ -84,8 +89,18 @@ func _toggle_form() -> void:
 	_hud_node.banner("BIẾN HÌNH · ẤN THỨ %s" % ["NHẤT", "HAI", "BA", "TƯ", "NĂM"][clampi(int(aw.get("tier", 1)) - 1, 0, 4)], _col_int(int(aw.get("aura", 0xffcc66))))
 	_hud_dirty = true
 
-func _end_form(reason: String) -> void:
-	if not Game.form_active: return
+## Năng lượng hao mỗi giây khi biến hình: lớn hơn của hao phẳng `drain` và drainPct% MP tối đa (khớp web).
+func _mp_drain(aw: Dictionary) -> int:
+	return maxi(int(aw.get("drain", 3)), roundi(float(Game.stats.get("maxMp", 0)) * float(aw.get("drainPct", 0.0)) / 100.0))
+
+func _end_form(reason: String, from_server: bool = false) -> void:
+	# from_server: server đã tự tắt biến hình (hết MP / thể lực) và đổi p.formActive; bản vá có thể tới trước gói form_end
+	if not Game.form_active:
+		if from_server:
+			_apply_form_visual(false, false)
+			_form_ready_at = Time.get_ticks_msec() + 1500
+			if _hud_node and not reason.is_empty(): _hud_node.toast(reason, "warn")
+		return
 	var hr := float(Game.hp) / float(maxi(1, int(Game.stats.get("maxHp", 1))))
 	var mr := float(Game.mp) / float(maxi(1, int(Game.stats.get("maxMp", 1))))
 	var sr := float(Game.sta) / float(maxi(1, int(Game.stats.get("maxSta", 1))))
@@ -97,7 +112,7 @@ func _end_form(reason: String) -> void:
 	_sta_frac = float(Game.sta)
 	_form_ready_at = Time.get_ticks_msec() + 1500
 	_apply_form_visual(false, false)
-	Net.action("form_toggle", {}, {"silent": true})
+	if not from_server: Net.action("form_toggle", {}, {"silent": true})
 	if not reason.is_empty() and _hud_node: _hud_node.toast(reason, "warn")
 	FloatText.spawn(_fx, _player.position + Vector2(0, -52), "Trở lại dạng thường", Color(0.88, 0.88, 0.88), 12)
 	_hud_dirty = true
@@ -193,6 +208,7 @@ func _make_aura(aw: Dictionary) -> Node2D:
 
 ## Mỗi giây trừ năng lượng + thể lực theo ấn; cạn mà hồi không đủ bù thì tự trở lại dạng thường (như web).
 func _form_tick(delta: float) -> void:
+	if Socket.combat >= 2: return   # hao biến hình do server tính (gói form_end khi hết)
 	if not Game.form_active or _dead: return
 	var aw := _active_awaken()
 	if aw.is_empty():
@@ -200,9 +216,10 @@ func _form_tick(delta: float) -> void:
 		return
 	_form_acc += delta
 	var drain := int(aw.get("drain", 3))
+	var mp_drain := _mp_drain(aw)
 	while _form_acc >= 1.0:
 		_form_acc -= 1.0
-		Game.mp = maxi(0, Game.mp - drain)
+		Game.mp = maxi(0, Game.mp - mp_drain)
 		Game.sta = maxi(0, Game.sta - drain)
 		_sta_frac = float(Game.sta)
 		_hud_dirty = true
@@ -214,7 +231,7 @@ func _form_tick(delta: float) -> void:
 	var mp_regen := max_mp_f * 0.005 if Game.has_passive("phap_su") else 0.0
 	if not fighting_f: mp_regen += maxf(float(Game._as_dict(Data.calc.get("REGEN", {})).get("mp", 1)), max_mp_f * 0.005)
 	var sta_regen := float(Data.STAMINA.get("regen", 12.0)) * (1.0 if now_f - _sta_used_at > int(Data.STAMINA.get("delay", 800)) else float(Data.STAMINA.get("activeMul", 0.3))) * (1.0 + float(Game.stats.get("staRegen", 0.0)) / 100.0)
-	if Game.mp <= 0 and mp_regen < float(drain): _end_form("Hết năng lượng, biến hình kết thúc.")
+	if Game.mp <= 0 and mp_regen < float(mp_drain): _end_form("Hết năng lượng, biến hình kết thúc.")
 	elif Game.sta <= 0 and sta_regen < float(drain):
 		Game.sta_locked = true
 		_end_form("Hết thể lực, biến hình kết thúc.")

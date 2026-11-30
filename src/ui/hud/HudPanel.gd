@@ -232,8 +232,9 @@ func _on_social_changed(kind: String) -> void:
 		var cur := int(Social.channels.get("cur", -1))
 		if cur != hud.stats._last_zone:
 			hud.stats._last_zone = cur
-			# Đổi khu: hiện lại khung với tên map hiện tại + khu mới.
-			hud.show_zone(hud.stats._last_map_name, cur)
+			# Đổi khu: hiện lại khung với tên map hiện tại + khu mới (không chồng lên bảng chọn khu đang mở).
+			if not (_panel_layer.visible and _open_tab == "social"):
+				hud.show_zone(hud.stats._last_map_name, cur)
 	if kind == "trade" and Social.in_trade() and _open_tab != "trade":
 		open_panel("trade")
 	elif kind in ["trade", "party", "channels", "market"] and _panel_layer.visible and _open_tab in ["trade", "social"]:

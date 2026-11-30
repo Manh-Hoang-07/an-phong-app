@@ -44,7 +44,7 @@ for (const sc of ['kiem_si', 'cung_thu', 'tanker']) {
     for (const s of slots) {
       const list = (bySlot[s] || []).filter(x => x.lv <= lv).sort((a, b) => b.lv - a.lv);
       if (!list.length) continue;
-      eq[s] = { id: list[0].id, q: 3, plus: 2, roll: 1.0, aff: [] };
+      eq[s] = { id: list[0].id, q: 3, plus: 2, roll: 1.0, aff: [['critdmg', 8, 0.5]] };
       n++;
     }
     cases.push({ label: sc + ' lv' + lv + ' fullgear' + n, player: mkPlayer(sc, lv, { vit: 20, str: 20 }, eq) });

@@ -41,6 +41,8 @@ var _pending_patches: Array[Dictionary] = []
 var my_id: int = 0
 var channel: int = 1
 var online: bool = false
+## 2 = chiến đấu do SERVER tính (server báo trong hello): app chỉ gửi ý định (cast / swing / hit), nhận ps / pb / php / pdie...
+var combat: int = 0
 
 func _ready() -> void:
 	set_process(false)
@@ -117,6 +119,7 @@ func _process(_delta: float) -> void:
 		var code := _peer.get_close_code()
 		if online:
 			online = false
+			combat = 0
 			disconnected_from_server.emit(code)
 		last_close_code = code
 		if not _close_handled:
@@ -169,7 +172,7 @@ func _dispatch(m: Dictionary) -> void:
 		return
 	match t:
 		"hello":
-			my_id = int(m.get("id", 0)); hello.emit(my_id)
+			my_id = int(m.get("id", 0)); combat = int(m.get("combat", 0)); hello.emit(my_id)
 		"room":
 			channel = int(m.get("ch", 1)); room.emit(m)
 		"mobs":
@@ -179,6 +182,8 @@ func _dispatch(m: Dictionary) -> void:
 			_pending_patches.append(m)
 		"chat": chat.emit(m)
 		"who", "join", "leave", "snap", "look", "msnap", "mspawn", "mhit", "mhp", "mdie", "mdel", "mresp", "mact", "sys", "chlist": players.emit(m)
+		# Chiến đấu do server tính: trạng thái người chơi, buff, bị đánh, chết, thú / linh thú, đạn trùm
+		"ps", "pb", "php", "pdie", "pheal", "cast_ok", "cast_no", "ast", "aact", "pslow", "bsh", "bsx", "bfx", "form_end": players.emit(m)
 		"party", "party_inv", "trade", "trade_inv", "trade_end": players.emit(m)
 		_: pass
 
@@ -208,10 +213,10 @@ func _heartbeat() -> void:
 		send(m)
 
 ## Gửi vị trí; có đổi thì gửi ngay, không đổi thì để heartbeat lo.
-func send_pos(map_id: String, x: float, y: float, facing: int, anim: String, enter: bool = false, hp_pct: int = -1) -> bool:
+func send_pos(map_id: String, x: float, y: float, facing: int, anim: String, enter: bool = false, hp_pct: int = -1, target_uid: int = -2) -> bool:
 	var ix := roundi(x); var iy := roundi(y)
 	var same_meta: bool = _pos_state.get("map") == map_id and _pos_state.get("f") == facing \
-		and _pos_state.get("a") == anim and _pos_state.get("h") == hp_pct
+		and _pos_state.get("a") == anim and _pos_state.get("h") == hp_pct and _pos_state.get("tg") == target_uid
 	var same: bool = same_meta and _pos_state.get("x") == ix and _pos_state.get("y") == iy
 	if same and not enter: return false
 	# Chỉ tọa độ đổi: giới hạn ~15 gói/giây (server chỉ phát lại 10 lần/giây). Đổi hướng / hoạt ảnh / map / máu
@@ -221,8 +226,9 @@ func send_pos(map_id: String, x: float, y: float, facing: int, anim: String, ent
 	_pos_sent_at = now
 	var m: Dictionary = {"t": "pos", "map": map_id, "x": ix, "y": iy, "f": facing, "a": anim}
 	if hp_pct >= 0: m["h"] = hp_pct
+	if target_uid > -2: m["tg"] = target_uid   # uid quái đang chỉ định tay (-1 = không): thú / bóng ma của server nhắm theo
 	if enter: m["r"] = 1
-	_pos_state = {"map": map_id, "x": ix, "y": iy, "f": facing, "a": anim, "h": hp_pct}
+	_pos_state = {"map": map_id, "x": ix, "y": iy, "f": facing, "a": anim, "h": hp_pct, "tg": target_uid}
 	return send(m)
 
 # ---- Các tin client → server (giữ đúng tên / tham số trong server/realtime/index.js) ----
@@ -233,6 +239,12 @@ func send_chat(text: String, ch: String = "map") -> bool:
 ## Gửi đòn trúng quái. Server đọc: u=uid quái, d=sát thương, k=loại (0 thường/1 kỹ năng/2 tuyệt/3 siêu), id=mã kỹ năng.
 ## `extra`: hiệu ứng điều khiển kèm đòn — slow / freeze / stun (giây), knock (px), src ("pet" | "shadow" | "player").
 func send_hit(target_uid: int, dmg: int, skill_id: String = "", kind: int = -1, dir: int = 1, crit: bool = false, extra: Dictionary = {}) -> bool:
+	# Chiến đấu do server tính: chỉ báo "đòn này trúng quái u" (kèm id kỹ năng, nhát nào "w"); KHÔNG gửi sát thương.
+	if combat >= 2:
+		var h := {"t": "hit", "u": target_uid, "dir": dir}
+		if not skill_id.is_empty(): h["id"] = skill_id
+		if extra.has("w") and str(extra["w"]) != "": h["w"] = str(extra["w"])
+		return send(h)
 	var k := kind
 	if k < 0: k = 1 if not skill_id.is_empty() else 0
 	# Khớp payload web (combat.js): c=0, dir=hướng đòn. Server đọc k để chọn trần sát thương.
@@ -241,6 +253,9 @@ func send_hit(target_uid: int, dmg: int, skill_id: String = "", kind: int = -1, 
 		if extra.has(key): m[key] = extra[key]
 	if not skill_id.is_empty(): m["id"] = skill_id
 	return send(m)
+
+## Vung vũ khí (đánh thường): server trừ thể lực thật và giữ nhịp đánh.
+func send_swing() -> bool: return send({"t": "swing"})
 
 func send_cast(skill_id: String, x: float, y: float, target: int = 0) -> bool:
 	return send({"t": "cast", "id": skill_id, "x": roundi(x), "y": roundi(y), "target": target})

@@ -181,11 +181,13 @@ func _calc_hit(mob: Node2D, mult: float, boss_bonus: float, pierce: Dictionary, 
 	var crit_p := minf(90.0, float(Game.stats.get("crit", 3.0)) + _buff_sum("crit"))
 	var crit := randf() * 100.0 < crit_p
 	if crit:
+		# Hệ số chí mạng cơ bản + Sát thương chí mạng từ trang bị (stats.critDmg), khớp web calcDamage
+		var crit_dmg := float(Game.stats.get("critDmg", 0.0)) / 100.0
 		if _shadow_crit and Game.has_passive("sat_thu"):
-			dmg *= 2.5
+			dmg *= 2.5 + crit_dmg
 			_shadow_crit = false
 		else:
-			dmg *= 1.8 if Game.has_passive("cung_thu") else 1.6
+			dmg *= (1.8 if Game.has_passive("cung_thu") else 1.6) + crit_dmg
 	var out := maxi(1, int(roundf(dmg)))
 	# Kháng đòn thường áp sau chí mạng + làm tròn (web: combat.js damageMonster)
 	if basic and mob.resist > 0.0: out = maxi(1, int(roundf(float(out) * (1.0 - mob.resist))))
@@ -246,6 +248,7 @@ func _strike(range_px: float, skill_id: String, power: float, kind: int, hits: i
 		# Hất văng / choáng dồn vào nhát CUỐI; làm chậm / đóng băng / phá giáp thì nhát nào cũng ăn (như web)
 		var hx := extra.duplicate()
 		hx["only_target"] = true
+		hx["w"] = "f" if (extra.has("finisher") and is_last) else ("l" if is_last else "p")   # server tự tra sức mạnh của nhát
 		if not is_last:
 			hx["knock"] = 0.0
 			hx["stun"] = 0.0
@@ -259,6 +262,29 @@ func _after(sec: float, cb: Callable) -> void:
 
 ## Lõi một đòn lên một con quái: tính sát thương, hiệu ứng trang bị, gửi server, hút máu, dây chuyền.
 func _hit_mob(u: int, mob: Node2D, mult: float, kind: int, skill_id: String, extra: Dictionary, ctx: Dictionary) -> void:
+	# Chiến đấu do SERVER tính: chỉ báo đòn trúng quái u (kèm id kỹ năng, nhát nào "w"). Sát thương, chí mạng, buff, hút máu,
+	# phá giáp, khống chế đều do server tính và trả về qua mhit (số, tia lửa, âm thanh vẽ lúc đó).
+	if Socket.combat >= 2:
+		var sdir := 1 if mob.position.x >= _player.position.x else -1
+		_last_hit_uid = u
+		_last_hit_at = Time.get_ticks_msec()
+		if skill_id != "" and _skill_fx != null and _skill_fx.has_method("play_hit"):
+			_skill_fx.play_hit(skill_id, (mob.body_rect() as Rect2).get_center(), sdir)
+		Socket.send_hit(u, 0, skill_id, kind, sdir, false, {"w": str(extra.get("w", ""))})
+		_predict_hit(u, mob, 0, false, sdir)   # chỉ nháy / tia lửa / âm thanh ngay; số và máu quái do server (mhit)
+		if extra.has("chain"):
+			var sb: Dictionary = extra.get("chainBudget", {"n": 6})
+			var sleft := int(sb.get("n", 6))
+			var srad := float(extra.get("chainRadius", 150.0))
+			for u3 in _mobs.keys():
+				if sleft <= 0: break
+				var o3: Node2D = _mobs[u3]
+				if int(u3) == u or not is_instance_valid(o3) or not o3.alive or bool(o3.passive): continue
+				if o3.position.distance_to(mob.position) <= srad:
+					sleft -= 1
+					sb["n"] = sleft
+					Socket.send_hit(int(u3), 0, skill_id, kind, sdir, false, {"w": "ch"})
+		return
 	var m2 := mult
 	# Kỹ năng gấp bội lên quái đang bị làm chậm / đóng băng
 	if extra.has("vsSlowed") and (int(mob.flags) & 3) != 0: m2 *= float(extra["vsSlowed"])
@@ -296,6 +322,7 @@ func _hit_mob(u: int, mob: Node2D, mult: float, kind: int, skill_id: String, ext
 	if skill_id != "" and _skill_fx != null and _skill_fx.has_method("play_hit"):
 		_skill_fx.play_hit(skill_id, (mob.body_rect() as Rect2).get_center(), 1 if mob.position.x >= _player.position.x else -1)   # hiệu ứng riêng của kỹ năng trên đúng quái bị trúng
 	Socket.send_hit(u, dmg, skill_id, kind, dir, bool(r["crit"]), hit_x)
+	_predict_hit(u, mob, dmg, bool(r["crit"]), dir)
 	if not bool(mob.passive) and not _dead:
 		var mxh := int(Game.stats.get("maxHp", 1))
 		var ls := float(ctx["lifesteal"])
@@ -318,6 +345,36 @@ func _hit_mob(u: int, mob: Node2D, mult: float, kind: int, skill_id: String, ext
 				cbud["n"] = budget
 				var rc := _calc_hit(o, m2 * float(extra["chain"]), float(ctx["boss"]), ctx["pierce"], false)
 				Socket.send_hit(int(u2), int(rc["dmg"]), skill_id, kind, dir, bool(rc["crit"]))
+
+## Dự đoán phía máy khách: hiện ngay tia lửa / nháy / số / âm thanh / trừ máu tạm, không chờ server (mạng lag vẫn có phản hồi).
+## Server vẫn là nguồn sự thật: "mhit" về sau sẽ ghi đè máu và bỏ qua phần hiệu ứng đã hiện (xem take_pred).
+var _pred: Dictionary = {}   # uid quái -> [thời điểm ms, ...] các đòn đã hiện trước
+
+func _predict_hit(u: int, mob: Node2D, dmg: int, crit: bool, dir: int) -> void:
+	if bool(mob.passive) or not is_instance_valid(mob): return
+	var now := Time.get_ticks_msec()
+	var q: Array = _pred.get(u, [])
+	q.append(now)
+	if q.size() > 12: q = q.slice(q.size() - 12)
+	_pred[u] = q
+	if dmg > 0 and mob.hp > 1: mob.set_hp(maxi(1, int(mob.hp) - dmg), int(mob.max_hp))   # trừ máu tạm, không tự giết: cái chết do server quyết
+	mob.hit_flash()
+	_fxs.hit_spark(mob.position + Vector2(0, -mob._height * 0.5), crit, dir)
+	Audio.play("crit" if crit else "hit")
+	if dmg > 0 and Settings.show_damage:
+		FloatText.spawn(_fx, mob.position + Vector2(randf_range(-8, 8), -mob._height - 6.0), ("%d!" if crit else "%d") % dmg,
+			Color(1.0, 0.84, 0.25) if crit else Color.WHITE, 22 if crit else 16)
+
+## Server báo "mhit" của mình: true nếu đòn này đã được dự đoán hiện trước (bỏ qua hiệu ứng để khỏi lặp).
+func take_pred(u: int) -> bool:
+	var q: Array = _pred.get(u, [])
+	var now := Time.get_ticks_msec()
+	while not q.is_empty() and now - int(q[0]) > 4000: q.pop_front()   # đòn bị server từ chối/mất gói: bỏ
+	if q.is_empty():
+		_pred.erase(u)
+		return false
+	q.pop_front()
+	return true
 
 ## o: speed, range, mult (đã nhân skillMul), angle, dy, pierce, skill_id, kind, extra, color, basic, arrow
 func _shoot(o: Dictionary) -> void:
@@ -460,6 +517,18 @@ func _skill_damage(id: String, sk: Dictionary, stype: String, kind: int) -> void
 				_shadow_focus = int(target.uid); _shadow_focus_until = Time.get_ticks_msec() + 6000
 			_strike_shape({"kind": "circle", "cx": cx2, "cy": cy2, "r": float(sk.get("radius", 200.0))}, id, power, kind, sx)
 
+## Server từ chối lần dùng chiêu (thiếu MP / thể lực, chưa hồi chiêu, bị phong ấn...): gỡ hồi chiêu tạm và buff tạm ở máy mình.
+func on_cast_denied(msg: Dictionary) -> void:
+	var id := str(msg.get("id", ""))
+	if id.is_empty(): return
+	for i in range(9):
+		if _btn_skill(i) == id:
+			_cd_until[i] = 0
+			if _hud_node: _hud_node.start_cooldown(i, 0.0)
+	_buffs.erase(id)
+	var why: String = {"mp": "Không đủ năng lượng!", "sta": "Hết thể lực!", "cd": "Kỹ năng chưa hồi xong.", "lock": "Kỹ năng đang bị phong ấn.", "mplock": "Năng lượng đang bị phong ấn."}.get(str(msg.get("why", "")), "")
+	if why != "" and _hud_node: _hud_node.toast(why, "warn")
+
 func _nearest_mob(range_x: float, reach_y: float) -> Node2D:
 	var best: Node2D = null
 	var bd := 1e9
@@ -481,6 +550,7 @@ func _on_attack() -> void:
 	if now < _next_attack: return
 	var w := _weapon()
 	if not _spend_sta(_attack_sta_cost()): return
+	if Socket.combat >= 2: Socket.send_swing()   # server trừ thể lực thật và giữ nhịp đánh
 	_next_attack = now + int(float(w.get("cooldown", 360.0)) / (1.0 + _buff_sum("speed")))
 	_attack_until = now + 280
 	var style := str(w.get("style", "melee"))
@@ -557,8 +627,9 @@ func _cast(index: int) -> void:
 				Socket.send({"t": "exec", "u": int(exec_target.get("uid")), "bua": 0})
 				_fxs.ring(exec_target.position, Color(1, 1, 1), 90.0, 0.5, 5.0)
 				shake(5.0, 0.25)
-				Game.hp = 0
-				_die()
+				if Socket.combat < 2:
+					Game.hp = 0
+					_die()
 		"dash":
 			var x0 := _player.position.x
 			_dash(float(sk.get("distance", 170.0)))
@@ -570,7 +641,9 @@ func _cast(index: int) -> void:
 			var dshape := {"kind": "rect", "cx": (da + db) * 0.5, "cy": _player.position.y, "w": db - da + 50.0, "h": 64.0}
 			var dx := _skill_extra(sk)
 			if float(sk.get("power", 0.0)) > 0.0: _strike_shape(dshape, id, float(sk["power"]), kind, dx)
-			if float(sk.get("after", 0.0)) > 0.0: _after(0.18, func(): _strike_shape(dshape, id, float(sk["after"]), kind, dx))
+			if float(sk.get("after", 0.0)) > 0.0:
+				var dxa := dx.duplicate(); dxa["w"] = "a"
+				_after(0.18, func(): _strike_shape(dshape, id, float(sk["after"]), kind, dxa))
 		"melee", "backstep":
 			if not custom_fx: _fxs.slash(_player.position + Vector2(0, 6), _facing, Color(1.0, 0.85, 0.5), 1.5)
 		"guard", "manashield", "buff":
@@ -578,7 +651,7 @@ func _cast(index: int) -> void:
 			if not custom_fx: _fxs.shield(_player.position + Vector2(0, 26), Color(0.45, 0.72, 1.0) if stype != "buff" else Color(1.0, 0.85, 0.4))
 		"heal":
 			_skill_heal(float(sk.get("heal", 0.0)))
-			if float(sk.get("mpHeal", 0.0)) > 0.0:
+			if float(sk.get("mpHeal", 0.0)) > 0.0 and Socket.combat < 2:
 				var mxm := int(Game.stats.get("maxMp", 1))
 				var gm := int(roundf(float(mxm) * float(sk["mpHeal"])))
 				Game.mp = mini(mxm, Game.mp + gm)

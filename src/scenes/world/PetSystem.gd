@@ -42,10 +42,9 @@ func _companion_ids() -> Array:
 		if typeof(owned) == TYPE_ARRAY and (owned as Array).has(s) and not Data.mount(s).is_empty() and not out.has(s): out.append(s)
 	return out
 
-## Chỉ số thú = chỉ số cố định theo loài + trang bị thú (port companionStats).
+## Chỉ số thú = đường cong thú theo cấp chủ × hệ số loài + trang bị thú (port companionStats).
 func _companion_stats(id: String) -> Dictionary:
-	var mt: Dictionary = Data.mount(id)
-	var st := {"maxHp": float(mt.get("hp", 1000)), "maxMp": float(mt.get("mp", 60)), "maxSta": float(mt.get("sta", 100)), "atk": float(mt.get("atk", 100)), "def": float(mt.get("def", 100))}
+	var st := Formulas.companion_base(id, int(Game.player.get("level", 1)))
 	var gear: Dictionary = Game._as_dict(Game._as_dict(Game.player.get("petGear", {})).get(id, {}))
 	var table: Dictionary = Game._as_dict(Data.calc.get("PET_GEAR", {}))
 	for slot in gear.keys():

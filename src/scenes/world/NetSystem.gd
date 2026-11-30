@@ -280,6 +280,9 @@ func _on_players(msg: Dictionary) -> void:
 		_on_mob_packet(msg); return
 	if t in ["party", "party_inv", "trade", "trade_inv", "trade_end", "chlist"]:
 		Social.on_message(msg); return
+	# Chiến đấu do server tính: LifeSystem dựng lại trạng thái / hiệu ứng từ các gói này
+	if t in ["ps", "pb", "php", "pdie", "pheal", "cast_ok", "cast_no", "ast", "aact", "pslow", "bsh", "bsx", "bfx", "form_end"]:
+		w.life.on_server_msg(msg); return
 	match t:
 		"room":
 			for id in _players.keys(): (_players[id] as Node).queue_free()
@@ -399,6 +402,10 @@ func _on_mob_packet(msg: Dictionary) -> void:
 			if n4 == null or not n4.alive: return
 			n4.set_hp(int(msg.get("hp", 0)), n4.max_hp)
 			var mine := int(msg.get("by", -1)) == Socket.my_id
+			if mine and w.combat.take_pred(int(msg.get("u", 0))):
+				var crit0 := int(msg.get("c", 0)) == 1   # nháy / tia lửa / âm thanh đã hiện lúc đánh; chỉ thêm số thật của server
+				if Socket.combat >= 2 and Settings.show_damage: FloatText.spawn(_fx, n4.position + Vector2(randf_range(-8, 8), -n4._height - 6.0), ("%d!" if crit0 else "%d") % int(msg.get("d", 0)), Color(1.0, 0.84, 0.25) if crit0 else Color.WHITE, 22 if crit0 else 16)
+				return   # đã hiện ngay lúc đánh, chỉ cập nhật máu thật
 			if not mine:
 				var now := Time.get_ticks_msec()
 				if now - _other_fx_at > 1000: _other_fx_at = now; _other_fx_n = 0

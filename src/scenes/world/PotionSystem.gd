@@ -113,5 +113,5 @@ func _use_quick_potion(kind: String) -> void:
 	_hud_node.potion_cooldown(kind, 0.45)
 	_fxs.heal(_player.position)
 	Audio.play("pickup", 0.9)
-	# Gửi máu/MP tức thời như web: server cộng bình vào giá trị này, không phải giá trị lưu cũ
-	Net.action("use", {"item": iid, "hp": Game.hp, "mp": Game.mp}, {"silent": true})
+	# Máu / MP thật do server giữ: chỉ báo dùng bình, server cộng và gửi gói ps (không còn gửi máu / MP của máy khách)
+	Net.action("use", {"item": iid}, {"silent": true})

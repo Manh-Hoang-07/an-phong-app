@@ -232,7 +232,7 @@ func _rebuild_options() -> void:
 			for e in pl.get("bag", []):
 				if typeof(e) == TYPE_DICTIONARY and str(e.get("id", "")) == "sach_tay_ky_nang": books += int(e.get("n", e.get("qty", 1)))
 			if books > 0:
-				_opt("Tẩy điểm kỹ năng (1 Sách Tẩy + %d xu)" % (100 * int(pl.get("level", 1))), "skills", false, func(): confirm_requested.emit("Tẩy điểm kỹ năng?", "Toàn bộ điểm kỹ năng sẽ được hoàn lại và kỹ năng đã học bị đặt lại.", "Tẩy điểm", func(): Net.action("reset_skills", {})))
+				_opt("Tẩy điểm kỹ năng (1 Sách Tẩy + %d xu)" % Formulas.reset_cost(int(pl.get("level", 1))), "skills", false, func(): confirm_requested.emit("Tẩy điểm kỹ năng?", "Toàn bộ điểm kỹ năng sẽ được hoàn lại và kỹ năng đã học bị đặt lại.", "Tẩy điểm", func(): Net.action("reset_skills", {})))
 			else:
 				_opt("Tẩy điểm kỹ năng — cần 1 Sách Tẩy (mua ở Lầu Trân Bảo bằng Linh Ngọc)", "skills", false, Callable(), true)
 	# ---- Phụ tuyến do NPC này giao

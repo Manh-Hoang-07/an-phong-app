@@ -58,7 +58,7 @@ func _inst_stats(it: Dictionary) -> Dictionary:
 	var rv: Variant = it.get("roll", null)
 	var roll := float(rv) if rv != null else 1.0
 	var nh := float(Data.calc.get("NHIEM_STAT_MUL", 1.18)) if float(it.get("nhiem", 0)) > 0.0 else 1.0
-	var mul := roll * float(qm.get(str(q), 1.0)) * (1.0 + 0.08 * float(it.get("plus", 0))) * nh
+	var mul := roll * float(qm.get(str(q), 1.0)) * Formulas.upgrade_mul(int(item_def.get("level", 1)), int(it.get("plus", 0))) * nh
 	for k in st.keys():
 		if str(k) == "crit": all[k] = Formulas.r1(float(st[k]))
 		else: all[k] = float(roundi(float(st[k]) * mul))
@@ -138,9 +138,9 @@ func _fusion_bonus() -> Dictionary:
 	var souls: Variant = _as_dict(player.get("fusion", {})).get("souls", [])
 	if typeof(souls) != TYPE_ARRAY: return out
 	var mons: Dictionary = _as_dict(Data.calc.get("FUSION_MON", {}))
-	var curve: Array = Data.calc.get("MON_CURVE", [])
 	var fk: Dictionary = _as_dict(Data.calc.get("FUSION", {}))
-	if curve.is_empty(): return out
+	var sf: Dictionary = _as_dict(Formulas.bal("SHADOW_FRAC"))
+	var st_c: Dictionary = _as_dict(Data.STAMINA)
 	var owner_lv := maxi(1, int(player.get("level", 1)))
 	for soul in souls:
 		if typeof(soul) != TYPE_DICTIONARY: continue
@@ -151,15 +151,12 @@ func _fusion_bonus() -> Dictionary:
 		var slv := 1
 		if sd.get("lv", null) != null: slv = maxi(1, int(floorf(float(sd["lv"]))))
 		else: slv = maxi(1, int(sstats.get("level", 1)))
-		var base: Array = curve[clampi(int(mon.get("level", 1)) - 1, 0, curve.size() - 1)]
-		var now_c: Array = curve[clampi(slv - 1, 0, curve.size() - 1)]
-		var s_hp := maxf(1.0, roundf(float(mon.get("hp", 1)) * (float(now_c[0]) / float(base[0]))))
-		var s_def := roundf(float(mon.get("def", 0)) * (float(now_c[2]) / float(base[2])))
-		var c: Array = curve[clampi(mini(owner_lv, slv) - 1, 0, curve.size() - 1)]
-		out["hp"] += s_hp * float(fk.get("hp", 1))
-		out["mp"] += float(c[1]) * float(fk.get("mp", 1))
-		out["sta"] += float(c[2]) * float(fk.get("sta", 1))
-		out["def"] += s_def * float(fk.get("def", 1))
+		var ss := Formulas.shadow_stats(mon, slv)
+		var cl := mini(owner_lv, slv)   # cấp bị kẹp theo cấp chủ
+		out["hp"] += float(ss["hp"]) * float(fk.get("hp", 1))
+		out["mp"] += Formulas.ref("mp", float(cl)) * float(sf.get("mp", 0.15)) * float(fk.get("mp", 1))
+		out["sta"] += (float(st_c.get("base", 100)) + float(st_c.get("perLevel", 2)) * float(cl - 1)) * float(sf.get("sta", 0.15)) * float(fk.get("sta", 1))
+		out["def"] += float(ss["def"]) * float(fk.get("def", 1))
 	for k in out.keys(): out[k] = roundf(float(out[k]))
 	return out
 
@@ -170,17 +167,24 @@ func recalc_stats() -> void:
 	var school := str(player.get("school", ""))
 	var schools: Dictionary = _as_dict(Data.raw.get("SCHOOLS", {}))
 	var sc: Dictionary = _as_dict(schools.get(school, {}))
-	var base_sc: Dictionary = _as_dict(schools.get(str(sc.get("base", "")), {}))
 	var extra: Dictionary = _as_dict(_as_dict(Data.calc.get("SCHOOL_EXTRA", {})).get(school, {}))
-	var curve: Dictionary = _as_dict(sc.get("curve", {}))
-	if curve.is_empty(): curve = _as_dict(base_sc.get("curve", {}))
-	if curve.is_empty(): curve = _as_dict(Data.calc.get("NOVICE_CURVE", {"hp": [100, 50], "mp": [40, 6], "atk": [8, 5], "def": [2, 2.5]}))
+	# Đã chọn class: chỉ số gốc = REF × BASE_FRAC × vai trò (shared/balance.js, SCHOOLS[...].role); chưa chọn class (cấp 1-4): đường cong chung cũ.
+	var role: Dictionary = _as_dict(sc.get("role", {}))
+	var legacy := role.is_empty()
+	var novice: Dictionary = _as_dict(Data.calc.get("NOVICE_CURVE", {"hp": [100, 50], "mp": [40, 6], "atk": [8, 5], "def": [2, 2.5]}))
+	var base_frac: Dictionary = _as_dict(Formulas.bal("BASE_FRAC"))
+	var P: Dictionary = _as_dict(Formulas.bal("POINT"))
 	var evo_mul := float(Data.calc.get("EVOLUTION_MUL", 1.3)) if bool(sc.get("evolved", false)) else 1.0
 	var lvl := func(key: String) -> float:
-		var a: Array = curve.get(key, [0, 0])
-		return (float(a[0]) + float(a[1]) * float(lv - 1)) * evo_mul
+		if legacy:
+			var a: Array = novice.get(key, [0, 0])
+			return float(a[0]) + float(a[1]) * float(lv - 1)
+		return Formulas.ref(key, float(lv)) * float(base_frac.get(key, 0.45)) * float(role.get(key, 1.0)) * evo_mul
+	# Giá trị một điểm tiềm năng: tỉ lệ cố định của chỉ số chuẩn (chưa chọn class thì công thức cũ)
+	var pt := func(key: String, ref_key: String, old: float) -> float:
+		return old if legacy else float(P.get(key, 0.0)) * Formulas.ref(ref_key, float(lv))
 	# Cộng chỉ số 10 ô trang bị + Kỳ Nguyên đang bật
-	var eq := {"hp": 0.0, "mp": 0.0, "atk": 0.0, "def": 0.0, "crit": 0.0, "lifesteal": 0.0, "cdr": 0.0, "speed": 0.0, "boss": 0.0, "goldfind": 0.0, "expfind": 0.0, "sta": 0.0, "staRegen": 0.0, "skill": 0.0}
+	var eq := {"hp": 0.0, "mp": 0.0, "atk": 0.0, "def": 0.0, "crit": 0.0, "critdmg": 0.0, "lifesteal": 0.0, "cdr": 0.0, "speed": 0.0, "boss": 0.0, "goldfind": 0.0, "expfind": 0.0, "sta": 0.0, "staRegen": 0.0, "skill": 0.0}
 	var equip: Dictionary = _as_dict(player.get("equip", {}))
 	var nhiem := 0
 	for slot in Data.calc.get("SLOTS", []):
@@ -201,10 +205,10 @@ func recalc_stats() -> void:
 	var spi := int(pts.get("spi", 0))
 	var str_ := int(pts.get("str", 0))
 	var agi := int(pts.get("agi", 0))
-	var hp_v: float = float(lvl.call("hp")) + float(vit) * 10.0 + float(eq["hp"])
-	var mp_v: float = float(lvl.call("mp")) + float(spi) * 6.0 + float(eq["mp"])
-	var atk_v: float = float(lvl.call("atk")) + float(str_) * 2.0 + float(eq["atk"])
-	var def_v: float = float(lvl.call("def")) + floorf(float(vit) * 0.8) + float(eq["def"])
+	var hp_v: float = float(lvl.call("hp")) + float(vit) * float(pt.call("hp", "hp", 10.0)) + float(eq["hp"])
+	var mp_v: float = float(lvl.call("mp")) + float(spi) * float(pt.call("mp", "mp", 6.0)) + float(eq["mp"])
+	var atk_v: float = float(lvl.call("atk")) + float(str_) * float(pt.call("atk", "atk", 2.0)) + float(eq["atk"])
+	var def_v: float = float(lvl.call("def")) + (floorf(float(vit) * 0.8) if legacy else float(vit) * float(pt.call("def", "def", 0.0))) + float(eq["def"])
 	var crit: float = 3.0 + float(agi) * 0.4 + float(eq["crit"])
 	# Nội tại cốt truyện
 	var perk_mul := {"hp": 1.0, "mp": 1.0, "atk": 1.0, "def": 1.0}
@@ -265,7 +269,7 @@ func recalc_stats() -> void:
 	if typeof(wpn) == TYPE_DICTIONARY: wtype = str(Data.item(str((wpn as Dictionary).get("id", ""))).get("wtype", "tay"))
 	stats = {
 		"maxSta": max_sta, "maxHp": max_hp, "maxMp": max_mp, "atk": atk, "def": def,
-		"crit": minf(60.0, Formulas.r1(crit)), "speed": float(speed_final), "skillMul": skill_mul, "costMul": cost_mul, "wtype": wtype, "nhiem": nhiem,
+		"crit": minf(60.0, Formulas.r1(crit)), "critDmg": minf(120.0, Formulas.r1(float(eq["critdmg"]))), "speed": float(speed_final), "skillMul": skill_mul, "costMul": cost_mul, "wtype": wtype, "nhiem": nhiem,
 		"staRegen": maxf(0.0, Formulas.r1(float(eq["staRegen"]))),
 		"lifesteal": minf(15.0, Formulas.r1(float(eq["lifesteal"]) + float(bonus.get("lifestealAdd", 0.0)) + float(perk_add["lifestealAdd"]))),
 		"cdr": minf(30.0, Formulas.r1(float(eq["cdr"]) + float(perk_add["cdr"]) + float(bonus.get("cdrAdd", 0.0)))),

@@ -3,36 +3,36 @@
     "binh_mau_nho": {
       "name": "Bình máu nhỏ",
       "kind": "potion",
-      "hp": 80,
-      "price": 10,
+      "hp": 195,
+      "price": 12,
       "stack": true,
-      "desc": "Hồi 80 máu."
+      "desc": "Hồi 195 máu."
     },
     "binh_mau_vua": {
       "name": "Bình máu vừa",
       "kind": "potion",
-      "hp": 260,
-      "price": 40,
+      "hp": 450,
+      "price": 42,
       "level": 6,
       "stack": true,
-      "desc": "Hồi 260 máu."
+      "desc": "Hồi 450 máu."
     },
     "binh_nl_nho": {
       "name": "Bình năng lượng nhỏ",
       "kind": "potion",
-      "mp": 40,
-      "price": 12,
+      "mp": 88,
+      "price": 13,
       "stack": true,
-      "desc": "Hồi 40 năng lượng."
+      "desc": "Hồi 88 năng lượng."
     },
     "binh_nl_vua": {
       "name": "Bình năng lượng vừa",
       "kind": "potion",
-      "mp": 130,
-      "price": 45,
+      "mp": 232,
+      "price": 46,
       "level": 6,
       "stack": true,
-      "desc": "Hồi 130 năng lượng."
+      "desc": "Hồi 232 năng lượng."
     },
     "thuoc_nhiem_do": {
       "name": "Thuốc chữa nhiễm đỏ",
@@ -47,63 +47,64 @@
     "binh_mau_lon": {
       "name": "Bình máu lớn",
       "kind": "potion",
-      "hp": 700,
-      "price": 100,
+      "hp": 960,
+      "price": 98,
       "level": 11,
       "stack": true,
-      "desc": "Hồi 700 máu."
+      "desc": "Hồi 960 máu."
     },
     "binh_mau_dac": {
       "name": "Bình máu đặc biệt",
       "kind": "potion",
-      "hp": 1800,
-      "price": 250,
+      "hp": 1440,
+      "price": 173,
       "level": 21,
       "stack": true,
-      "desc": "Hồi 1800 máu."
+      "desc": "Hồi 1440 máu."
     },
     "binh_mau_than_thoai": {
       "name": "Bình máu thần thoại",
       "kind": "potion",
-      "hp": 6500,
-      "price": 1800,
+      "hp": 6750,
+      "price": 480,
       "level": 31,
       "stack": true,
-      "desc": "Hồi 6500 máu."
+      "desc": "Hồi 6750 máu."
     },
     "binh_nl_lon": {
       "name": "Bình năng lượng lớn",
       "kind": "potion",
-      "mp": 350,
-      "price": 100,
+      "mp": 432,
+      "price": 108,
       "level": 11,
       "stack": true,
-      "desc": "Hồi 350 năng lượng."
+      "desc": "Hồi 432 năng lượng."
     },
     "binh_nl_dac": {
       "name": "Bình năng lượng đặc biệt",
       "kind": "potion",
-      "mp": 900,
-      "price": 250,
+      "mp": 640,
+      "price": 190,
       "level": 21,
       "stack": true,
-      "desc": "Hồi 900 năng lượng."
+      "desc": "Hồi 640 năng lượng."
     },
     "binh_nl_than_thoai": {
       "name": "Bình năng lượng thần thoại",
       "kind": "potion",
-      "mp": 3200,
-      "price": 1800,
+      "mp": 2280,
+      "price": 528,
       "level": 31,
       "stack": true,
-      "desc": "Hồi 3200 năng lượng."
+      "desc": "Hồi 2280 năng lượng."
     },
     "da_cuong_hoa": {
       "name": "Đá cường hóa",
       "kind": "material",
       "price": 80,
       "stack": true,
-      "desc": "Dùng để nâng cấp trang bị ở Thợ rèn."
+      "desc": "Dùng để nâng cấp trang bị ở Thợ rèn.",
+      "stoneId": "da_cuong_hoa"
     },
     "bua_x2_kinh_nghiem": {
       "name": "Bùa nhân đôi kinh nghiệm",
@@ -122,21 +123,24 @@
       "kind": "material",
       "price": 300,
       "stack": true,
-      "desc": "Đá cường hóa chất lượng cao, dùng cho trang bị cấp 11 trở lên."
+      "desc": "Đá cường hóa chất lượng cao, dùng cho trang bị cấp 11 trở lên.",
+      "stoneId": "da_cuong_hoa_trung"
     },
     "da_cuong_hoa_cao": {
       "name": "Đá cường hóa cao",
       "kind": "material",
       "price": 1000,
       "stack": true,
-      "desc": "Đá cường hóa tinh khiết, dùng cho trang bị cấp 21 trở lên."
+      "desc": "Đá cường hóa tinh khiết, dùng cho trang bị cấp 21 trở lên.",
+      "stoneId": "da_cuong_hoa_cao"
     },
     "da_cuong_hoa_than_thoai": {
       "name": "Đá cường hóa thần thoại",
       "kind": "material",
       "price": 5000,
       "stack": true,
-      "desc": "Đá cường hóa tối thượng, dùng cho trang bị cấp 31 trở lên."
+      "desc": "Đá cường hóa tối thượng, dùng cho trang bị cấp 31 trở lên.",
+      "stoneId": "da_cuong_hoa_than_thoai"
     },
     "loi_tinh_van": {
       "name": "Lõi Tinh Vân",
@@ -245,7 +249,7 @@
       "petSlot": "yen",
       "refLv": 5,
       "stack": true,
-      "price": 725,
+      "price": 200,
       "desc": "Trang bị cho thú, ô Yên: tăng Máu. Thú cần đạt cấp 5."
     },
     "thu_yen_vua": {
@@ -254,7 +258,7 @@
       "petSlot": "yen",
       "refLv": 20,
       "stack": true,
-      "price": 8788,
+      "price": 900,
       "desc": "Trang bị cho thú, ô Yên: tăng Máu. Thú cần đạt cấp 20."
     },
     "thu_yen_lon": {
@@ -263,7 +267,7 @@
       "petSlot": "yen",
       "refLv": 40,
       "stack": true,
-      "price": 30603,
+      "price": 3200,
       "desc": "Trang bị cho thú, ô Yên: tăng Máu. Thú cần đạt cấp 40."
     },
     "thu_yen_dac": {
@@ -272,7 +276,7 @@
       "petSlot": "yen",
       "refLv": 60,
       "stack": true,
-      "price": 63494,
+      "price": 14000,
       "desc": "Trang bị cho thú, ô Yên: tăng Máu. Thú cần đạt cấp 60."
     },
     "thu_yen_than_thoai": {
@@ -281,7 +285,7 @@
       "petSlot": "yen",
       "refLv": 80,
       "stack": true,
-      "price": 106567,
+      "price": 26000,
       "desc": "Trang bị cho thú, ô Yên: tăng Máu. Thú cần đạt cấp 80."
     },
     "thu_cuong_nho": {
@@ -290,7 +294,7 @@
       "petSlot": "cuong",
       "refLv": 5,
       "stack": true,
-      "price": 725,
+      "price": 200,
       "desc": "Trang bị cho thú, ô Dây Cương: tăng Tấn công. Thú cần đạt cấp 5."
     },
     "thu_cuong_vua": {
@@ -299,7 +303,7 @@
       "petSlot": "cuong",
       "refLv": 20,
       "stack": true,
-      "price": 8788,
+      "price": 900,
       "desc": "Trang bị cho thú, ô Dây Cương: tăng Tấn công. Thú cần đạt cấp 20."
     },
     "thu_cuong_lon": {
@@ -308,7 +312,7 @@
       "petSlot": "cuong",
       "refLv": 40,
       "stack": true,
-      "price": 30603,
+      "price": 3200,
       "desc": "Trang bị cho thú, ô Dây Cương: tăng Tấn công. Thú cần đạt cấp 40."
     },
     "thu_cuong_dac": {
@@ -317,7 +321,7 @@
       "petSlot": "cuong",
       "refLv": 60,
       "stack": true,
-      "price": 63494,
+      "price": 14000,
       "desc": "Trang bị cho thú, ô Dây Cương: tăng Tấn công. Thú cần đạt cấp 60."
     },
     "thu_cuong_than_thoai": {
@@ -326,7 +330,7 @@
       "petSlot": "cuong",
       "refLv": 80,
       "stack": true,
-      "price": 106567,
+      "price": 26000,
       "desc": "Trang bị cho thú, ô Dây Cương: tăng Tấn công. Thú cần đạt cấp 80."
     },
     "thu_giap_nho": {
@@ -335,7 +339,7 @@
       "petSlot": "giap",
       "refLv": 5,
       "stack": true,
-      "price": 725,
+      "price": 200,
       "desc": "Trang bị cho thú, ô Giáp Thú: tăng Phòng thủ. Thú cần đạt cấp 5."
     },
     "thu_giap_vua": {
@@ -344,7 +348,7 @@
       "petSlot": "giap",
       "refLv": 20,
       "stack": true,
-      "price": 8788,
+      "price": 900,
       "desc": "Trang bị cho thú, ô Giáp Thú: tăng Phòng thủ. Thú cần đạt cấp 20."
     },
     "thu_giap_lon": {
@@ -353,7 +357,7 @@
       "petSlot": "giap",
       "refLv": 40,
       "stack": true,
-      "price": 30603,
+      "price": 3200,
       "desc": "Trang bị cho thú, ô Giáp Thú: tăng Phòng thủ. Thú cần đạt cấp 40."
     },
     "thu_giap_dac": {
@@ -362,7 +366,7 @@
       "petSlot": "giap",
       "refLv": 60,
       "stack": true,
-      "price": 63494,
+      "price": 14000,
       "desc": "Trang bị cho thú, ô Giáp Thú: tăng Phòng thủ. Thú cần đạt cấp 60."
     },
     "thu_giap_than_thoai": {
@@ -371,7 +375,7 @@
       "petSlot": "giap",
       "refLv": 80,
       "stack": true,
-      "price": 106567,
+      "price": 26000,
       "desc": "Trang bị cho thú, ô Giáp Thú: tăng Phòng thủ. Thú cần đạt cấp 80."
     },
     "thu_vong_nho": {
@@ -380,7 +384,7 @@
       "petSlot": "vong",
       "refLv": 5,
       "stack": true,
-      "price": 725,
+      "price": 200,
       "desc": "Trang bị cho thú, ô Vòng Cổ: tăng Máu, tấn công, phòng thủ (ít hơn). Thú cần đạt cấp 5."
     },
     "thu_vong_vua": {
@@ -389,7 +393,7 @@
       "petSlot": "vong",
       "refLv": 20,
       "stack": true,
-      "price": 8788,
+      "price": 900,
       "desc": "Trang bị cho thú, ô Vòng Cổ: tăng Máu, tấn công, phòng thủ (ít hơn). Thú cần đạt cấp 20."
     },
     "thu_vong_lon": {
@@ -398,7 +402,7 @@
       "petSlot": "vong",
       "refLv": 40,
       "stack": true,
-      "price": 30603,
+      "price": 3200,
       "desc": "Trang bị cho thú, ô Vòng Cổ: tăng Máu, tấn công, phòng thủ (ít hơn). Thú cần đạt cấp 40."
     },
     "thu_vong_dac": {
@@ -407,7 +411,7 @@
       "petSlot": "vong",
       "refLv": 60,
       "stack": true,
-      "price": 63494,
+      "price": 14000,
       "desc": "Trang bị cho thú, ô Vòng Cổ: tăng Máu, tấn công, phòng thủ (ít hơn). Thú cần đạt cấp 60."
     },
     "thu_vong_than_thoai": {
@@ -416,7 +420,7 @@
       "petSlot": "vong",
       "refLv": 80,
       "stack": true,
-      "price": 106567,
+      "price": 26000,
       "desc": "Trang bị cho thú, ô Vòng Cổ: tăng Máu, tấn công, phòng thủ (ít hơn). Thú cần đạt cấp 80."
     },
     "manh_vai_den": {
@@ -617,8 +621,8 @@
       "wtype": "kiem",
       "school": "kiem_si",
       "level": 1,
-      "stats": {"atk": 14},
-      "price": 153
+      "stats": {"atk": 19, "def": 1, "hp": 21, "mp": 18},
+      "price": 80
     },
     "cung_go": {
       "name": "Cung gỗ sồi",
@@ -627,8 +631,8 @@
       "wtype": "cung",
       "school": "cung_thu",
       "level": 1,
-      "stats": {"atk": 13, "crit": 2},
-      "price": 153
+      "stats": {"atk": 18, "hp": 21, "mp": 18, "crit": 1},
+      "price": 80
     },
     "truong_go": {
       "name": "Trượng gỗ",
@@ -637,8 +641,8 @@
       "wtype": "truong",
       "school": "phap_su",
       "level": 1,
-      "stats": {"atk": 11, "mp": 20},
-      "price": 153
+      "stats": {"atk": 15, "def": 1, "hp": 21, "mp": 27},
+      "price": 80
     },
     "kiem_thach_quy": {
       "name": "Kiếm Thạch Vương",
@@ -648,8 +652,8 @@
       "school": "kiem_si",
       "level": 11,
       "minQ": 3,
-      "stats": {"atk": 36, "def": 4, "hp": 50},
-      "price": 813
+      "stats": {"atk": 36, "def": 2, "hp": 51, "mp": 37},
+      "price": 900
     },
     "cung_thach_vuong": {
       "name": "Cung Thạch Vương",
@@ -659,8 +663,8 @@
       "school": "cung_thu",
       "level": 11,
       "minQ": 3,
-      "stats": {"atk": 34, "crit": 6},
-      "price": 813
+      "stats": {"atk": 34, "hp": 51, "mp": 37, "crit": 4},
+      "price": 900
     },
     "truong_thach_vuong": {
       "name": "Trượng Thạch Vương",
@@ -670,8 +674,8 @@
       "school": "phap_su",
       "level": 11,
       "minQ": 3,
-      "stats": {"atk": 29, "mp": 70, "hp": 80},
-      "price": 813
+      "stats": {"atk": 29, "def": 2, "hp": 51, "mp": 55},
+      "price": 900
     },
     "kiem_bang_long": {
       "name": "Kiếm Băng Long",
@@ -681,8 +685,8 @@
       "school": "kiem_si",
       "level": 21,
       "minQ": 3,
-      "stats": {"atk": 54, "def": 6, "hp": 80},
-      "price": 1440
+      "stats": {"atk": 57, "def": 3, "hp": 82, "mp": 59},
+      "price": 1900
     },
     "cung_bang_long": {
       "name": "Cung Băng Long",
@@ -692,8 +696,8 @@
       "school": "cung_thu",
       "level": 21,
       "minQ": 3,
-      "stats": {"atk": 51, "crit": 9, "hp": 50},
-      "price": 1440
+      "stats": {"atk": 55, "hp": 82, "mp": 59, "crit": 5},
+      "price": 1900
     },
     "truong_bang_long": {
       "name": "Trượng Băng Long",
@@ -703,8 +707,8 @@
       "school": "phap_su",
       "level": 21,
       "minQ": 3,
-      "stats": {"atk": 43, "mp": 100, "hp": 120},
-      "price": 1440
+      "stats": {"atk": 46, "def": 3, "hp": 82, "mp": 89},
+      "price": 1900
     },
     "kiem_luu_tru": {
       "name": "Kiếm Lưu Trữ",
@@ -714,8 +718,8 @@
       "school": "kiem_si",
       "level": 31,
       "minQ": 3,
-      "stats": {"atk": 78, "def": 9, "hp": 120},
-      "price": 3170
+      "stats": {"atk": 82, "def": 4, "hp": 113, "mp": 86},
+      "price": 3160
     },
     "cung_luu_tru": {
       "name": "Cung Lưu Trữ",
@@ -725,8 +729,8 @@
       "school": "cung_thu",
       "level": 31,
       "minQ": 3,
-      "stats": {"atk": 73, "crit": 13, "hp": 80},
-      "price": 3170
+      "stats": {"atk": 78, "hp": 113, "mp": 86, "crit": 8},
+      "price": 3160
     },
     "truong_luu_tru": {
       "name": "Trượng Lưu Trữ",
@@ -736,8 +740,8 @@
       "school": "phap_su",
       "level": 31,
       "minQ": 3,
-      "stats": {"atk": 62, "mp": 140, "hp": 170},
-      "price": 3170
+      "stats": {"atk": 66, "def": 4, "hp": 113, "mp": 129},
+      "price": 3160
     },
     "kiem_vinh_hang": {
       "name": "Kiếm Vĩnh Hằng",
@@ -747,8 +751,8 @@
       "school": "kiem_si",
       "level": 41,
       "minQ": 3,
-      "stats": {"atk": 110, "def": 12, "hp": 180},
-      "price": 14100
+      "stats": {"atk": 128, "def": 6, "hp": 158, "mp": 117},
+      "price": 7360
     },
     "cung_vinh_hang": {
       "name": "Cung Vĩnh Hằng",
@@ -758,8 +762,8 @@
       "school": "cung_thu",
       "level": 41,
       "minQ": 3,
-      "stats": {"atk": 104, "crit": 18, "hp": 120},
-      "price": 14100
+      "stats": {"atk": 122, "hp": 158, "mp": 117, "crit": 11},
+      "price": 7360
     },
     "truong_vinh_hang": {
       "name": "Trượng Vĩnh Hằng",
@@ -769,8 +773,8 @@
       "school": "phap_su",
       "level": 41,
       "minQ": 3,
-      "stats": {"atk": 88, "mp": 190, "hp": 240},
-      "price": 14100
+      "stats": {"atk": 102, "def": 6, "hp": 158, "mp": 176},
+      "price": 7360
     },
     "kiem_thien_khoi": {
       "name": "Kiếm Thiên Khôi",
@@ -780,8 +784,8 @@
       "school": "kiem_si",
       "level": 51,
       "minQ": 3,
-      "stats": {"atk": 145, "def": 9, "hp": 217, "mp": 144},
-      "price": 36400
+      "stats": {"atk": 160, "def": 8, "hp": 204, "mp": 140},
+      "price": 17200
     },
     "cung_thien_khoi": {
       "name": "Cung Thiên Khôi",
@@ -791,8 +795,8 @@
       "school": "cung_thu",
       "level": 51,
       "minQ": 3,
-      "stats": {"atk": 138, "hp": 217, "mp": 144, "crit": 20},
-      "price": 36400
+      "stats": {"atk": 152, "hp": 204, "mp": 140, "crit": 12},
+      "price": 17200
     },
     "truong_thien_khoi": {
       "name": "Trượng Thiên Khôi",
@@ -802,8 +806,8 @@
       "school": "phap_su",
       "level": 51,
       "minQ": 3,
-      "stats": {"atk": 116, "def": 9, "hp": 217, "mp": 216},
-      "price": 36400
+      "stats": {"atk": 128, "def": 8, "hp": 204, "mp": 210},
+      "price": 17200
     },
     "kiem_long_mach": {
       "name": "Kiếm Long Mạch",
@@ -813,8 +817,8 @@
       "school": "kiem_si",
       "level": 61,
       "minQ": 3,
-      "stats": {"atk": 165, "def": 10, "hp": 267, "mp": 177},
-      "price": 43000
+      "stats": {"atk": 192, "def": 10, "hp": 254, "mp": 166},
+      "price": 29200
     },
     "cung_long_mach": {
       "name": "Cung Long Mạch",
@@ -824,8 +828,8 @@
       "school": "cung_thu",
       "level": 61,
       "minQ": 3,
-      "stats": {"atk": 157, "hp": 267, "mp": 177, "crit": 22},
-      "price": 43000
+      "stats": {"atk": 183, "hp": 254, "mp": 166, "crit": 13},
+      "price": 29200
     },
     "truong_long_mach": {
       "name": "Trượng Long Mạch",
@@ -835,8 +839,8 @@
       "school": "phap_su",
       "level": 61,
       "minQ": 3,
-      "stats": {"atk": 132, "def": 10, "hp": 267, "mp": 266},
-      "price": 43000
+      "stats": {"atk": 154, "def": 10, "hp": 254, "mp": 249},
+      "price": 29200
     },
     "kiem_tinh_van": {
       "name": "Kiếm Tinh Vân",
@@ -846,8 +850,8 @@
       "school": "kiem_si",
       "level": 71,
       "minQ": 3,
-      "stats": {"atk": 185, "def": 12, "hp": 317, "mp": 211},
-      "price": 49600
+      "stats": {"atk": 225, "def": 11, "hp": 312, "mp": 194},
+      "price": 41200
     },
     "cung_tinh_van": {
       "name": "Cung Tinh Vân",
@@ -857,8 +861,8 @@
       "school": "cung_thu",
       "level": 71,
       "minQ": 3,
-      "stats": {"atk": 176, "hp": 317, "mp": 211, "crit": 24},
-      "price": 49600
+      "stats": {"atk": 214, "hp": 312, "mp": 194, "crit": 14},
+      "price": 41200
     },
     "truong_tinh_van": {
       "name": "Trượng Tinh Vân",
@@ -868,8 +872,8 @@
       "school": "phap_su",
       "level": 71,
       "minQ": 3,
-      "stats": {"atk": 148, "def": 12, "hp": 317, "mp": 317},
-      "price": 49600
+      "stats": {"atk": 180, "def": 11, "hp": 312, "mp": 290},
+      "price": 41200
     },
     "kiem_than_mong": {
       "name": "Kiếm Thần Mộng",
@@ -879,8 +883,8 @@
       "school": "kiem_si",
       "level": 81,
       "minQ": 3,
-      "stats": {"atk": 205, "def": 14, "hp": 367, "mp": 244},
-      "price": 56300
+      "stats": {"atk": 258, "def": 14, "hp": 373, "mp": 217},
+      "price": 53000
     },
     "cung_than_mong": {
       "name": "Cung Thần Mộng",
@@ -890,8 +894,8 @@
       "school": "cung_thu",
       "level": 81,
       "minQ": 3,
-      "stats": {"atk": 195, "hp": 367, "mp": 244, "crit": 26},
-      "price": 56300
+      "stats": {"atk": 246, "hp": 373, "mp": 217, "crit": 16},
+      "price": 53000
     },
     "truong_than_mong": {
       "name": "Trượng Thần Mộng",
@@ -901,8 +905,8 @@
       "school": "phap_su",
       "level": 81,
       "minQ": 3,
-      "stats": {"atk": 164, "def": 14, "hp": 367, "mp": 366},
-      "price": 56300
+      "stats": {"atk": 207, "def": 14, "hp": 373, "mp": 325},
+      "price": 53000
     },
     "kiem_sang_the": {
       "name": "Kiếm Sáng Thế",
@@ -912,8 +916,8 @@
       "school": "kiem_si",
       "level": 91,
       "minQ": 3,
-      "stats": {"atk": 225, "def": 16, "hp": 417, "mp": 277},
-      "price": 62900
+      "stats": {"atk": 289, "def": 16, "hp": 435, "mp": 238},
+      "price": 63000
     },
     "cung_sang_the": {
       "name": "Cung Sáng Thế",
@@ -923,8 +927,8 @@
       "school": "cung_thu",
       "level": 91,
       "minQ": 3,
-      "stats": {"atk": 214, "hp": 417, "mp": 277, "crit": 28},
-      "price": 62900
+      "stats": {"atk": 275, "hp": 435, "mp": 238, "crit": 17},
+      "price": 63000
     },
     "truong_sang_the": {
       "name": "Trượng Sáng Thế",
@@ -934,8 +938,8 @@
       "school": "phap_su",
       "level": 91,
       "minQ": 3,
-      "stats": {"atk": 180, "def": 16, "hp": 417, "mp": 416},
-      "price": 62900
+      "stats": {"atk": 231, "def": 16, "hp": 435, "mp": 356},
+      "price": 63000
     },
     "song_dao_lam_suong": {
       "name": "Song Đao Lam Sương",
@@ -983,8 +987,8 @@
       "kind": "armor",
       "slot": "mu",
       "level": 5,
-      "stats": {"def": 4, "hp": 32},
-      "price": 189
+      "stats": {"def": 3, "hp": 42, "mp": 16},
+      "price": 250
     },
     "mu_thach_quy": {
       "name": "Mũ Thạch Vương",
@@ -992,8 +996,8 @@
       "slot": "mu",
       "level": 15,
       "minQ": 3,
-      "stats": {"def": 9, "hp": 90, "mp": 20},
-      "price": 651
+      "stats": {"def": 7, "hp": 100, "mp": 33},
+      "price": 813
     },
     "mu_bang_long": {
       "name": "Mũ Băng Long",
@@ -1001,8 +1005,8 @@
       "slot": "mu",
       "level": 25,
       "minQ": 3,
-      "stats": {"def": 14, "hp": 150, "mp": 30},
-      "price": 1320
+      "stats": {"def": 12, "hp": 164, "mp": 52},
+      "price": 1438
     },
     "mu_luu_tru": {
       "name": "Mũ Lưu Trữ",
@@ -1010,8 +1014,8 @@
       "slot": "mu",
       "level": 35,
       "minQ": 3,
-      "stats": {"def": 20, "hp": 230, "mp": 45},
-      "price": 2960
+      "stats": {"def": 17, "hp": 224, "mp": 76},
+      "price": 2875
     },
     "mu_vinh_hang": {
       "name": "Mũ Vĩnh Hằng",
@@ -1019,8 +1023,8 @@
       "slot": "mu",
       "level": 45,
       "minQ": 3,
-      "stats": {"def": 28, "hp": 340, "mp": 65},
-      "price": 13300
+      "stats": {"def": 24, "hp": 313, "mp": 104},
+      "price": 7000
     },
     "mu_thien_khoi": {
       "name": "Mũ Thiên Khôi",
@@ -1028,8 +1032,8 @@
       "slot": "mu",
       "level": 55,
       "minQ": 3,
-      "stats": {"def": 35, "hp": 433, "mp": 144},
-      "price": 36400
+      "stats": {"def": 31, "hp": 405, "mp": 124},
+      "price": 13750
     },
     "mu_long_mach": {
       "name": "Mũ Long Mạch",
@@ -1037,8 +1041,8 @@
       "slot": "mu",
       "level": 65,
       "minQ": 3,
-      "stats": {"def": 41, "hp": 533, "mp": 167},
-      "price": 43000
+      "stats": {"def": 38, "hp": 504, "mp": 147},
+      "price": 21250
     },
     "mu_tinh_van": {
       "name": "Mũ Tinh Vân",
@@ -1046,8 +1050,8 @@
       "slot": "mu",
       "level": 75,
       "minQ": 3,
-      "stats": {"def": 48, "hp": 633, "mp": 192},
-      "price": 49600
+      "stats": {"def": 45, "hp": 618, "mp": 171},
+      "price": 28750
     },
     "mu_than_mong": {
       "name": "Mũ Thần Mộng",
@@ -1055,8 +1059,8 @@
       "slot": "mu",
       "level": 85,
       "minQ": 3,
-      "stats": {"def": 56, "hp": 733, "mp": 218},
-      "price": 56300
+      "stats": {"def": 53, "hp": 740, "mp": 192},
+      "price": 35625
     },
     "mu_sang_the": {
       "name": "Mũ Sáng Thế",
@@ -1064,8 +1068,8 @@
       "slot": "mu",
       "level": 95,
       "minQ": 3,
-      "stats": {"def": 64, "hp": 833, "mp": 244},
-      "price": 62900
+      "stats": {"def": 62, "hp": 863, "mp": 210},
+      "price": 41875
     },
     "vuong_mien_tri_thuc": {
       "name": "Vương Miện Tri Thức",
@@ -1083,8 +1087,8 @@
       "kind": "armor",
       "slot": "ao",
       "level": 2,
-      "stats": {"def": 8, "hp": 55},
-      "price": 236
+      "stats": {"def": 5, "hp": 63},
+      "price": 120
     },
     "ao_giap_da": {
       "name": "Giáp đá Thạch Vương",
@@ -1092,8 +1096,8 @@
       "slot": "ao",
       "level": 12,
       "minQ": 3,
-      "stats": {"def": 15, "hp": 140},
-      "price": 678
+      "stats": {"def": 11, "hp": 150},
+      "price": 750
     },
     "ao_bang_long": {
       "name": "Giáp Băng Long",
@@ -1101,8 +1105,8 @@
       "slot": "ao",
       "level": 22,
       "minQ": 3,
-      "stats": {"def": 22, "hp": 230},
-      "price": 1380
+      "stats": {"def": 18, "hp": 245},
+      "price": 1500
     },
     "ao_luu_tru": {
       "name": "Giáp Lưu Trữ",
@@ -1110,8 +1114,8 @@
       "slot": "ao",
       "level": 32,
       "minQ": 3,
-      "stats": {"def": 33, "hp": 360},
-      "price": 3100
+      "stats": {"def": 26, "hp": 334},
+      "price": 2640
     },
     "ao_vinh_hang": {
       "name": "Giáp Vĩnh Hằng",
@@ -1119,8 +1123,8 @@
       "slot": "ao",
       "level": 42,
       "minQ": 3,
-      "stats": {"def": 46, "hp": 520},
-      "price": 13700
+      "stats": {"def": 36, "hp": 468},
+      "price": 6240
     },
     "ao_thien_khoi": {
       "name": "Giáp Thiên Khôi",
@@ -1128,8 +1132,8 @@
       "slot": "ao",
       "level": 52,
       "minQ": 3,
-      "stats": {"def": 52, "hp": 650},
-      "price": 36400
+      "stats": {"def": 46, "hp": 606},
+      "price": 13800
     },
     "ao_long_mach": {
       "name": "Giáp Long Mạch",
@@ -1137,8 +1141,8 @@
       "slot": "ao",
       "level": 62,
       "minQ": 3,
-      "stats": {"def": 62, "hp": 800},
-      "price": 43000
+      "stats": {"def": 56, "hp": 754},
+      "price": 22800
     },
     "ao_tinh_van": {
       "name": "Giáp Tinh Vân",
@@ -1146,8 +1150,8 @@
       "slot": "ao",
       "level": 72,
       "minQ": 3,
-      "stats": {"def": 72, "hp": 950},
-      "price": 49600
+      "stats": {"def": 68, "hp": 924},
+      "price": 31800
     },
     "ao_than_mong": {
       "name": "Giáp Thần Mộng",
@@ -1155,8 +1159,8 @@
       "slot": "ao",
       "level": 82,
       "minQ": 3,
-      "stats": {"def": 84, "hp": 1100},
-      "price": 56300
+      "stats": {"def": 80, "hp": 1107},
+      "price": 40500
     },
     "ao_sang_the": {
       "name": "Giáp Sáng Thế",
@@ -1164,16 +1168,16 @@
       "slot": "ao",
       "level": 92,
       "minQ": 3,
-      "stats": {"def": 96, "hp": 1250},
-      "price": 62900
+      "stats": {"def": 93, "hp": 1291},
+      "price": 48000
     },
     "quan_da": {
       "name": "Quần da sói",
       "kind": "armor",
       "slot": "quan",
       "level": 6,
-      "stats": {"def": 6, "hp": 40},
-      "price": 206
+      "stats": {"def": 4, "hp": 51},
+      "price": 330
     },
     "quan_thach_quy": {
       "name": "Quần đá Thạch Vương",
@@ -1181,8 +1185,8 @@
       "slot": "quan",
       "level": 16,
       "minQ": 3,
-      "stats": {"def": 14, "hp": 120},
-      "price": 651
+      "stats": {"def": 9, "hp": 120},
+      "price": 963
     },
     "quan_bang_long": {
       "name": "Quần Băng Long",
@@ -1190,8 +1194,8 @@
       "slot": "quan",
       "level": 26,
       "minQ": 3,
-      "stats": {"def": 21, "hp": 200},
-      "price": 1320
+      "stats": {"def": 15, "hp": 196},
+      "price": 1650
     },
     "quan_luu_tru": {
       "name": "Quần Lưu Trữ",
@@ -1199,8 +1203,8 @@
       "slot": "quan",
       "level": 36,
       "minQ": 3,
-      "stats": {"def": 31, "hp": 310},
-      "price": 2960
+      "stats": {"def": 21, "hp": 268},
+      "price": 3410
     },
     "quan_vinh_hang": {
       "name": "Quần Vĩnh Hằng",
@@ -1208,8 +1212,8 @@
       "slot": "quan",
       "level": 46,
       "minQ": 3,
-      "stats": {"def": 44, "hp": 450},
-      "price": 13300
+      "stats": {"def": 29, "hp": 376},
+      "price": 8360
     },
     "quan_thien_khoi": {
       "name": "Quần Thiên Khôi",
@@ -1217,8 +1221,8 @@
       "slot": "quan",
       "level": 56,
       "minQ": 3,
-      "stats": {"def": 42, "hp": 520},
-      "price": 36400
+      "stats": {"def": 37, "hp": 486},
+      "price": 15950
     },
     "quan_long_mach": {
       "name": "Quần Long Mạch",
@@ -1226,8 +1230,8 @@
       "slot": "quan",
       "level": 66,
       "minQ": 3,
-      "stats": {"def": 50, "hp": 640},
-      "price": 43000
+      "stats": {"def": 45, "hp": 605},
+      "price": 24200
     },
     "quan_tinh_van": {
       "name": "Quần Tinh Vân",
@@ -1235,8 +1239,8 @@
       "slot": "quan",
       "level": 76,
       "minQ": 3,
-      "stats": {"def": 58, "hp": 760},
-      "price": 49600
+      "stats": {"def": 54, "hp": 741},
+      "price": 32450
     },
     "quan_than_mong": {
       "name": "Quần Thần Mộng",
@@ -1244,8 +1248,8 @@
       "slot": "quan",
       "level": 86,
       "minQ": 3,
-      "stats": {"def": 67, "hp": 880},
-      "price": 56300
+      "stats": {"def": 64, "hp": 888},
+      "price": 39875
     },
     "quan_sang_the": {
       "name": "Quần Sáng Thế",
@@ -1253,16 +1257,16 @@
       "slot": "quan",
       "level": 96,
       "minQ": 3,
-      "stats": {"def": 77, "hp": 1000},
-      "price": 62900
+      "stats": {"def": 74, "hp": 1036},
+      "price": 46750
     },
     "giay_da": {
       "name": "Giày da sói",
       "kind": "armor",
       "slot": "giay",
       "level": 4,
-      "stats": {"def": 4, "hp": 25, "crit": 1},
-      "price": 177
+      "stats": {"def": 2, "hp": 34, "crit": 1},
+      "price": 180
     },
     "giay_thach_quy": {
       "name": "Giày đá Thạch Vương",
@@ -1270,8 +1274,8 @@
       "slot": "giay",
       "level": 14,
       "minQ": 3,
-      "stats": {"def": 9, "hp": 60, "crit": 1},
-      "price": 651
+      "stats": {"def": 6, "hp": 80, "crit": 1},
+      "price": 675
     },
     "giay_bang_long": {
       "name": "Giày Băng Long",
@@ -1279,8 +1283,8 @@
       "slot": "giay",
       "level": 24,
       "minQ": 3,
-      "stats": {"def": 14, "hp": 100, "crit": 2},
-      "price": 1320
+      "stats": {"def": 10, "hp": 131, "crit": 1},
+      "price": 1238
     },
     "giay_luu_tru": {
       "name": "Giày Lưu Trữ",
@@ -1288,8 +1292,8 @@
       "slot": "giay",
       "level": 34,
       "minQ": 3,
-      "stats": {"def": 21, "hp": 160, "crit": 3},
-      "price": 2960
+      "stats": {"def": 14, "hp": 179, "crit": 2},
+      "price": 2385
     },
     "giay_vinh_hang": {
       "name": "Giày Vĩnh Hằng",
@@ -1297,8 +1301,8 @@
       "slot": "giay",
       "level": 44,
       "minQ": 3,
-      "stats": {"def": 30, "hp": 240, "crit": 4},
-      "price": 13300
+      "stats": {"def": 19, "hp": 250, "crit": 2},
+      "price": 5760
     },
     "giay_thien_khoi": {
       "name": "Giày Thiên Khôi",
@@ -1306,8 +1310,8 @@
       "slot": "giay",
       "level": 54,
       "minQ": 3,
-      "stats": {"def": 27, "hp": 347, "crit": 5},
-      "price": 36400
+      "stats": {"def": 25, "hp": 324, "crit": 3},
+      "price": 11700
     },
     "giay_long_mach": {
       "name": "Giày Long Mạch",
@@ -1315,8 +1319,8 @@
       "slot": "giay",
       "level": 64,
       "minQ": 3,
-      "stats": {"def": 33, "hp": 427, "crit": 5},
-      "price": 43000
+      "stats": {"def": 30, "hp": 403, "crit": 3},
+      "price": 18450
     },
     "giay_tinh_van": {
       "name": "Giày Tinh Vân",
@@ -1324,8 +1328,8 @@
       "slot": "giay",
       "level": 74,
       "minQ": 3,
-      "stats": {"def": 38, "hp": 507, "crit": 6},
-      "price": 49600
+      "stats": {"def": 36, "hp": 494, "crit": 4},
+      "price": 25200
     },
     "giay_than_mong": {
       "name": "Giày Thần Mộng",
@@ -1333,8 +1337,8 @@
       "slot": "giay",
       "level": 84,
       "minQ": 3,
-      "stats": {"def": 44, "hp": 587, "crit": 6},
-      "price": 56300
+      "stats": {"def": 43, "hp": 592, "crit": 4},
+      "price": 31500
     },
     "giay_sang_the": {
       "name": "Giày Sáng Thế",
@@ -1342,16 +1346,16 @@
       "slot": "giay",
       "level": 94,
       "minQ": 3,
-      "stats": {"def": 51, "hp": 667, "crit": 7},
-      "price": 62900
+      "stats": {"def": 49, "hp": 690, "crit": 4},
+      "price": 37125
     },
     "gang_da": {
       "name": "Găng da sói",
       "kind": "armor",
       "slot": "gang_tay",
       "level": 3,
-      "stats": {"atk": 3, "def": 2},
-      "price": 189
+      "stats": {"atk": 4, "def": 2, "hp": 32},
+      "price": 150
     },
     "gang_thach_quy": {
       "name": "Găng Thạch Vương",
@@ -1359,8 +1363,8 @@
       "slot": "gang_tay",
       "level": 13,
       "minQ": 3,
-      "stats": {"atk": 8, "def": 5, "crit": 2},
-      "price": 651
+      "stats": {"atk": 8, "def": 5, "hp": 75, "crit": 1},
+      "price": 688
     },
     "gang_bang_long": {
       "name": "Găng Băng Long",
@@ -1368,8 +1372,8 @@
       "slot": "gang_tay",
       "level": 23,
       "minQ": 3,
-      "stats": {"atk": 12, "def": 8, "crit": 3},
-      "price": 1320
+      "stats": {"atk": 13, "def": 9, "hp": 122, "crit": 2},
+      "price": 1313
     },
     "gang_luu_tru": {
       "name": "Găng Lưu Trữ",
@@ -1377,8 +1381,8 @@
       "slot": "gang_tay",
       "level": 33,
       "minQ": 3,
-      "stats": {"atk": 18, "def": 12, "crit": 4},
-      "price": 2960
+      "stats": {"atk": 19, "def": 13, "hp": 167, "crit": 2},
+      "price": 2425
     },
     "gang_vinh_hang": {
       "name": "Găng Vĩnh Hằng",
@@ -1386,8 +1390,8 @@
       "slot": "gang_tay",
       "level": 43,
       "minQ": 3,
-      "stats": {"atk": 26, "def": 17, "crit": 6},
-      "price": 13300
+      "stats": {"atk": 29, "def": 18, "hp": 234, "crit": 4},
+      "price": 5800
     },
     "gang_tay_thien_khoi": {
       "name": "Găng Thiên Khôi",
@@ -1395,8 +1399,8 @@
       "slot": "gang_tay",
       "level": 53,
       "minQ": 3,
-      "stats": {"def": 26, "hp": 325, "atk": 34, "crit": 6},
-      "price": 36400
+      "stats": {"atk": 36, "def": 23, "hp": 303, "crit": 4},
+      "price": 12250
     },
     "gang_tay_long_mach": {
       "name": "Găng Long Mạch",
@@ -1404,8 +1408,8 @@
       "slot": "gang_tay",
       "level": 63,
       "minQ": 3,
-      "stats": {"def": 31, "hp": 400, "atk": 38, "crit": 7},
-      "price": 43000
+      "stats": {"atk": 43, "def": 28, "hp": 377, "crit": 4},
+      "price": 19750
     },
     "gang_tay_tinh_van": {
       "name": "Găng Tinh Vân",
@@ -1413,8 +1417,8 @@
       "slot": "gang_tay",
       "level": 73,
       "minQ": 3,
-      "stats": {"def": 36, "hp": 475, "atk": 42, "crit": 7},
-      "price": 49600
+      "stats": {"atk": 51, "def": 34, "hp": 462, "crit": 4},
+      "price": 27250
     },
     "gang_tay_than_mong": {
       "name": "Găng Thần Mộng",
@@ -1422,8 +1426,8 @@
       "slot": "gang_tay",
       "level": 83,
       "minQ": 3,
-      "stats": {"def": 42, "hp": 550, "atk": 46, "crit": 8},
-      "price": 56300
+      "stats": {"atk": 58, "def": 40, "hp": 554, "crit": 5},
+      "price": 34375
     },
     "gang_tay_sang_the": {
       "name": "Găng Sáng Thế",
@@ -1431,16 +1435,16 @@
       "slot": "gang_tay",
       "level": 93,
       "minQ": 3,
-      "stats": {"def": 48, "hp": 625, "atk": 51, "crit": 8},
-      "price": 62900
+      "stats": {"atk": 65, "def": 46, "hp": 645, "crit": 5},
+      "price": 40625
     },
     "dai_da": {
       "name": "Đai da sói",
       "kind": "armor",
       "slot": "dai_lung",
       "level": 7,
-      "stats": {"hp": 45, "mp": 15, "def": 1},
-      "price": 189
+      "stats": {"def": 3, "hp": 36},
+      "price": 315
     },
     "dai_thach_quy": {
       "name": "Đai đá Thạch Vương",
@@ -1448,8 +1452,8 @@
       "slot": "dai_lung",
       "level": 17,
       "minQ": 3,
-      "stats": {"def": 6, "hp": 110, "mp": 35},
-      "price": 651
+      "stats": {"def": 6, "hp": 86},
+      "price": 844
     },
     "dai_bang_long": {
       "name": "Đai Băng Long",
@@ -1457,8 +1461,8 @@
       "slot": "dai_lung",
       "level": 27,
       "minQ": 3,
-      "stats": {"def": 9, "hp": 180, "mp": 55},
-      "price": 1320
+      "stats": {"def": 10, "hp": 139},
+      "price": 1406
     },
     "dai_luu_tru": {
       "name": "Đai Lưu Trữ",
@@ -1466,8 +1470,8 @@
       "slot": "dai_lung",
       "level": 37,
       "minQ": 3,
-      "stats": {"def": 14, "hp": 280, "mp": 85},
-      "price": 2960
+      "stats": {"def": 15, "hp": 191},
+      "price": 2993
     },
     "dai_vinh_hang": {
       "name": "Đai Vĩnh Hằng",
@@ -1475,8 +1479,8 @@
       "slot": "dai_lung",
       "level": 47,
       "minQ": 3,
-      "stats": {"def": 20, "hp": 400, "mp": 120},
-      "price": 13300
+      "stats": {"def": 20, "hp": 267},
+      "price": 7380
     },
     "dai_lung_thien_khoi": {
       "name": "Đai Thiên Khôi",
@@ -1484,8 +1488,8 @@
       "slot": "dai_lung",
       "level": 57,
       "minQ": 3,
-      "stats": {"def": 29, "hp": 368},
-      "price": 36400
+      "stats": {"def": 26, "hp": 345},
+      "price": 13725
     },
     "dai_lung_long_mach": {
       "name": "Đai Long Mạch",
@@ -1493,8 +1497,8 @@
       "slot": "dai_lung",
       "level": 67,
       "minQ": 3,
-      "stats": {"def": 35, "hp": 453},
-      "price": 43000
+      "stats": {"def": 32, "hp": 429},
+      "price": 20475
     },
     "dai_lung_tinh_van": {
       "name": "Đai Tinh Vân",
@@ -1502,8 +1506,8 @@
       "slot": "dai_lung",
       "level": 77,
       "minQ": 3,
-      "stats": {"def": 41, "hp": 538},
-      "price": 49600
+      "stats": {"def": 38, "hp": 526},
+      "price": 27225
     },
     "dai_lung_than_mong": {
       "name": "Đai Thần Mộng",
@@ -1511,8 +1515,8 @@
       "slot": "dai_lung",
       "level": 87,
       "minQ": 3,
-      "stats": {"def": 48, "hp": 623},
-      "price": 56300
+      "stats": {"def": 45, "hp": 631},
+      "price": 33188
     },
     "dai_lung_sang_the": {
       "name": "Đai Sáng Thế",
@@ -1520,16 +1524,16 @@
       "slot": "dai_lung",
       "level": 97,
       "minQ": 3,
-      "stats": {"def": 54, "hp": 708},
-      "price": 62900
+      "stats": {"def": 52, "hp": 735},
+      "price": 38813
     },
     "nhan_bac": {
       "name": "Nhẫn bạc",
       "kind": "armor",
       "slot": "nhan",
       "level": 8,
-      "stats": {"atk": 7, "crit": 2},
-      "price": 354
+      "stats": {"atk": 5, "crit": 1},
+      "price": 480
     },
     "nhan_thach_quy": {
       "name": "Nhẫn Thạch Vương",
@@ -1537,8 +1541,8 @@
       "slot": "nhan",
       "level": 18,
       "minQ": 3,
-      "stats": {"atk": 11, "crit": 4},
-      "price": 678
+      "stats": {"atk": 9, "crit": 2},
+      "price": 1200
     },
     "nhan_bang_long": {
       "name": "Nhẫn Băng Long",
@@ -1546,8 +1550,8 @@
       "slot": "nhan",
       "level": 28,
       "minQ": 3,
-      "stats": {"atk": 17, "crit": 6},
-      "price": 1380
+      "stats": {"atk": 15, "crit": 4},
+      "price": 1950
     },
     "nhan_luu_tru": {
       "name": "Nhẫn Lưu Trữ",
@@ -1555,8 +1559,8 @@
       "slot": "nhan",
       "level": 38,
       "minQ": 3,
-      "stats": {"atk": 25, "crit": 9},
-      "price": 3100
+      "stats": {"atk": 21, "crit": 5},
+      "price": 4260
     },
     "nhan_vinh_hang": {
       "name": "Nhẫn Vĩnh Hằng",
@@ -1564,8 +1568,8 @@
       "slot": "nhan",
       "level": 48,
       "minQ": 3,
-      "stats": {"atk": 36, "crit": 13},
-      "price": 13700
+      "stats": {"atk": 33, "crit": 8},
+      "price": 10560
     },
     "nhan_thien_khoi": {
       "name": "Nhẫn Thiên Khôi",
@@ -1573,8 +1577,8 @@
       "slot": "nhan",
       "level": 58,
       "minQ": 3,
-      "stats": {"atk": 39, "crit": 14},
-      "price": 36400
+      "stats": {"atk": 42, "crit": 8},
+      "price": 19200
     },
     "nhan_long_mach": {
       "name": "Nhẫn Long Mạch",
@@ -1582,8 +1586,8 @@
       "slot": "nhan",
       "level": 68,
       "minQ": 3,
-      "stats": {"atk": 44, "crit": 15},
-      "price": 43000
+      "stats": {"atk": 50, "crit": 9},
+      "price": 28200
     },
     "nhan_tinh_van": {
       "name": "Nhẫn Tinh Vân",
@@ -1591,8 +1595,8 @@
       "slot": "nhan",
       "level": 78,
       "minQ": 3,
-      "stats": {"atk": 48, "crit": 16},
-      "price": 49600
+      "stats": {"atk": 59, "crit": 10},
+      "price": 37200
     },
     "nhan_than_mong": {
       "name": "Nhẫn Thần Mộng",
@@ -1600,8 +1604,8 @@
       "slot": "nhan",
       "level": 88,
       "minQ": 3,
-      "stats": {"atk": 53, "crit": 17},
-      "price": 56300
+      "stats": {"atk": 68, "crit": 10},
+      "price": 45000
     },
     "nhan_sang_the": {
       "name": "Nhẫn Sáng Thế",
@@ -1609,16 +1613,16 @@
       "slot": "nhan",
       "level": 98,
       "minQ": 3,
-      "stats": {"atk": 59, "crit": 18},
-      "price": 62900
+      "stats": {"atk": 76, "crit": 11},
+      "price": 52500
     },
     "day_chuyen_bac": {
       "name": "Dây chuyền bạc",
       "kind": "armor",
       "slot": "day_chuyen",
       "level": 9,
-      "stats": {"hp": 80, "mp": 30},
-      "price": 354
+      "stats": {"hp": 51, "mp": 22},
+      "price": 540
     },
     "day_chuyen_thach_quy": {
       "name": "Dây chuyền Thạch Vương",
@@ -1626,8 +1630,8 @@
       "slot": "day_chuyen",
       "level": 19,
       "minQ": 3,
-      "stats": {"hp": 140, "mp": 55},
-      "price": 678
+      "stats": {"hp": 120, "mp": 45},
+      "price": 1275
     },
     "day_chuyen_bang_long": {
       "name": "Dây chuyền Băng Long",
@@ -1635,8 +1639,8 @@
       "slot": "day_chuyen",
       "level": 29,
       "minQ": 3,
-      "stats": {"hp": 230, "mp": 90},
-      "price": 1380
+      "stats": {"hp": 196, "mp": 73},
+      "price": 2025
     },
     "day_chuyen_luu_tru": {
       "name": "Dây chuyền Lưu Trữ",
@@ -1644,8 +1648,8 @@
       "slot": "day_chuyen",
       "level": 39,
       "minQ": 3,
-      "stats": {"hp": 340, "mp": 130},
-      "price": 3100
+      "stats": {"hp": 268, "mp": 106},
+      "price": 4530
     },
     "day_chuyen_vinh_hang": {
       "name": "Dây chuyền Vĩnh Hằng",
@@ -1653,8 +1657,8 @@
       "slot": "day_chuyen",
       "level": 49,
       "minQ": 3,
-      "stats": {"hp": 480, "mp": 180},
-      "price": 13700
+      "stats": {"hp": 376, "mp": 145},
+      "price": 11280
     },
     "day_chuyen_thien_khoi": {
       "name": "Dây chuyền Thiên Khôi",
@@ -1662,8 +1666,8 @@
       "slot": "day_chuyen",
       "level": 59,
       "minQ": 3,
-      "stats": {"hp": 520, "mp": 200},
-      "price": 36400
+      "stats": {"hp": 486, "mp": 173},
+      "price": 20100
     },
     "day_chuyen_long_mach": {
       "name": "Dây chuyền Long Mạch",
@@ -1671,8 +1675,8 @@
       "slot": "day_chuyen",
       "level": 69,
       "minQ": 3,
-      "stats": {"hp": 640, "mp": 235},
-      "price": 43000
+      "stats": {"hp": 605, "mp": 205},
+      "price": 29100
     },
     "day_chuyen_tinh_van": {
       "name": "Dây chuyền Tinh Vân",
@@ -1680,8 +1684,8 @@
       "slot": "day_chuyen",
       "level": 79,
       "minQ": 3,
-      "stats": {"hp": 760, "mp": 270},
-      "price": 49600
+      "stats": {"hp": 741, "mp": 239},
+      "price": 38100
     },
     "day_chuyen_than_mong": {
       "name": "Dây chuyền Thần Mộng",
@@ -1689,8 +1693,8 @@
       "slot": "day_chuyen",
       "level": 89,
       "minQ": 3,
-      "stats": {"hp": 880, "mp": 305},
-      "price": 56300
+      "stats": {"hp": 888, "mp": 267},
+      "price": 45750
     },
     "day_chuyen_sang_the": {
       "name": "Dây chuyền Sáng Thế",
@@ -1698,16 +1702,16 @@
       "slot": "day_chuyen",
       "level": 99,
       "minQ": 3,
-      "stats": {"hp": 1000, "mp": 340},
-      "price": 62900
+      "stats": {"hp": 1036, "mp": 293},
+      "price": 53250
     },
     "ngoc_boi_luc": {
       "name": "Ngọc bội lục bảo",
       "kind": "armor",
       "slot": "ngoc_boi",
       "level": 10,
-      "stats": {"hp": 55, "mp": 40, "crit": 1},
-      "price": 383
+      "stats": {"def": 3, "hp": 38, "mp": 16, "crit": 1},
+      "price": 650
     },
     "ngoc_boi_thach_quy": {
       "name": "Ngọc bội Thạch Vương",
@@ -1715,8 +1719,8 @@
       "slot": "ngoc_boi",
       "level": 20,
       "minQ": 3,
-      "stats": {"hp": 110, "mp": 70, "crit": 2},
-      "price": 705
+      "stats": {"def": 6, "hp": 90, "mp": 33, "crit": 1},
+      "price": 1463
     },
     "ngoc_boi_bang_long": {
       "name": "Ngọc bội Băng Long",
@@ -1724,8 +1728,8 @@
       "slot": "ngoc_boi",
       "level": 30,
       "minQ": 3,
-      "stats": {"hp": 180, "mp": 110, "crit": 3},
-      "price": 1440
+      "stats": {"def": 11, "hp": 146, "mp": 52, "crit": 2},
+      "price": 2275
     },
     "ngoc_boi_luu_tru": {
       "name": "Ngọc bội Lưu Trữ",
@@ -1733,8 +1737,8 @@
       "slot": "ngoc_boi",
       "level": 40,
       "minQ": 3,
-      "stats": {"hp": 270, "mp": 160, "crit": 4},
-      "price": 3240
+      "stats": {"def": 15, "hp": 200, "mp": 76, "crit": 2},
+      "price": 5200
     },
     "ngoc_boi_vinh_hang": {
       "name": "Ngọc bội Vĩnh Hằng",
@@ -1742,8 +1746,8 @@
       "slot": "ngoc_boi",
       "level": 50,
       "minQ": 3,
-      "stats": {"hp": 380, "mp": 230, "crit": 6},
-      "price": 14100
+      "stats": {"def": 21, "hp": 280, "mp": 104, "crit": 4},
+      "price": 13000
     },
     "ngoc_boi_thien_khoi": {
       "name": "Ngọc bội Thiên Khôi",
@@ -1751,8 +1755,8 @@
       "slot": "ngoc_boi",
       "level": 60,
       "minQ": 3,
-      "stats": {"def": 31, "hp": 390, "mp": 144, "crit": 7},
-      "price": 36400
+      "stats": {"def": 28, "hp": 363, "mp": 124, "crit": 4},
+      "price": 22750
     },
     "ngoc_boi_long_mach": {
       "name": "Ngọc bội Long Mạch",
@@ -1760,8 +1764,8 @@
       "slot": "ngoc_boi",
       "level": 70,
       "minQ": 3,
-      "stats": {"def": 37, "hp": 480, "mp": 167, "crit": 8},
-      "price": 43000
+      "stats": {"def": 34, "hp": 451, "mp": 147, "crit": 5},
+      "price": 32500
     },
     "ngoc_boi_tinh_van": {
       "name": "Ngọc bội Tinh Vân",
@@ -1769,8 +1773,8 @@
       "slot": "ngoc_boi",
       "level": 80,
       "minQ": 3,
-      "stats": {"def": 43, "hp": 570, "mp": 192, "crit": 9},
-      "price": 49600
+      "stats": {"def": 40, "hp": 553, "mp": 171, "crit": 5},
+      "price": 42250
     },
     "ngoc_boi_than_mong": {
       "name": "Ngọc bội Thần Mộng",
@@ -1778,8 +1782,8 @@
       "slot": "ngoc_boi",
       "level": 90,
       "minQ": 3,
-      "stats": {"def": 50, "hp": 660, "mp": 218, "crit": 10},
-      "price": 56300
+      "stats": {"def": 48, "hp": 663, "mp": 192, "crit": 6},
+      "price": 50375
     },
     "ngoc_boi_sang_the": {
       "name": "Ngọc bội Sáng Thế",
@@ -1787,8 +1791,8 @@
       "slot": "ngoc_boi",
       "level": 100,
       "minQ": 3,
-      "stats": {"def": 57, "hp": 750, "mp": 244, "crit": 11},
-      "price": 62900
+      "stats": {"def": 55, "hp": 773, "mp": 210, "crit": 7},
+      "price": 58500
     },
     "huy_hieu_binh_minh": {
       "name": "Huy Hiệu Bình Minh",
@@ -1873,8 +1877,8 @@
       "wtype": "song_dao",
       "school": "sat_thu",
       "level": 1,
-      "stats": {"atk": 13, "crit": 3},
-      "price": 153
+      "stats": {"atk": 17, "crit": 3, "hp": 17},
+      "price": 80
     },
     "chuy_sat": {
       "name": "Chùy thép",
@@ -1883,8 +1887,8 @@
       "wtype": "chuy",
       "school": "tanker",
       "level": 1,
-      "stats": {"atk": 13, "def": 4},
-      "price": 153
+      "stats": {"atk": 18, "def": 4, "hp": 27},
+      "price": 80
     },
     "than_binh_sat": {
       "name": "Thần Binh thép",
@@ -1893,8 +1897,8 @@
       "wtype": "than_binh",
       "school": "toan_nang",
       "level": 1,
-      "stats": {"atk": 14, "crit": 1},
-      "price": 153
+      "stats": {"atk": 19, "crit": 1, "hp": 21},
+      "price": 80
     },
     "thanh_truong_sat": {
       "name": "Thánh Trượng thép",
@@ -1903,8 +1907,8 @@
       "wtype": "thanh_truong",
       "school": "tri_lieu_su",
       "level": 1,
-      "stats": {"atk": 10, "mp": 26},
-      "price": 153
+      "stats": {"atk": 14, "mp": 35, "hp": 23},
+      "price": 80
     },
     "linh_chau_sat": {
       "name": "Linh Châu thép",
@@ -1913,8 +1917,8 @@
       "wtype": "linh_chau",
       "school": "trieu_hoi_su",
       "level": 1,
-      "stats": {"atk": 10, "mp": 23},
-      "price": 153
+      "stats": {"atk": 14, "mp": 31, "hp": 21},
+      "price": 80
     },
     "song_dao_thach_vuong": {
       "name": "Song Đao Thạch Vương",
@@ -1924,8 +1928,8 @@
       "school": "sat_thu",
       "level": 11,
       "minQ": 3,
-      "stats": {"atk": 33, "crit": 4, "hp": 40},
-      "price": 813
+      "stats": {"atk": 33, "crit": 4, "hp": 41},
+      "price": 900
     },
     "chuy_thach_vuong": {
       "name": "Chùy Thạch Vương",
@@ -1935,8 +1939,8 @@
       "school": "tanker",
       "level": 11,
       "minQ": 3,
-      "stats": {"atk": 34, "def": 8, "hp": 65},
-      "price": 813
+      "stats": {"atk": 34, "def": 5, "hp": 66},
+      "price": 900
     },
     "than_binh_thach_vuong": {
       "name": "Thần Binh Thạch Vương",
@@ -1946,8 +1950,8 @@
       "school": "toan_nang",
       "level": 11,
       "minQ": 3,
-      "stats": {"atk": 36, "crit": 2, "hp": 50},
-      "price": 813
+      "stats": {"atk": 36, "crit": 2, "hp": 51},
+      "price": 900
     },
     "thanh_truong_thach_vuong": {
       "name": "Thánh Trượng Thạch Vương",
@@ -1957,8 +1961,8 @@
       "school": "tri_lieu_su",
       "level": 11,
       "minQ": 3,
-      "stats": {"atk": 26, "mp": 91, "hp": 88},
-      "price": 813
+      "stats": {"atk": 26, "mp": 72, "hp": 56},
+      "price": 900
     },
     "linh_chau_thach_vuong": {
       "name": "Linh Châu Thạch Vương",
@@ -1968,8 +1972,8 @@
       "school": "trieu_hoi_su",
       "level": 11,
       "minQ": 3,
-      "stats": {"atk": 28, "mp": 81, "hp": 80},
-      "price": 813
+      "stats": {"atk": 28, "mp": 63, "hp": 51},
+      "price": 900
     },
     "song_dao_bang_long": {
       "name": "Song Đao Băng Long",
@@ -1979,8 +1983,8 @@
       "school": "sat_thu",
       "level": 21,
       "minQ": 3,
-      "stats": {"atk": 50, "crit": 6, "hp": 64},
-      "price": 1440
+      "stats": {"atk": 52, "crit": 6, "hp": 66},
+      "price": 1900
     },
     "chuy_bang_long": {
       "name": "Chùy Băng Long",
@@ -1990,8 +1994,8 @@
       "school": "tanker",
       "level": 21,
       "minQ": 3,
-      "stats": {"atk": 51, "def": 12, "hp": 104},
-      "price": 1440
+      "stats": {"atk": 54, "def": 7, "hp": 107},
+      "price": 1900
     },
     "than_binh_bang_long": {
       "name": "Thần Binh Băng Long",
@@ -2001,8 +2005,8 @@
       "school": "toan_nang",
       "level": 21,
       "minQ": 3,
-      "stats": {"atk": 54, "crit": 2, "hp": 80},
-      "price": 1440
+      "stats": {"atk": 57, "crit": 2, "hp": 82},
+      "price": 1900
     },
     "thanh_truong_bang_long": {
       "name": "Thánh Trượng Băng Long",
@@ -2012,8 +2016,8 @@
       "school": "tri_lieu_su",
       "level": 21,
       "minQ": 3,
-      "stats": {"atk": 39, "mp": 130, "hp": 132},
-      "price": 1440
+      "stats": {"atk": 41, "mp": 116, "hp": 90},
+      "price": 1900
     },
     "linh_chau_bang_long": {
       "name": "Linh Châu Băng Long",
@@ -2023,8 +2027,8 @@
       "school": "trieu_hoi_su",
       "level": 21,
       "minQ": 3,
-      "stats": {"atk": 41, "mp": 115, "hp": 120},
-      "price": 1440
+      "stats": {"atk": 44, "mp": 102, "hp": 82},
+      "price": 1900
     },
     "song_dao_luu_tru": {
       "name": "Song Đao Lưu Trữ",
@@ -2034,8 +2038,8 @@
       "school": "sat_thu",
       "level": 31,
       "minQ": 3,
-      "stats": {"atk": 72, "crit": 7, "hp": 96},
-      "price": 3170
+      "stats": {"atk": 75, "crit": 7, "hp": 90},
+      "price": 3160
     },
     "chuy_luu_tru": {
       "name": "Chùy Lưu Trữ",
@@ -2045,8 +2049,8 @@
       "school": "tanker",
       "level": 31,
       "minQ": 3,
-      "stats": {"atk": 74, "def": 16, "hp": 156},
-      "price": 3170
+      "stats": {"atk": 78, "def": 8, "hp": 147},
+      "price": 3160
     },
     "than_binh_luu_tru": {
       "name": "Thần Binh Lưu Trữ",
@@ -2056,8 +2060,8 @@
       "school": "toan_nang",
       "level": 31,
       "minQ": 3,
-      "stats": {"atk": 78, "crit": 3, "hp": 120},
-      "price": 3170
+      "stats": {"atk": 82, "crit": 3, "hp": 113},
+      "price": 3160
     },
     "thanh_truong_luu_tru": {
       "name": "Thánh Trượng Lưu Trữ",
@@ -2067,8 +2071,8 @@
       "school": "tri_lieu_su",
       "level": 31,
       "minQ": 3,
-      "stats": {"atk": 56, "mp": 182, "hp": 187},
-      "price": 3170
+      "stats": {"atk": 59, "mp": 168, "hp": 124},
+      "price": 3160
     },
     "linh_chau_luu_tru": {
       "name": "Linh Châu Lưu Trữ",
@@ -2078,8 +2082,8 @@
       "school": "trieu_hoi_su",
       "level": 31,
       "minQ": 3,
-      "stats": {"atk": 59, "mp": 161, "hp": 170},
-      "price": 3170
+      "stats": {"atk": 63, "mp": 148, "hp": 113},
+      "price": 3160
     },
     "song_dao_vinh_hang": {
       "name": "Song Đao Vĩnh Hằng",
@@ -2089,8 +2093,8 @@
       "school": "sat_thu",
       "level": 41,
       "minQ": 3,
-      "stats": {"atk": 101, "crit": 8, "hp": 144},
-      "price": 14100
+      "stats": {"atk": 118, "crit": 8, "hp": 126},
+      "price": 7360
     },
     "chuy_vinh_hang": {
       "name": "Chùy Vĩnh Hằng",
@@ -2100,8 +2104,8 @@
       "school": "tanker",
       "level": 41,
       "minQ": 3,
-      "stats": {"atk": 105, "def": 21, "hp": 234},
-      "price": 14100
+      "stats": {"atk": 122, "def": 12, "hp": 205},
+      "price": 7360
     },
     "than_binh_vinh_hang": {
       "name": "Thần Binh Vĩnh Hằng",
@@ -2111,8 +2115,8 @@
       "school": "toan_nang",
       "level": 41,
       "minQ": 3,
-      "stats": {"atk": 110, "crit": 3, "hp": 180},
-      "price": 14100
+      "stats": {"atk": 128, "crit": 3, "hp": 158},
+      "price": 7360
     },
     "thanh_truong_vinh_hang": {
       "name": "Thánh Trượng Vĩnh Hằng",
@@ -2122,8 +2126,8 @@
       "school": "tri_lieu_su",
       "level": 41,
       "minQ": 3,
-      "stats": {"atk": 79, "mp": 247, "hp": 264},
-      "price": 14100
+      "stats": {"atk": 92, "mp": 229, "hp": 174},
+      "price": 7360
     },
     "linh_chau_vinh_hang": {
       "name": "Linh Châu Vĩnh Hằng",
@@ -2133,8 +2137,8 @@
       "school": "trieu_hoi_su",
       "level": 41,
       "minQ": 3,
-      "stats": {"atk": 84, "mp": 218, "hp": 240},
-      "price": 14100
+      "stats": {"atk": 97, "mp": 202, "hp": 158},
+      "price": 7360
     },
     "song_dao_thien_khoi": {
       "name": "Song Đao Thiên Khôi",
@@ -2144,8 +2148,8 @@
       "school": "sat_thu",
       "level": 51,
       "minQ": 3,
-      "stats": {"atk": 133, "crit": 9, "hp": 174},
-      "price": 36400
+      "stats": {"atk": 147, "crit": 9, "hp": 163},
+      "price": 17200
     },
     "chuy_thien_khoi": {
       "name": "Chùy Thiên Khôi",
@@ -2155,8 +2159,8 @@
       "school": "tanker",
       "level": 51,
       "minQ": 3,
-      "stats": {"atk": 138, "def": 16, "hp": 282},
-      "price": 36400
+      "stats": {"atk": 152, "def": 15, "hp": 265},
+      "price": 17200
     },
     "than_binh_thien_khoi": {
       "name": "Thần Binh Thiên Khôi",
@@ -2166,8 +2170,8 @@
       "school": "toan_nang",
       "level": 51,
       "minQ": 3,
-      "stats": {"atk": 145, "crit": 4, "hp": 217},
-      "price": 36400
+      "stats": {"atk": 160, "crit": 4, "hp": 204},
+      "price": 17200
     },
     "thanh_truong_thien_khoi": {
       "name": "Thánh Trượng Thiên Khôi",
@@ -2177,8 +2181,8 @@
       "school": "tri_lieu_su",
       "level": 51,
       "minQ": 3,
-      "stats": {"atk": 104, "mp": 281, "hp": 239},
-      "price": 36400
+      "stats": {"atk": 115, "mp": 273, "hp": 224},
+      "price": 17200
     },
     "linh_chau_thien_khoi": {
       "name": "Linh Châu Thiên Khôi",
@@ -2188,8 +2192,8 @@
       "school": "trieu_hoi_su",
       "level": 51,
       "minQ": 3,
-      "stats": {"atk": 110, "mp": 248, "hp": 217},
-      "price": 36400
+      "stats": {"atk": 122, "mp": 241, "hp": 204},
+      "price": 17200
     },
     "song_dao_long_mach": {
       "name": "Song Đao Long Mạch",
@@ -2199,8 +2203,8 @@
       "school": "sat_thu",
       "level": 61,
       "minQ": 3,
-      "stats": {"atk": 152, "crit": 10, "hp": 214},
-      "price": 43000
+      "stats": {"atk": 177, "crit": 10, "hp": 203},
+      "price": 29200
     },
     "chuy_long_mach": {
       "name": "Chùy Long Mạch",
@@ -2210,8 +2214,8 @@
       "school": "tanker",
       "level": 61,
       "minQ": 3,
-      "stats": {"atk": 157, "def": 18, "hp": 347},
-      "price": 43000
+      "stats": {"atk": 182, "def": 18, "hp": 330},
+      "price": 29200
     },
     "than_binh_long_mach": {
       "name": "Thần Binh Long Mạch",
@@ -2221,8 +2225,8 @@
       "school": "toan_nang",
       "level": 61,
       "minQ": 3,
-      "stats": {"atk": 165, "crit": 5, "hp": 267},
-      "price": 43000
+      "stats": {"atk": 192, "crit": 5, "hp": 254},
+      "price": 29200
     },
     "thanh_truong_long_mach": {
       "name": "Thánh Trượng Long Mạch",
@@ -2232,8 +2236,8 @@
       "school": "tri_lieu_su",
       "level": 61,
       "minQ": 3,
-      "stats": {"atk": 119, "mp": 346, "hp": 294},
-      "price": 43000
+      "stats": {"atk": 139, "mp": 324, "hp": 279},
+      "price": 29200
     },
     "linh_chau_long_mach": {
       "name": "Linh Châu Long Mạch",
@@ -2243,8 +2247,8 @@
       "school": "trieu_hoi_su",
       "level": 61,
       "minQ": 3,
-      "stats": {"atk": 125, "mp": 306, "hp": 267},
-      "price": 43000
+      "stats": {"atk": 146, "mp": 286, "hp": 254},
+      "price": 29200
     },
     "song_dao_tinh_van": {
       "name": "Song Đao Tinh Vân",
@@ -2254,8 +2258,8 @@
       "school": "sat_thu",
       "level": 71,
       "minQ": 3,
-      "stats": {"atk": 170, "crit": 12, "hp": 254},
-      "price": 49600
+      "stats": {"atk": 207, "crit": 12, "hp": 250},
+      "price": 41200
     },
     "chuy_tinh_van": {
       "name": "Chùy Tinh Vân",
@@ -2265,8 +2269,8 @@
       "school": "tanker",
       "level": 71,
       "minQ": 3,
-      "stats": {"atk": 176, "def": 21, "hp": 412},
-      "price": 49600
+      "stats": {"atk": 214, "def": 20, "hp": 406},
+      "price": 41200
     },
     "than_binh_tinh_van": {
       "name": "Thần Binh Tinh Vân",
@@ -2276,8 +2280,8 @@
       "school": "toan_nang",
       "level": 71,
       "minQ": 3,
-      "stats": {"atk": 185, "crit": 5, "hp": 317},
-      "price": 49600
+      "stats": {"atk": 225, "crit": 5, "hp": 312},
+      "price": 41200
     },
     "thanh_truong_tinh_van": {
       "name": "Thánh Trượng Tinh Vân",
@@ -2287,8 +2291,8 @@
       "school": "tri_lieu_su",
       "level": 71,
       "minQ": 3,
-      "stats": {"atk": 133, "mp": 412, "hp": 349},
-      "price": 49600
+      "stats": {"atk": 162, "mp": 377, "hp": 343},
+      "price": 41200
     },
     "linh_chau_tinh_van": {
       "name": "Linh Châu Tinh Vân",
@@ -2298,8 +2302,8 @@
       "school": "trieu_hoi_su",
       "level": 71,
       "minQ": 3,
-      "stats": {"atk": 141, "mp": 365, "hp": 317},
-      "price": 49600
+      "stats": {"atk": 171, "mp": 334, "hp": 312},
+      "price": 41200
     },
     "song_dao_than_mong": {
       "name": "Song Đao Thần Mộng",
@@ -2309,8 +2313,8 @@
       "school": "sat_thu",
       "level": 81,
       "minQ": 3,
-      "stats": {"atk": 189, "crit": 13, "hp": 294},
-      "price": 56300
+      "stats": {"atk": 237, "crit": 13, "hp": 298},
+      "price": 53000
     },
     "chuy_than_mong": {
       "name": "Chùy Thần Mộng",
@@ -2320,8 +2324,8 @@
       "school": "tanker",
       "level": 81,
       "minQ": 3,
-      "stats": {"atk": 195, "def": 24, "hp": 477},
-      "price": 56300
+      "stats": {"atk": 245, "def": 24, "hp": 485},
+      "price": 53000
     },
     "than_binh_than_mong": {
       "name": "Thần Binh Thần Mộng",
@@ -2331,8 +2335,8 @@
       "school": "toan_nang",
       "level": 81,
       "minQ": 3,
-      "stats": {"atk": 205, "crit": 6, "hp": 367},
-      "price": 56300
+      "stats": {"atk": 258, "crit": 6, "hp": 373},
+      "price": 53000
     },
     "thanh_truong_than_mong": {
       "name": "Thánh Trượng Thần Mộng",
@@ -2342,8 +2346,8 @@
       "school": "tri_lieu_su",
       "level": 81,
       "minQ": 3,
-      "stats": {"atk": 148, "mp": 476, "hp": 404},
-      "price": 56300
+      "stats": {"atk": 186, "mp": 423, "hp": 410},
+      "price": 53000
     },
     "linh_chau_than_mong": {
       "name": "Linh Châu Thần Mộng",
@@ -2353,8 +2357,8 @@
       "school": "trieu_hoi_su",
       "level": 81,
       "minQ": 3,
-      "stats": {"atk": 156, "mp": 421, "hp": 367},
-      "price": 56300
+      "stats": {"atk": 197, "mp": 374, "hp": 373},
+      "price": 53000
     },
     "song_dao_sang_the": {
       "name": "Song Đao Sáng Thế",
@@ -2364,8 +2368,8 @@
       "school": "sat_thu",
       "level": 91,
       "minQ": 3,
-      "stats": {"atk": 207, "crit": 14, "hp": 334},
-      "price": 62900
+      "stats": {"atk": 266, "crit": 14, "hp": 348},
+      "price": 63000
     },
     "chuy_sang_the": {
       "name": "Chùy Sáng Thế",
@@ -2375,8 +2379,8 @@
       "school": "tanker",
       "level": 91,
       "minQ": 3,
-      "stats": {"atk": 214, "def": 28, "hp": 542},
-      "price": 62900
+      "stats": {"atk": 275, "def": 28, "hp": 566},
+      "price": 63000
     },
     "than_binh_sang_the": {
       "name": "Thần Binh Sáng Thế",
@@ -2386,8 +2390,8 @@
       "school": "toan_nang",
       "level": 91,
       "minQ": 3,
-      "stats": {"atk": 225, "crit": 6, "hp": 417},
-      "price": 62900
+      "stats": {"atk": 289, "crit": 6, "hp": 435},
+      "price": 63000
     },
     "thanh_truong_sang_the": {
       "name": "Thánh Trượng Sáng Thế",
@@ -2397,8 +2401,8 @@
       "school": "tri_lieu_su",
       "level": 91,
       "minQ": 3,
-      "stats": {"atk": 162, "mp": 541, "hp": 459},
-      "price": 62900
+      "stats": {"atk": 208, "mp": 463, "hp": 479},
+      "price": 63000
     },
     "linh_chau_sang_the": {
       "name": "Linh Châu Sáng Thế",
@@ -2408,8 +2412,8 @@
       "school": "trieu_hoi_su",
       "level": 91,
       "minQ": 3,
-      "stats": {"atk": 171, "mp": 478, "hp": 417},
-      "price": 62900
+      "stats": {"atk": 219, "mp": 409, "hp": 435},
+      "price": 63000
     },
     "sach_tk_pa5": {
       "name": "Sách Tuyệt Kỹ: Thiên Kiếm Giáng",
@@ -3679,13 +3683,13 @@
       "desc": "Đọc để học kỹ năng Thiên Hỏa Thần Tiễn. Dành cho: Thần Xạ. Cần cấp 45."
     },
     "sach_kn_ps25": {
-      "name": "Sách Kỹ Năng: Lôi Xà",
+      "name": "Sách Kỹ Năng: Song Lôi Xuyên",
       "kind": "skill_book",
       "skill": "ps25",
       "level": 25,
       "stack": true,
       "price": 37500,
-      "desc": "Đọc để học kỹ năng Lôi Xà. Dành cho: Đại Pháp Sư. Cần cấp 25."
+      "desc": "Đọc để học kỹ năng Song Lôi Xuyên. Dành cho: Đại Pháp Sư. Cần cấp 25."
     },
     "sach_kn_ps30": {
       "name": "Sách Kỹ Năng: Hỏa Tường",

@@ -324,7 +324,10 @@ func shop_items(pl: Dictionary, npc_id: String) -> Array:
 
 ## Giá mua xu sau giảm giá khách quen — khớp G.shopPrice.
 func shop_price(pl: Dictionary, d: Dictionary, qty: int = 1) -> int:
-	return maxi(1, roundi(float(d.get("price", 0)) * float(qty) * (1.0 - float(pl.get("shopDiscount", 0)))))
+	# Đá cường hóa (có stoneId): giá theo cấp người chơi (khớp G.shopPrice / balance.js)
+	var base := float(d.get("price", 0))
+	if d.has("stoneId"): base = float(Formulas.stone_shop_price(str(d["stoneId"]), int(pl.get("level", 1))))
+	return maxi(1, roundi(base * float(qty) * (1.0 - float(pl.get("shopDiscount", 0)))))
 
 func monster(id: String) -> Dictionary:
 	var v: Variant = MONSTERS.get(id, {})
@@ -517,8 +520,9 @@ const SMITH_UPGRADE_MAX := 12
 const SMITH_PERFECT_MIN := 95
 const SMITH_UPGRADE_RATES := [1.0, 1.0, 1.0, 1.0, 0.85, 0.78, 0.7, 0.62, 0.55, 0.48, 0.4, 0.3]
 
-static func smith_upgrade_cost(plus: int) -> Dictionary:
-	return {"gold": 15 * (plus + 1) * (plus + 1), "stones": ceili(float(plus + 1) / 3.0)}
+## Phí nâng cấp theo cấp món đồ (khớp G.upgradeCost / balance.js): xu quy ra số lần hạ quái cùng cấp, đá tăng theo bộ đồ.
+static func smith_upgrade_cost(plus: int, item_level: int = 1) -> Dictionary:
+	return Formulas.upgrade_cost(plus, item_level)
 
 func smith_reforge_cost(inst: Dictionary) -> Dictionary:
 	var q := maxi(1, int(inst.get("q", 1)))
@@ -589,7 +593,7 @@ func awaken(tier: int) -> Dictionary:
 
 const ROMAN := ["I", "II", "III", "IV", "V"]
 ## Thú đồng hành: bảng y hệt shared/data/pets/mounts.js của web.
-## Thú KHÔNG lên cấp — chỉ số cố định theo loài, tăng nhờ trang bị thú.
+## Thú đồng hành lớn theo cấp CHỦ: chỉ số tính ở Formulas.companion_base (PET_CURVE × hệ số loài, loài lấy từ các chỉ số dưới đây), cộng trang bị thú.
 const MOUNTS := {
 	"soi_xam": {"name": "Sói Xám", "look": "wolf", "tint": 0xb8c1cc, "hp": 2400, "mp": 60, "sta": 100, "atk": 180, "def": 150,
 		"desc": "Sói đồng hành nhanh nhẹn, lao vào cắn mục tiêu."},
