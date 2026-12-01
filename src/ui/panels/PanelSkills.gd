@@ -9,7 +9,7 @@ const SKILL_TYPES := {"dash": "Lướt", "melee": "Cận chiến", "guard": "Th�
 ## Thông số kỹ năng ở một cấp, đúng công thức server (shared/logic/skills.js): MP × hệ số tiêu hao như web.
 ## Cấp kỹ năng mượn từ trang bị: theo cấp nhân vật (12→1, 40→5, 80→10), khớp gearSkillLevel của web.
 func _gear_skill_level(pl: Dictionary) -> int:
-	return mini(10, maxi(1, int(pl.get("level", 1)) / 8))
+	return int(Data.gear_skill(pl).get("level", mini(10, maxi(1, int(pl.get("level", 1)) / 8))))
 
 func _sk_at(sid: String, lv: int) -> Dictionary:
 	var d: Dictionary = Data.skill_at(sid, maxi(1, lv))
@@ -119,15 +119,7 @@ func _skill_detail(sid: String, learned: Dictionary, pl: Dictionary) -> Control:
 	return box
 
 func _gear_skill_of(pl: Dictionary) -> String:
-	var eq: Variant = pl.get("equip", {})
-	if typeof(eq) != TYPE_DICTIONARY: return ""
-	for slot in (eq as Dictionary).keys():
-		var it: Variant = (eq as Dictionary)[slot]
-		if typeof(it) != TYPE_DICTIONARY: continue
-		if Formulas.is_broken(it): continue
-		var g := str(Data.item(str((it as Dictionary).get("id", ""))).get("grantsSkill", ""))
-		if g != "" and not Data.skill(g).is_empty() and not bool(Data.skill(g).get("ult", false)): return g
-	return ""
+	return str(Data.gear_skill(pl).get("id", ""))
 
 ## Tuyệt phẩm đã sở hữu: server lưu dạng {id: cấp} (cũ có thể là mảng id).
 func _supers_of(pl: Dictionary) -> Array:
@@ -189,7 +181,7 @@ func build_skills() -> Control:
 		left.add_child(W.glyph_row(W.skill_icon(gsid), str(gd.get("name", gsid)), "Do trang bị cấp · cấp %d · MP %d" % [glv, int(_sk_at(gsid, glv).get("mp", 0))], "Trang bị", selected_where == "skill" and selected_key == gsid, func(): _select("skill", gsid), Color(0.45, 0.92, 0.7)))
 
 	left.add_child(T.hsep())
-	left.add_child(T.heading("Kỹ năng thường", T.C_GOLD))
+	left.add_child(T.heading("Kỹ năng thường (đã học %d/%d)" % [Data.used_skill_slots(pl, false), Data.skill_cap(pl, false)], T.C_GOLD))
 	if group_normal.is_empty(): left.add_child(_empty("Chưa học kỹ năng thường nào."))
 	for it2 in group_normal:
 		var s2 := str(it2[0]); var lv2 := int(it2[1])
@@ -197,7 +189,7 @@ func build_skills() -> Control:
 		left.add_child(W.glyph_row(W.skill_icon(s2), str(d2.get("name", s2)), _sk_line(s2, lv2), "Lv %d" % lv2, selected_where == "skill" and selected_key == s2, func(): _select("skill", s2)))
 
 	left.add_child(T.hsep())
-	left.add_child(T.heading("Tuyệt kỹ", T.C_PURPLE))
+	left.add_child(T.heading("Tuyệt kỹ (đã học %d/%d)" % [Data.used_skill_slots(pl, true), Data.skill_cap(pl, true)], T.C_PURPLE))
 	if group_ult.is_empty(): left.add_child(_empty("Chưa học tuyệt kỹ nào."))
 	for it3 in group_ult:
 		var s3 := str(it3[0]); var lv3 := int(it3[1])

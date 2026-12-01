@@ -130,16 +130,60 @@ func skill_lv(pl: Dictionary, id: String) -> int:
 	if typeof(learned) == TYPE_DICTIONARY and (learned as Dictionary).has(id):
 		var v: Variant = (learned as Dictionary)[id]
 		return int((v as Dictionary).get("lv", 1)) if typeof(v) == TYPE_DICTIONARY else int(v)
-	# Kỹ năng do trang bị cấp: cấp mượn = cấp nhân vật / 8 (cấp 12 → 1, 40 → 5, 80 → 10) — như G.gearSkillLevel của web
-	var eq: Variant = pl.get("equip", {})
-	if typeof(eq) == TYPE_DICTIONARY:
-		for slot in (eq as Dictionary).keys():
-			var it: Variant = (eq as Dictionary)[slot]
-			if typeof(it) != TYPE_DICTIONARY: continue
-			if Formulas.is_broken(it): continue
-			if str(item(str((it as Dictionary).get("id", ""))).get("grantsSkill", "")) == id:
-				return clampi(int(floor(float(int(pl.get("level", 1))) / 8.0)), 1, 10)
+	# Kỹ năng do trang bị cấp (khảm hoặc món độc nhất): cấp mượn = cấp nhân vật / 8 — xem gear_skill
+	var g := gear_skill(pl)
+	if not g.is_empty() and str(g["id"]) == id: return int(g["level"])
 	return 1
+
+## Cấp ĐÃ HỌC thuần (0 nếu chưa học), không tính kỹ năng mượn — bản sao G.skillLevel của web.
+func skill_learned_lv(pl: Dictionary, id: String) -> int:
+	var learned: Variant = pl.get("skills", {})
+	if typeof(learned) != TYPE_DICTIONARY or not (learned as Dictionary).has(id): return 0
+	var v: Variant = (learned as Dictionary)[id]
+	return int((v as Dictionary).get("lv", 1)) if typeof(v) == TYPE_DICTIONARY else int(v)
+
+## Kỹ năng do trang bị cấp ({id, level, from} hoặc {}) — bản sao G.gearSkill của web.
+## Duyệt ô theo CONSTANTS.SLOTS (đúng thứ tự server: món đầu tiên có kỹ năng thắng), bỏ món hỏng.
+## Kỹ năng lấy từ ổ khảm trên chính món đó (socketSkill), món độc nhất cũ vẫn đọc grantsSkill. Chỉ kỹ năng thường.
+## Cấp mượn = clamp(cấp nhân vật / 8, 1, 10), như G.gearSkillLevel.
+func gear_skill(pl: Dictionary) -> Dictionary:
+	var eq: Variant = pl.get("equip", {})
+	if typeof(eq) != TYPE_DICTIONARY: return {}
+	var order := const_arr("SLOTS")
+	if order.is_empty(): order = (eq as Dictionary).keys()
+	for slot in order:
+		var it: Variant = (eq as Dictionary).get(slot, null)
+		if typeof(it) != TYPE_DICTIONARY: continue
+		if Formulas.is_broken(it): continue
+		var d := item(str((it as Dictionary).get("id", "")))
+		if d.is_empty(): continue
+		var sid := str((it as Dictionary).get("socketSkill", ""))
+		if sid.is_empty(): sid = str(d.get("grantsSkill", ""))
+		if sid.is_empty(): continue
+		var sk := skill(sid)
+		if sk.is_empty() or bool(sk.get("ult", false)) or bool(sk.get("superUlt", false)): continue
+		return {"id": sid, "from": str((it as Dictionary).get("id", "")), "level": clampi(int(floor(float(int(pl.get("level", 1))) / 8.0)), 1, 10)}
+	return {}
+
+## Giới hạn số kỹ năng đã học — bản sao G.skillCap: trần gốc theo loại + số ô đã mở rộng (kẹp theo trần mở rộng).
+func skill_cap(pl: Dictionary, ult: bool) -> int:
+	var base := const_int("SKILL_BASE_CAP_ULT", 2) if ult else const_int("SKILL_BASE_CAP", 5)
+	var mx := const_int("SKILL_EXPAND_MAX_ULT", 1) if ult else const_int("SKILL_EXPAND_MAX", 2)
+	var ex: Variant = pl.get("skillExpand", {})
+	var n := int((ex as Dictionary).get("ult" if ult else "normal", 0)) if typeof(ex) == TYPE_DICTIONARY else 0
+	return base + mini(mx, maxi(0, n))
+
+## Số kỹ năng đã học của loại thường / tuyệt kỹ (không tính Tuyệt Phẩm), như G.usedSkillSlots.
+func used_skill_slots(pl: Dictionary, ult: bool) -> int:
+	var n := 0
+	var learned: Variant = pl.get("skills", {})
+	if typeof(learned) != TYPE_DICTIONARY: return 0
+	for id in (learned as Dictionary).keys():
+		var s := skill(str(id))
+		if s.is_empty() or bool(s.get("superUlt", false)): continue
+		if bool(s.get("ult", false)) != ult: continue
+		if skill_learned_lv(pl, str(id)) > 0: n += 1
+	return n
 
 ## Thông số dùng khi bấm kỹ năng: theo cấp đã học, MP nhân hệ số tiêu hao (giống web). Hồi chiêu giữ nguyên số thực.
 func skill_eff(pl: Dictionary, id: String) -> Dictionary:
@@ -308,15 +352,7 @@ func shop_items(pl: Dictionary, npc_id: String) -> Array:
 		for id in ITEMS.keys():
 			if str(ITEMS[id].get("kind", "")) == "pet_gear": pet_ids.append(str(id))
 		add.call(pet_ids)
-		if not str(pl.get("school", "")).is_empty():
-			var mine := available_skills(pl)
-			var own: Array = []
-			var rest: Array = []
-			for id in _shop_book_ids():
-				var skid := str(item(str(id)).get("skill", ""))
-				if mine.has(skid): own.append(str(id))
-				else: rest.append(str(id))
-			add.call(own + rest)
+		# Sách kỹ năng thường KHÔNG còn bán ở tiệm: học qua nhiệm vụ của Sư phụ kỹ năng (xem side_available)
 	var out: Array = []
 	for id in _shop_cap_by_village(pl, list):
 		if int(item(str(id)).get("priceNgoc", 0)) <= 0: out.append(id)
@@ -354,6 +390,10 @@ func has_map_text(id: String) -> bool:
 func const_int(key: String, fallback: int = 0) -> int:
 	var v: Variant = raw.get("CONSTANTS", {}).get(key, fallback)
 	return int(v) if typeof(v) == TYPE_INT or typeof(v) == TYPE_FLOAT else fallback
+
+func const_dict(key: String) -> Dictionary:
+	var v: Variant = raw.get("CONSTANTS", {}).get(key, {})
+	return v if typeof(v) == TYPE_DICTIONARY else {}
 
 func const_arr(key: String) -> Array:
 	var v: Variant = raw.get("CONSTANTS", {}).get(key, [])
@@ -444,6 +484,13 @@ func side_ready(player: Dictionary, id: String) -> bool:
 func side_available(player: Dictionary, q: Dictionary) -> bool:
 	var id := str(q.get("id", ""))
 	if id.is_empty() or side_done(player, id) or side_active(player, id): return false
+	# Nhiệm vụ học kỹ năng (khớp G.sideAvailable): kỹ năng của class mình, chưa học, đủ cấp kỹ năng.
+	# Đầy ô học vẫn nhận được (sách có thể bán / đổi), chỉ lúc đọc sách mới kiểm trần.
+	var skid := str(q.get("skill", ""))
+	if not skid.is_empty():
+		var sk := skill(skid)
+		if sk.is_empty() or str(player.get("school", "")).is_empty() or not available_skills(player).has(skid): return false
+		if skill_learned_lv(player, skid) > 0 or int(player.get("level", 1)) < int(sk.get("level", 1)): return false
 	for r in (q.get("req", []) if typeof(q.get("req", [])) == TYPE_ARRAY else []):
 		var rs := str(r)
 		var ok: bool = quest_done(player, rs) if _quest_idx.has(rs) else side_done(player, rs)
@@ -533,6 +580,57 @@ func smith_seal_cost(inst: Dictionary) -> Dictionary:
 	var q := maxi(1, int(inst.get("q", 1)))
 	var lv := maxi(2, int(item(str(inst.get("id", ""))).get("level", 1)))
 	return {"gold": 120 * q * lv, "stones": q * 2}
+
+## Hệ số thưởng theo làng của bảng nhiệm vụ: Tân Đô I ×0.4 … VII ×1.0 (G.villageRewardMult).
+func village_reward_mult(map_id: String) -> float:
+	var v: Variant = map_def(map_id).get("village", null)
+	if typeof(v) != TYPE_DICTIONARY: return 1.0
+	return 0.4 + 0.1 * float((v as Dictionary).get("n", 1) - 1)
+
+## Thưởng nhiệm vụ ngày của bảng làng (G.dailyReward): xu = vàng một quái × DAILY_GOLD_KILLS × hệ số làng.
+func daily_reward(level: int, map_id: String) -> Dictionary:
+	var k := village_reward_mult(map_id)
+	return {"exp": roundi(float(Formulas.exp_to_next(level)) * 0.22 * k), "gold": roundi(Formulas.gold_per_kill(float(level)) * float(const_int("DAILY_GOLD_KILLS", 14)) * k), "stones": 1}
+
+## Thưởng nhiệm vụ tuần của bảng làng (G.weeklyReward). Linh Ngọc = mức làng VII (WEEKLY_NGOC) × hệ số làng bình phương.
+func weekly_reward(level: int, map_id: String) -> Dictionary:
+	var k := village_reward_mult(map_id)
+	var wg := const_dict("WEEKLY_GOLD_KILLS")
+	var wn := const_dict("WEEKLY_NGOC")
+	var gpk := Formulas.gold_per_kill(float(level))
+	var st := func(n: int) -> int: return maxi(1, roundi(float(n) * k))
+	var ng := func(n: int) -> int: return maxi(1, roundi(float(n) * k * k))
+	return {
+		"kills": {"exp": roundi(float(Formulas.exp_to_next(level)) * 0.5 * k), "gold": roundi(gpk * float(wg.get("kills", 60)) * k), "stones": st.call(8), "ngoc": ng.call(int(wn.get("kills", 5)))},
+		"bosses": {"exp": roundi(float(Formulas.exp_to_next(level)) * 0.6 * k), "gold": roundi(gpk * float(wg.get("bosses", 90)) * k), "stones": st.call(3), "ngoc": ng.call(int(wn.get("bosses", 15)))},
+	}
+
+## Khảm / tháo kỹ năng (khớp G.socketCost / G.unsocketCost): khảm = phí khắc ấn, tháo = phí tẩy luyện.
+func smith_socket_cost(inst: Dictionary) -> Dictionary:
+	return smith_seal_cost(inst)
+
+func smith_unsocket_cost(inst: Dictionary) -> Dictionary:
+	return smith_reforge_cost(inst)
+
+## Lý do không khảm được (chuỗi) hoặc "" nếu được — khớp G.socketBlock. skill_id rỗng thì chỉ kiểm phần món đồ.
+func smith_socket_block(inst: Dictionary, skill_id: String = "") -> String:
+	var d := item(str(inst.get("id", "")))
+	if str(d.get("slot", "")).is_empty(): return "Chỉ khảm được vào trang bị."
+	if d.has("special"): return "Món đặc biệt không khảm được."
+	if not str(inst.get("socketSkill", "")).is_empty(): return "Món này đã khảm kỹ năng, hãy tháo trước."
+	if smith_q(inst) < const_int("SOCKET_MIN_Q", 2): return "Cần trang bị phẩm chất Tốt trở lên."
+	if not skill_id.is_empty():
+		var sk := skill(skill_id)
+		if sk.is_empty() or bool(sk.get("ult", false)) or bool(sk.get("superUlt", false)): return "Chỉ khảm được kỹ năng thường."
+	return ""
+
+## Lý do không tháo được hoặc "" — khớp G.unsocketBlock (món độc nhất có grantsSkill gắn liền, không tháo).
+func smith_unsocket_block(inst: Dictionary) -> String:
+	var d := item(str(inst.get("id", "")))
+	if str(d.get("slot", "")).is_empty(): return "Chỉ tháo được từ trang bị."
+	if str(inst.get("socketSkill", "")).is_empty(): return "Món này chưa khảm kỹ năng."
+	if not str(d.get("grantsSkill", "")).is_empty(): return "Kỹ năng của món độc nhất này gắn liền với nó, không tháo được."
+	return ""
 
 static func smith_q(inst: Dictionary) -> int:
 	return maxi(1, int(inst.get("q", 1)))

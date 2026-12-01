@@ -5,11 +5,12 @@ const NGOC_GROUP_NAMES := {"ky_nguyen": "Kỳ Nguyên", "util": "Tiện ích", "
 
 const NGOC_GROUP_ORDER := ["ky_nguyen", "util", "book", "ult", "superult"]
 
-const SMITH_TABS := [["upgrade", "Cường hóa"], ["reforge", "Tẩy luyện"], ["repair", "Sửa chữa"], ["salvage", "Phân rã"], ["seal", "Khắc ấn"]]
+const SMITH_TABS := [["upgrade", "Cường hóa"], ["reforge", "Tẩy luyện"], ["repair", "Sửa chữa"], ["salvage", "Phân rã"], ["seal", "Khắc ấn"], ["socket", "Khảm kỹ năng"]]
 
 const SMITH_DESC := {"upgrade": "Nâng cấp +1 cho trang bị. Càng cao càng dễ thất bại.", "reforge": "Đổi lại chỉ số ngẫu nhiên của trang bị.",
 	"salvage": "Phân rã trang bị thành đá cường hóa.", "seal": "Khắc ấn tăng sức mạnh đặc biệt.",
-	"repair": "Đưa độ bền về 100%. Tốn xu + đá cường hóa theo phần còn thiếu."}
+	"repair": "Đưa độ bền về 100%. Tốn xu + đá cường hóa theo phần còn thiếu.",
+	"socket": "Gắn 1 kỹ năng thường (kể cả của class khác) vào đồ Tốt trở lên, dùng ở ô kỹ năng trang bị khi đang mặc."}
 
 # Trạng thái riêng của panel này
 var shop_tab := "buy"
@@ -170,6 +171,7 @@ func build_smith() -> Control:
 		"reforge": "Tẩy luyện gieo lại toàn bộ dòng phụ của đồ Tốt, Hiếm, Huyền thoại (giữ nguyên số dòng).",
 		"seal": "Khắc ấn: đồ đạt độ hoàn hảo %d%% trở lên được thêm 1 dòng phụ thứ tư, vĩnh viễn." % Data.SMITH_PERFECT_MIN,
 		"repair": "Sửa chữa đưa độ bền về 100%. Món đã hỏng (0%) vẫn sửa được, chỉ tốn nhất.",
+		"socket": "Khảm kỹ năng: chọn đồ bên trái, cần 1 Sách Kỹ Năng của chính kỹ năng đó trong túi. Kỹ năng khảm không tính vào giới hạn số kỹ năng học; chỉ một kỹ năng khảm có tác dụng cùng lúc.",
 		"salvage": "Phân rã đồ trong túi để lấy Đá cường hóa: Tốt 1, Hiếm 3, Huyền thoại 6 viên, cộng thêm theo cấp nâng.",
 	}
 	var right: Control = W.empty_detail(str(tips.get(smith_tab, "")))
@@ -196,6 +198,7 @@ func build_smith() -> Control:
 			var tab := smith_tab
 			var can := false
 			var label := ""
+			var act_name := tab   # tab khảm đổi thành "unsocket" khi món đã khảm
 			if tab == "upgrade":
 				if plus >= Data.SMITH_UPGRADE_MAX:
 					body.add_child(T.label("Đã đạt tối đa +%d." % Data.SMITH_UPGRADE_MAX, T.FS_S, T.C_GOLD))
@@ -227,6 +230,46 @@ func build_smith() -> Control:
 					body.add_child(T.label("Chi phí: %s xu, %d đá cường hóa" % [W.fmt_num(int(c["gold"])), int(c["stones"])], T.FS_S, T.C_MUTED))
 					can = gold >= int(c["gold"]) and stones >= int(c["stones"])
 					label = "Khắc ấn"
+			elif tab == "socket":
+				var cur_sk := str(sm_entry.get("socketSkill", ""))
+				if not cur_sk.is_empty():
+					var sk_name := str(Data.skill(cur_sk).get("name", cur_sk))
+					body.add_child(T.label("Đã khảm: %s. Mặc món này để dùng ở ô kỹ năng trang bị." % sk_name, T.FS_S, T.C_GOLD))
+					var why_un := Data.smith_unsocket_block(sm_entry)
+					if not why_un.is_empty():
+						body.add_child(T.label(why_un, T.FS_S, T.C_MUTED))
+					else:
+						var cu := Data.smith_unsocket_cost(sm_entry)
+						body.add_child(T.label("Tháo: %s xu, %d đá cường hóa. Sách không được hoàn lại." % [W.fmt_num(int(cu["gold"])), int(cu["stones"])], T.FS_S, T.C_MUTED))
+						can = gold >= int(cu["gold"]) and stones >= int(cu["stones"])
+						label = "Tháo kỹ năng"
+						act_name = "unsocket"
+				else:
+					var why_so := Data.smith_socket_block(sm_entry)
+					if not why_so.is_empty():
+						body.add_child(T.label(why_so, T.FS_S, T.C_MUTED))
+					else:
+						var cs := Data.smith_socket_cost(sm_entry)
+						body.add_child(T.label("Mỗi lần khảm: %s xu, %d đá cường hóa và 1 sách. Kỹ năng ở ô trang bị có cấp theo cấp nhân vật." % [W.fmt_num(int(cs["gold"])), int(cs["stones"])], T.FS_S, T.C_MUTED))
+						var can_pay := gold >= int(cs["gold"]) and stones >= int(cs["stones"])
+						# Sách kỹ năng thường trong túi, gộp theo kỹ năng
+						var books: Dictionary = {}
+						for be in pl.get("bag", []):
+							if typeof(be) != TYPE_DICTIONARY: continue
+							var bd := Data.item(str(be.get("id", "")))
+							if str(bd.get("kind", "")) != "skill_book": continue
+							var bsk := str(bd.get("skill", ""))
+							if Data.skill(bsk).is_empty() or bool(Data.skill(bsk).get("ult", false)): continue
+							books[bsk] = int(books.get(bsk, 0)) + int(be.get("n", be.get("qty", 1)))
+						if books.is_empty():
+							body.add_child(T.label("Trong túi chưa có Sách Kỹ Năng nào. Nhận sách từ nhiệm vụ của Sư phụ kỹ năng, hoặc mua / đổi của người chơi khác.", T.FS_S, T.C_MUTED))
+						for bsk2 in books.keys():
+							var bid := str(bsk2)
+							var mine := Data.available_skills(pl).has(bid)
+							var bt := "%s ×%d%s" % [str(Data.skill(bid).get("name", bid)), int(books[bsk2]), " (class mình, nên học thay vì khảm)" if mine else ""]
+							var sp := params.duplicate()
+							sp["skill"] = bid
+							body.add_child(W.action_button("Khảm: " + bt, func(): act("socket", sp); _deselect(), not can_pay))
 			elif tab == "repair":
 				var rc := Formulas.repair_cost(sm_entry)
 				var rpct := Formulas.dur_pct(sm_entry)
@@ -245,7 +288,7 @@ func build_smith() -> Control:
 				can = true
 				label = "Phân rã lấy đá"
 			if not label.is_empty():
-				body.add_child(W.action_button(label, func(): act(tab, params); _deselect(), not can))
+				body.add_child(W.action_button(label, func(): act(act_name, params); _deselect(), not can))
 			right = box
 	vb.add_child(W.split(left, right))
 	return W.fill(vb)

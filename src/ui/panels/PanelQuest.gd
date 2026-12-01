@@ -5,8 +5,6 @@ const WEEKLY_KILLS := 200
 
 const WEEKLY_BOSSES := 5
 
-const WEEKLY_BOOKS := 1
-
 const DAILY_BONUS_STONES := 6
 
 func _npc_places(npc_id: String) -> String:
@@ -120,6 +118,7 @@ func _reward_chips(rw: Dictionary) -> Control:
 	var chips: Array = []
 	if int(rw.get("exp", 0)) > 0: chips.append(["%s EXP" % W.fmt_num(int(rw["exp"])), T.C_BLUE])
 	if int(rw.get("gold", 0)) > 0: chips.append(["%s xu" % W.fmt_num(int(rw["gold"])), T.C_GOLD])
+	if int(rw.get("linhNgoc", 0)) > 0: chips.append(["%d Linh Ngọc" % int(rw["linhNgoc"]), T.C_PURPLE])   # mốc cốt truyện, nhận một lần
 	for it in rw.get("items", []):
 		if typeof(it) == TYPE_ARRAY and (it as Array).size() >= 2: chips.append(["%s ×%d" % [W.item_name(str(it[0])), int(it[1])], T.C_PURPLE])
 		elif typeof(it) == TYPE_STRING:
@@ -198,7 +197,8 @@ func build_quest() -> Control:
 	# Phụ tuyến có thể nhận (web liệt kê kèm NPC nhận ở cuối danh sách).
 	var avail: Array = []
 	for sq in Data.SIDE_QUESTS:
-		if typeof(sq) == TYPE_DICTIONARY and Data.side_available(pl, sq as Dictionary): avail.append(sq as Dictionary)
+		# Thử thách học kỹ năng (có "skill") chỉ hiện ở Sư phụ kỹ năng, không đưa vào danh sách này (web làm vậy ở sidePanelHtml)
+		if typeof(sq) == TYPE_DICTIONARY and str((sq as Dictionary).get("skill", "")).is_empty() and Data.side_available(pl, sq as Dictionary): avail.append(sq as Dictionary)
 	if not avail.is_empty():
 		if active.is_empty(): vb.add_child(W.section_label("Phụ tuyến"))
 		for aq in avail:
@@ -207,23 +207,15 @@ func build_quest() -> Control:
 	# Nhiệm vụ ngày chỉ hiển thị ở NPC/bảng nhiệm vụ, không đưa vào tab Nhiệm vụ.
 	return vb
 
-## Hệ số thưởng theo làng: Tân Đô I ×0.4 … VII ×1.0 (G.villageRewardMult của web).
+## Hệ số / thưởng ngày / thưởng tuần: bản sao G.villageRewardMult / dailyReward / weeklyReward nằm ở Data.gd (đối chiếu bằng skill_rules_check).
 func _village_reward_mult(map_id: String) -> float:
-	var v: Variant = Data.map_def(map_id).get("village", null)
-	if typeof(v) != TYPE_DICTIONARY: return 1.0
-	return 0.4 + 0.1 * float((v as Dictionary).get("n", 1) - 1)
+	return Data.village_reward_mult(map_id)
 
 func _daily_reward(level: int, map_id: String) -> Dictionary:
-	var k := _village_reward_mult(map_id)
-	return {"exp": roundi(float(Formulas.exp_to_next(level)) * 0.22 * k), "gold": roundi(40.0 * float(level) * k), "stones": 1}
+	return Data.daily_reward(level, map_id)
 
 func _weekly_reward(level: int, map_id: String) -> Dictionary:
-	var k := _village_reward_mult(map_id)
-	var st := func(n: int) -> int: return maxi(1, roundi(float(n) * k))
-	return {
-		"kills": {"exp": roundi(float(Formulas.exp_to_next(level)) * 0.5 * k), "gold": roundi(100.0 * float(level) * k), "stones": st.call(8)},
-		"bosses": {"exp": roundi(float(Formulas.exp_to_next(level)) * 0.6 * k), "gold": roundi(150.0 * float(level) * k), "stones": st.call(3)},
-	}
+	return Data.weekly_reward(level, map_id)
 
 func _daily_line_text(x: Dictionary) -> String:
 	var target := str(x.get("target", ""))
@@ -245,8 +237,9 @@ func _daily_line_have(pl: Dictionary, x: Dictionary) -> int:
 		return mini(need, total)
 	return mini(need, int(x.get("have", 0)))
 
-func _reward_text(exp: int, gold: int, stones: int, stone_name: String = "đá cường hóa") -> String:
-	return "%s kinh nghiệm, %s xu, %d %s" % [W.fmt_num(exp), W.fmt_num(gold), stones, stone_name]
+func _reward_text(exp: int, gold: int, stones: int, stone_name: String = "đá cường hóa", ngoc: int = 0) -> String:
+	var t := "%s kinh nghiệm, %s xu, %d %s" % [W.fmt_num(exp), W.fmt_num(gold), stones, stone_name]
+	return t + (", %d Linh Ngọc" % ngoc if ngoc > 0 else "")
 
 func build_daily() -> Control:
 	var vb := _vb()
@@ -293,7 +286,7 @@ func build_daily() -> Control:
 	var bonus_claimed := bool(bonus_v) if typeof(bonus_v) != TYPE_DICTIONARY else bool((bonus_v as Dictionary).get("claimed", false))
 	var bonus_box := _vb(4)
 	bonus_box.add_child(T.label("🎁 Thưởng hoàn thành cả 3: %d đá cường hóa" % DAILY_BONUS_STONES, T.FS_S, T.C_GOLD))
-	bonus_box.add_child(T.label("Sách kỹ năng không còn ở nhiệm vụ ngày — mỗi tuần nhận %d cuốn ở mốc hạ trùm bên dưới." % WEEKLY_BOOKS, T.FS_S, T.C_MUTED))
+	bonus_box.add_child(T.label("Nhiệm vụ ngày và tuần không còn thưởng sách kỹ năng.", T.FS_S, T.C_MUTED))
 	if bonus_claimed:
 		bonus_box.add_child(T.label("✓ Đã nhận hôm nay", T.FS_S, T.C_GREEN))
 	else:
@@ -310,9 +303,9 @@ func build_daily() -> Control:
 		var wr := _weekly_reward(lvl, here)
 		var rows: Array = [
 			{"kind": "kills", "icon": "⚔️", "label": "Hạ %d quái" % WEEKLY_KILLS, "have": int(w.get("kills", 0)), "need": WEEKLY_KILLS,
-				"claimed": bool(w.get("claimedKills", false)), "reward": _reward_text(int(wr["kills"]["exp"]), int(wr["kills"]["gold"]), int(wr["kills"]["stones"]))},
+				"claimed": bool(w.get("claimedKills", false)), "reward": _reward_text(int(wr["kills"]["exp"]), int(wr["kills"]["gold"]), int(wr["kills"]["stones"]), "đá cường hóa", int(wr["kills"]["ngoc"]))},
 			{"kind": "bosses", "icon": "👑", "label": "Hạ %d trùm" % WEEKLY_BOSSES, "have": int(w.get("bosses", 0)), "need": WEEKLY_BOSSES,
-				"claimed": bool(w.get("claimedBosses", false)), "reward": _reward_text(int(wr["bosses"]["exp"]), int(wr["bosses"]["gold"]), int(wr["bosses"]["stones"]), "đá cường hóa cao") + ", %d sách kỹ năng" % WEEKLY_BOOKS},
+				"claimed": bool(w.get("claimedBosses", false)), "reward": _reward_text(int(wr["bosses"]["exp"]), int(wr["bosses"]["gold"]), int(wr["bosses"]["stones"]), "đá cường hóa cao", int(wr["bosses"]["ngoc"]))},
 		]
 		for row in rows:
 			var have := mini(int(row["have"]), int(row["need"]))

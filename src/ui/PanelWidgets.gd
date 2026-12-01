@@ -668,9 +668,12 @@ static func _inst_block(body: VBoxContainer, d: Dictionary, entry: Dictionary, c
 		var nl := T.label("Nhiễm đỏ bậc %d: +%d%% chỉ số, −%d%% máu tối đa, không hồi máu ngoài giao chiến" % [nt, int(roundf((float(Data.calc.get("NHIEM_STAT_MUL", 1.18)) - 1.0) * 100.0)), int(roundf(float(Data.calc.get("NHIEM_HP_PENALTY", 0.06)) * float(nt) * 100.0))], T.FS_S, T.C_RED)
 		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_child(nl)
-	var gs: String = str(d.get("grantsSkill", ""))
+	# Kỹ năng khảm trên chính món (socketSkill) hoặc món độc nhất cũ (grantsSkill)
+	var gs: String = str(entry.get("socketSkill", ""))
+	if gs.is_empty(): gs = str(d.get("grantsSkill", ""))
 	if gs != "" and not Data.skill(gs).is_empty():
-		var gl := T.label("Cấp kỹ năng: %s — %s. Tháo ra là mất, không tốn điểm kỹ năng." % [str(Data.skill(gs).get("name", gs)), str(Data.skill(gs).get("desc", ""))], T.FS_S, T.C_PURPLE)
+		var tail := "" if str(d.get("grantsSkill", "")) != "" else " Tháo kỹ năng khỏi món ở Thợ rèn (tab Khảm kỹ năng)."
+		var gl := T.label("Cấp kỹ năng: %s — %s. Mặc vào là dùng được ở ô kỹ năng trang bị, tháo ra là mất, không tốn điểm kỹ năng.%s" % [str(Data.skill(gs).get("name", gs)), str(Data.skill(gs).get("desc", "")), tail], T.FS_S, T.C_PURPLE)
 		gl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_child(gl)
 

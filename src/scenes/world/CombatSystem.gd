@@ -144,16 +144,10 @@ func _btn_skill(i: int) -> String:
 	if s0 == "" and i < 4: s0 = str(_skill_ids[i])
 	return s0
 
+## Kỹ năng do trang bị cấp (ô 8): khảm trên món đang mặc hoặc món độc nhất. Luật chung ở Data.gear_skill.
 func _gear_skill_id() -> String:
-	var eq: Variant = Game.player.get("equip", {})
-	if typeof(eq) != TYPE_DICTIONARY: return ""
-	for slot in (eq as Dictionary).keys():
-		var it: Variant = (eq as Dictionary)[slot]
-		if typeof(it) != TYPE_DICTIONARY: continue
-		if Formulas.is_broken(it): continue
-		var g := str(Data.item(str((it as Dictionary).get("id", ""))).get("grantsSkill", ""))
-		if g != "" and not Data.skill(g).is_empty() and not bool(Data.skill(g).get("ult", false)): return g
-	return ""
+	var g := Data.gear_skill(Game.player)
+	return str(g.get("id", ""))
 
 func _atk_stat() -> int:
 	var st: Dictionary = Game.stats

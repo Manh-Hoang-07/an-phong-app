@@ -144,7 +144,7 @@ func _process(_d: float) -> bool:
 		w.net._on_event({"t": "loot", "loot": {"lid": "L1", "map": "lang", "x": px + 30, "y": py + 30, "inst": {"id": "binh_mau_nho", "q": 0}}})
 		w.net._on_event({"t": "msg", "text": "Nhận 120 xu", "color": "#ffd54f"})
 		w.net._on_event({"t": "levelup", "level": 19})
-	if _frames == 20 and _what in ["bag", "menu", "char", "skills", "bagsel", "shop", "equip", "smith", "map", "npc", "config", "storage", "school", "daily", "teleport", "quest", "social", "khu", "trade", "skillsel", "npcq", "npcs", "gate", "code", "mount", "companion", "shadows", "kynguyen", "companionown", "form", "npcan", "confirm", "hint", "bagcmp", "equipsel", "petgear"]:
+	if _frames == 20 and _what in ["bag", "menu", "char", "skills", "bagsel", "shop", "equip", "smith", "map", "npc", "config", "storage", "school", "daily", "teleport", "quest", "social", "khu", "trade", "skillsel", "npcq", "npcs", "gate", "code", "mount", "companion", "shadows", "kynguyen", "companionown", "form", "npcan", "confirm", "hint", "bagcmp", "equipsel", "petgear", "npcsp", "smithsock", "socketed", "skillcap", "weekly"]:
 		var w := current_scene
 		if w and w.has_node("MobileHUD"):
 			_hud = w.get_node("MobileHUD").get_child(0)
@@ -204,6 +204,33 @@ func _process(_d: float) -> bool:
 				_hud.open_panel("equip"); _hud._panels._select("equip", "weapon")
 				if _hud._panels.has_method("refresh"): _hud._panels.refresh()
 			elif _what == "npcs": _hud.open_dialog("tap_hoa")
+			elif _what == "npcsp":
+				# Sư phụ kỹ năng: nhiệm vụ học kỹ năng theo class + cấp, kèm học phí
+				root.get_node("Game").player["level"] = 30
+				root.get_node("Game").player["quest"] = {"step": 9, "state": "none", "progress": {}}
+				_hud.open_dialog("su_pho")
+			elif _what == "smithsock" or _what == "socketed":
+				# Tab Khảm kỹ năng ở Thợ rèn: mũ phẩm chất Tốt + sách kỹ năng class khác trong túi
+				var gs = root.get_node("Game").player
+				gs["level"] = 40
+				gs["gold"] = 500000
+				gs["bag"] = [{"uid": 20, "id": "mu_da", "q": 3, "plus": 0}, {"uid": 21, "id": "sach_kn_hl1", "n": 1}, {"uid": 22, "id": "sach_kn_tn1", "n": 2}, {"uid": 23, "id": "da_cuong_hoa", "n": 30}]
+				if _what == "socketed": gs["bag"][0]["socketSkill"] = "hl1"
+				for m in _hud._panels._modules:
+					if "smith_tab" in m: m.smith_tab = "socket"
+				_hud.open_panel("smith")
+				_hud._panels._select("smith", "u20")
+				_hud._panels.refresh()
+			elif _what == "weekly":
+				# Bảng nhiệm vụ ngày + tuần: thưởng xu theo vàng một quái, Linh Ngọc theo làng
+				var gw = root.get_node("Game").player
+				gw["level"] = 60
+				gw["dailyByMap"] = {"lang": {"date": "2026-12-01", "list": [{"type": "kill", "target": "bong_do", "need": 5, "have": 5, "claimed": false}, {"type": "boss", "target": "thach_quy", "need": 1, "have": 0, "claimed": false}, {"type": "collect", "target": "da_cuong_hoa", "need": 3, "have": 0, "claimed": false}], "bonus": false}}
+				gw["weeklyByMap"] = {"lang": {"week": "2026-W49", "kills": 200, "bosses": 3, "claimedKills": false, "claimedBosses": false}}
+				_hud.open_panel("daily")
+			elif _what == "skillcap":
+				# Bảng kỹ năng: đã học x/y
+				_hud.open_panel("skills")
 			else: _hud.open_panel(_what)
 	if _frames == 50 and _what == "equipsel":
 		root.get_node("Game").player["equip"] = {"weapon": {"id": OS.get_environment("SMOKE_EQUIP") if not OS.get_environment("SMOKE_EQUIP").is_empty() else "cung_go", "plus": 3}}
@@ -212,7 +239,7 @@ func _process(_d: float) -> bool:
 		var pet_id := "ky_lan" if OS.get_environment("SMOKE_PET").is_empty() else OS.get_environment("SMOKE_PET")
 		root.get_node("Game").player["mounts"] = {"owned": [pet_id], "summoned": [pet_id], "skill": "bite", "skills": {pet_id: "bite"}}
 		current_scene.pets._sync_pet()
-	if _frames == (260 if _what == "combat" else (170 if _what == "khu" else (25 if _what == "fx" else (20 + int(OS.get_environment("SMOKE_FRAME")) if _what in ["skillfx", "buffs"] else (120 if _what.begins_with("npc") else 60))))):
+	if _frames == (260 if _what == "combat" else (170 if _what == "khu" else (25 if _what == "fx" else (20 + int(OS.get_environment("SMOKE_FRAME")) if _what in ["skillfx", "buffs"] else (120 if (_what.begins_with("npc") or _what in ["smithsock", "socketed", "skillcap", "weekly"]) else 60))))):
 		var img := root.get_texture().get_image()
 		img.save_png(_out)
 		print("saved ", _out, " ", img.get_size())

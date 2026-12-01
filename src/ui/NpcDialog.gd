@@ -9,6 +9,7 @@ signal confirm_requested(title: String, body: String, ok_text: String, cb: Calla
 const T := preload("res://src/ui/UITheme.gd")
 const TouchScroll := preload("res://src/ui/TouchScroll.gd")
 const MapEntities := preload("res://src/world/MapEntities.gd")
+const W := preload("res://src/ui/PanelWidgets.gd")
 
 const ROLE_NAMES := {"quest": "Nhiệm vụ", "shop": "Cửa hàng", "smith": "Thợ rèn", "storage": "Thủ kho", "teleport": "Dịch chuyển",
 	"daily": "Bảng nhiệm vụ", "market": "Chợ", "zone": "Dẫn khu", "mystic": "Bí ẩn", "hidden": "Bí ẩn", "lao_su": "Đánh giá hạng"}
@@ -236,6 +237,7 @@ func _rebuild_options() -> void:
 			else:
 				_opt("Tẩy điểm kỹ năng — cần 1 Sách Tẩy (mua ở Lầu Trân Bảo bằng Linh Ngọc)", "skills", false, Callable(), true)
 	# ---- Phụ tuyến do NPC này giao
+	var trials := 0   # số thử thách học kỹ năng đang mời (Sư phụ kỹ năng)
 	for sq in Data.SIDE_QUESTS:
 		if typeof(sq) != TYPE_DICTIONARY or str(sq.get("npc", "")) != id: continue
 		var sid := str(sq.get("id", ""))
@@ -249,7 +251,25 @@ func _rebuild_options() -> void:
 					_opt("Trả phụ tuyến: %s" % str(sq.get("name", sid)), "quest", true, func(): Net.action("side_complete", {"id": sid}))
 			else: _opt("Phụ tuyến: %s (đang làm)" % str(sq.get("name", sid)), "quest", false, func(): _panel("quest"))
 		elif Data.side_available(pl, sq):
-			_opt("Nhận phụ tuyến: %s" % str(sq.get("name", sid)), "quest", false, func(): Net.action("side_accept", {"id": sid}))
+			var skid := str(sq.get("skill", ""))
+			if skid.is_empty():
+				_opt("Nhận phụ tuyến: %s" % str(sq.get("name", sid)), "quest", false, func(): Net.action("side_accept", {"id": sid}))
+			else:
+				# Thử thách học kỹ năng (Sư phụ kỹ năng): hiện cấp + học phí, xác nhận trước khi trừ xu
+				trials += 1
+				var fee := int(sq.get("fee", 0))
+				var lines: Array = sq.get("start", []) if typeof(sq.get("start", [])) == TYPE_ARRAY else []
+				var body := "\n".join(PackedStringArray(lines.map(func(l): return str(l))))
+				body += "\n\nHọc phí: %s xu, trừ khi nhận." % W.full_num(fee)
+				var poor := int(pl.get("gold", 0)) < fee
+				_opt("%s (cấp %d) · %s xu%s" % [str(sq.get("name", sid)), int(Data.skill(skid).get("level", 1)), W.full_num(fee), " — thiếu xu" if poor else ""], "skills", false,
+					func(): confirm_requested.emit(str(sq.get("name", sid)), body, "Trả %s xu và nhận" % W.full_num(fee), func(): Net.action("side_accept", {"id": sid})), poor)
+	if id == "su_pho":
+		if str(pl.get("school", "")).is_empty():
+			_opt("Hãy thức tỉnh class trước khi học kỹ năng", "skills", false, Callable(), true)
+		elif trials == 0:
+			_opt("Chưa có chiêu nào hợp class và cấp của cậu để học", "skills", false, Callable(), true)
+		_opt("Đã học %d/%d kỹ năng thường · Làm nhiệm vụ nhận sách rồi đọc trong Túi đồ" % [Data.used_skill_slots(pl, false), Data.skill_cap(pl, false)], "", false, Callable(), true)
 	# ---- Dịch vụ theo vai trò NPC
 	match role:
 		"daily": _opt("Xem nhiệm vụ hằng ngày", "quest", true, func(): _panel("daily"))

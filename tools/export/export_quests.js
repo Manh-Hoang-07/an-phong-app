@@ -2,7 +2,7 @@
 //   node D:\Source\AnPhong-App\tools\export\export_quests.js
 const { writeParts } = require('./lib');
 const G = require('D:/Source/AnPhong/shared');
-const pick = (q) => ({ id: q.id, name: q.name, npc: q.npc, req: q.req || null, obj: q.obj || {}, start: q.start || [], end: q.end || [], reward: q.reward || {}, choices: q.choices || null, minLevel: (G.questMinLevel && !String(q.id).startsWith('p')) ? G.questMinLevel(q) : 0 });
+const pick = (q) => ({ id: q.id, name: q.name, npc: q.npc, req: q.req || null, obj: q.obj || {}, start: q.start || [], end: q.end || [], reward: q.reward || {}, choices: q.choices || null, skill: q.skill || null, fee: q.fee || 0, minLevel: (G.questMinLevel && !String(q.id).startsWith('p') && !q.skill) ? G.questMinLevel(q) : 0 });
 const out = { QUESTS: G.QUESTS.map(pick), SIDE: (G.SIDE_QUESTS || []).map(pick),
   AWAKENS: G.AWAKENS, EVOLUTION_SCHOOLS: Object.keys(G.EVOLUTIONS || {}), STAMINA: G.STAMINA };
 writeParts('D:/Source/AnPhong-App/data/quests', {
