@@ -147,7 +147,8 @@
       "kind": "material",
       "price": 12000,
       "stack": true,
-      "desc": "Nguyên liệu cường hóa và chế tạo trang bị cấp 51 trở lên."
+      "desc": "Đá cường hóa tối thượng, quy ra 54 đá thường khi nâng cấp, tẩy luyện hay khắc ấn ở Thợ rèn.",
+      "stoneId": "loi_tinh_van"
     },
     "sach_tiem_nang": {
       "name": "Sách tiềm năng",
@@ -505,7 +506,7 @@
       "name": "Thư Lam Sương",
       "kind": "quest",
       "stack": true,
-      "desc": "Mảnh giấy Lam Sương để lại sau khi bỏ chạy, chữ run lẩy bẩy."
+      "desc": "Lá thư Lam Sương làm rơi khi gục xuống lần hai, chữ run lẩy bẩy."
     },
     "valy_thuy_xa": {
       "name": "Vảy Thủy Xà Vương",
@@ -952,7 +953,7 @@
       "stats": {"atk": 28, "crit": 8, "speed": 20},
       "price": 5000,
       "grantsSkill": "st1",
-      "desc": "Song đao của Lam Sương: tốc chạy +20. Cầm đao là dùng được Lướt Bóng của Sát Thủ (ô kỹ năng F)."
+      "desc": "Song đao của Lam Sương: tốc chạy +20. Cầm đao là dùng được Lướt Bóng của Sát Thủ (ô kỹ năng V)."
     },
     "thuong_bang_suong": {
       "name": "Thượng Băng Sương",
@@ -966,7 +967,7 @@
       "price": 25000,
       "fx": {"kind": "slowAura", "range": 170, "mul": 0.5},
       "grantsSkill": "tn3",
-      "desc": "Kiếm băng: quái lại gần (trong 170) bị làm chậm một nửa tốc độ. Cầm kiếm là dùng được Băng Ngục của Pháp Sư (ô kỹ năng F)."
+      "desc": "Kiếm băng: quái lại gần (trong 170) bị làm chậm một nửa tốc độ. Cầm kiếm là dùng được Băng Ngục của Pháp Sư (ô kỹ năng V)."
     },
     "than_kiem_vinh_hang": {
       "name": "Thần Kiếm Vĩnh Hằng",
@@ -980,7 +981,7 @@
       "price": 0,
       "fx": {"kind": "pierce", "minLevel": 41, "maxLevel": 50},
       "grantsSkill": "pa4",
-      "desc": "Đòn đánh xuyên mọi phòng thủ của quái Hư Không (cấp 41–50) và tăng sát thương lên trùm. Cầm kiếm là dùng được Khiên Ý Chí (ô kỹ năng F)."
+      "desc": "Đòn đánh xuyên mọi phòng thủ của quái Hư Không (cấp 41–50) và tăng sát thương lên trùm. Cầm kiếm là dùng được Khiên Ý Chí (ô kỹ năng V)."
     },
     "mu_da": {
       "name": "Mũ da sói",
@@ -1080,7 +1081,7 @@
       "stats": {"def": 25, "hp": 300, "mp": 150, "cdr": 15},
       "price": 80000,
       "grantsSkill": "tk4",
-      "desc": "Giảm 15% hồi chiêu toàn bộ kỹ năng. Đội mũ là dùng được Giáp Sắt của Tanker (ô kỹ năng F)."
+      "desc": "Giảm 15% hồi chiêu toàn bộ kỹ năng. Đội mũ là dùng được Giáp Sắt của Tanker (ô kỹ năng V)."
     },
     "ao_da": {
       "name": "Áo khoác da sói",
@@ -1803,7 +1804,7 @@
       "stats": {"atk": 10, "hp": 80, "mp": 40},
       "price": 3000,
       "grantsSkill": "tl1",
-      "desc": "Huy hiệu đội Bình Minh: tăng tấn công, máu và năng lượng. Đeo là dùng được Chữa Lành của Trị Liệu Sư (ô kỹ năng F)."
+      "desc": "Huy hiệu đội Bình Minh: tăng tấn công, máu và năng lượng. Đeo là dùng được Chữa Lành của Trị Liệu Sư (ô kỹ năng V)."
     },
     "kn_bat_tu": {
       "name": "Kỳ Nguyên · Bất Tử",

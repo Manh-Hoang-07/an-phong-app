@@ -595,7 +595,8 @@
       "da_cuong_hoa": 1,
       "da_cuong_hoa_trung": 3,
       "da_cuong_hoa_cao": 9,
-      "da_cuong_hoa_than_thoai": 27
+      "da_cuong_hoa_than_thoai": 27,
+      "loi_tinh_van": 54
     },
     "COMPANION_FRAC": 0.7,
     "SHADOW_FRAC": {"atk": 0.38, "hp": 0.15, "def": 0.06, "mp": 0.15, "sta": 0.15},

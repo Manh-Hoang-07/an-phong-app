@@ -523,7 +523,12 @@
       "boss": true,
       "style": "shadow",
       "minion": "sat_thu_bong_toi",
-      "drops": [["da_cuong_hoa_cao", 1], ["da_cuong_hoa_trung", 0.5], ["manh_loi_do_co_dai", 1, "c3q7"]],
+      "drops": [
+        ["da_cuong_hoa_cao", 1],
+        ["da_cuong_hoa_trung", 0.5],
+        ["manh_loi_do_co_dai", 1, "c3q7"],
+        ["thu_lam_suong", 1, null, "p7-3"]
+      ],
       "gear": [
         1,
         [
@@ -594,7 +599,11 @@
       "look": "spider",
       "sprite": "ff_crab",
       "jumper": true,
-      "drops": [["binh_mau_dac", 0.12], ["nhat_ky_nguoi_choi", 0.08], ["da_cuong_hoa_than_thoai", 0.015]],
+      "drops": [
+        ["binh_mau_dac", 0.12],
+        ["nhat_ky_nguoi_choi", 0.3, null, "p8-3"],
+        ["da_cuong_hoa_than_thoai", 0.015]
+      ],
       "gear": [
         0.05,
         [
@@ -617,7 +626,7 @@
       "sprite": "evil_wizard",
       "drops": [
         ["binh_mau_than_thoai", 0.1],
-        ["nhat_ky_nguoi_choi", 0.1],
+        ["nhat_ky_nguoi_choi", 0.3, null, "p8-3"],
         ["manh_luu_tru", 0.35, "c4q4"],
         ["da_cuong_hoa_than_thoai", 0.016]
       ],
@@ -643,7 +652,7 @@
       "fly": true,
       "drops": [
         ["binh_nl_than_thoai", 0.1],
-        ["nhat_ky_nguoi_choi", 0.12],
+        ["nhat_ky_nguoi_choi", 0.3, null, "p8-3"],
         ["manh_luu_tru", 0.35, "c4q4"],
         ["da_cuong_hoa_than_thoai", 0.016]
       ],

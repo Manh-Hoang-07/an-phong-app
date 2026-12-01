@@ -17,6 +17,8 @@
       ],
       "reward": {"exp": 328, "gold": 750, "items": [["binh_mau_vua", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -36,6 +38,8 @@
       ],
       "reward": {"exp": 426, "gold": 900, "items": [["da_cuong_hoa", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -55,6 +59,8 @@
       ],
       "reward": {"exp": 593, "gold": 1125, "items": [["binh_mau_lon", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -74,6 +80,8 @@
       ],
       "reward": {"exp": 1142, "gold": 1725, "items": [["huy_hieu_binh_minh", 1]], "perk": "binh_minh"},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -93,6 +101,8 @@
       ],
       "reward": {"exp": 240, "gold": 600, "shopDiscount": 0.1},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -111,6 +121,8 @@
       ],
       "reward": {"exp": 535, "gold": 1050, "items": [["da_cuong_hoa_trung", 2]], "shopDiscount": 0.2},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -126,6 +138,8 @@
       "end": ["Bảo: Đây rồi! Từ hôm nay cậu được thêm 10 ô túi. Đừng nhồi nhét quá, hỏng hết đồ đấy."],
       "reward": {"exp": 328, "gold": 750, "bagPlus": 1},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -141,6 +155,8 @@
       "end": ["Bảo: Xong! Thêm 10 ô nữa. Cậu mà làm hỏng kho là tôi bắt đền đấy."],
       "reward": {"exp": 426, "gold": 900, "bagPlus": 1},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -158,6 +174,8 @@
       ],
       "reward": {"exp": 535, "gold": 1050, "bagPlus": 1},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -177,6 +195,8 @@
       ],
       "reward": {"exp": 328, "gold": 750, "items": [["binh_mau_vua", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -195,6 +215,8 @@
       ],
       "reward": {"exp": 479, "gold": 975, "items": [["thuoc_nhiem_do", 5]], "unlockShop": "thuoc_nhiem_do"},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -210,6 +232,8 @@
       "end": ["Thợ chế tác Thiết: Hay lắm. Thép này vừa dai vừa sắc. Cầm lấy ít đá cường hóa."],
       "reward": {"exp": 952, "gold": 1438, "items": [["da_cuong_hoa_cao", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -225,6 +249,8 @@
       "end": ["Thợ chế tác Thiết: Than này cháy xanh. Lần đầu tôi thấy lửa mát."],
       "reward": {"exp": 1526, "gold": 2400, "items": [["da_cuong_hoa_cao", 4]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -242,6 +268,8 @@
       ],
       "reward": {"exp": 2308, "gold": 6500, "title": "Học Trò Thợ Rèn", "items": [["sach_tiem_nang", 1]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -257,6 +285,8 @@
       "end": ["Hội trưởng Khải: Đúng danh sách rồi. Tiền thưởng đây. Cậu làm việc gọn."],
       "reward": {"exp": 817, "gold": 1600, "items": [["binh_mau_lon", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -272,6 +302,27 @@
       "end": ["Hội trưởng Khải: Bảng truy nã sạch rồi. Cậu xứng đáng với danh hiệu này."],
       "reward": {"exp": 1526, "gold": 2400, "title": "Thợ Săn Truy Nã", "items": [["binh_mau_dac", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
+      "minLevel": 0
+    },
+    {
+      "id": "p7-3",
+      "name": "Lá thư của Lam Sương",
+      "npc": "lao_su",
+      "req": ["p7-2"],
+      "obj": {"collect": {"thu_lam_suong": 1}},
+      "start": [
+        "Hội trưởng Khải: Có tin Lam Sương làm rơi một lá thư khi gục ở Kho Bạc. Hắc Nguyệt chưa kịp thu hồi.",
+        "Hội trưởng Khải: Quay lại hạ cô ta lần nữa và mang lá thư về. Tôi muốn biết bọn chúng định làm gì với Cổng Vĩnh Hằng."
+      ],
+      "end": [
+        "Hội trưởng Khải: Chữ run lẩy bẩy... Cô ta viết cho Vy. Tôi sẽ chuyển tận tay, còn đây là phần thưởng của cậu."
+      ],
+      "reward": {"exp": 2035, "gold": 6000, "items": [["sach_tiem_nang", 1], ["da_cuong_hoa_cao", 3]]},
+      "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -287,6 +338,8 @@
       "end": ["Lữ khách: Những dòng chữ... Ta không nhớ mình từng sợ hãi đến vậy."],
       "reward": {"exp": 1854, "gold": 3325, "items": [["da_cuong_hoa_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -304,6 +357,27 @@
       ],
       "reward": {"exp": 3879, "gold": 14200, "title": "Người Đọc Ký Ức", "items": [["sach_tiem_nang", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
+      "minLevel": 0
+    },
+    {
+      "id": "p8-3",
+      "name": "Nhật ký người Số 3 (3)",
+      "npc": "lu_khach",
+      "req": ["p8-2"],
+      "obj": {"collect": {"nhat_ky_nguoi_choi": 8}},
+      "start": [
+        "Lữ khách: Ngoài nhật ký của ta, Thư Viện còn nuốt cả nhật ký của những người chơi khác. Chúng rơi rải rác từ quái trong tháp.",
+        "Lữ khách: Gom giúp ta 8 trang. Ta muốn ghi tên họ vào chỗ nào đó trước khi chúng phai hết."
+      ],
+      "end": [
+        "Lữ khách: Tám người, tám giọng văn... Không ai trong họ than thở. Cảm ơn cậu, ta sẽ giữ chúng thay cho Hệ thống."
+      ],
+      "reward": {"exp": 2224, "gold": 3990, "items": [["sach_tiem_nang", 1], ["da_cuong_hoa_than_thoai", 2]]},
+      "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -319,6 +393,8 @@
       "end": ["Lam Sương: Cảm ơn. Lần đầu tôi thấy mình làm điều gì đó không vì ai ra lệnh."],
       "reward": {"exp": 2885, "gold": 8800, "items": [["da_cuong_hoa_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -339,6 +415,8 @@
         "items": [["da_cuong_hoa_than_thoai", 4]]
       },
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -354,6 +432,8 @@
       "end": ["Thợ chế tác Thiết: Lưỡi bén như mới. Tôi ghi lại công thức này vào sổ rèn."],
       "reward": {"exp": 3980, "gold": 16000, "items": [["loi_tinh_van", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -369,6 +449,8 @@
       "end": ["Lan: Thuốc này sẽ cứu được nhiều người. Cầm lấy phần của cậu."],
       "reward": {"exp": 5216, "gold": 23500, "items": [["binh_mau_than_thoai", 5], ["binh_nl_than_thoai", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -391,6 +473,8 @@
         "items": [["da_cuong_hoa_than_thoai", 3]]
       },
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -411,6 +495,8 @@
         "items": [["da_cuong_hoa_than_thoai", 5]]
       },
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -431,6 +517,8 @@
         "items": [["da_cuong_hoa_than_thoai", 5], ["loi_tinh_van", 3]]
       },
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 0
     },
     {
@@ -446,6 +534,8 @@
       "end": ["Hội trưởng Khải: Đạt. Cuốn này dạy Thiên Địa Chấn Động. Đọc trong Túi đồ."],
       "reward": {"exp": 2308, "gold": 6500, "items": [["sach_tk_ulChung1", 1]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 1
     },
     {
@@ -461,6 +551,8 @@
       "end": ["Hội trưởng Khải: Ý chí cậu đã được chứng minh. Cầm lấy."],
       "reward": {"exp": 3174, "gold": 6400, "items": [["sach_tk_ulChung2", 1]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 1
     },
     {
@@ -476,7 +568,2783 @@
       "end": ["Hội trưởng Khải: Cậu đủ tư cách. Hư Không Tuyệt Trảm là của cậu."],
       "reward": {"exp": 5455, "gold": 22000, "items": [["sach_tk_ulChung3", 1]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 1
+    },
+    {
+      "id": "sk-hl1",
+      "name": "Học Tiễn Xuyên Phá",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"soi_tre": 15}, "level": 5},
+      "start": [
+        "Sư phụ kỹ năng: Tiễn Xuyên Phá đòi hỏi cấp 5 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Yêu Tinh, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tiễn Xuyên Phá là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 62, "items": [["sach_kn_hl1", 1]]},
+      "choices": null,
+      "skill": "hl1",
+      "fee": 1500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-pa1",
+      "name": "Học Trảm Kích Lướt",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"soi_tre": 15}, "level": 5},
+      "start": [
+        "Sư phụ kỹ năng: Trảm Kích Lướt đòi hỏi cấp 5 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Yêu Tinh, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Trảm Kích Lướt là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 62, "items": [["sach_kn_pa1", 1]]},
+      "choices": null,
+      "skill": "pa1",
+      "fee": 1500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-st1",
+      "name": "Học Lướt Bóng",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"soi_tre": 15}, "level": 5},
+      "start": [
+        "Sư phụ kỹ năng: Lướt Bóng đòi hỏi cấp 5 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Yêu Tinh, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Lướt Bóng là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 62, "items": [["sach_kn_st1", 1]]},
+      "choices": null,
+      "skill": "st1",
+      "fee": 1500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-th1",
+      "name": "Học Linh Tiễn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"soi_tre": 15}, "level": 5},
+      "start": [
+        "Sư phụ kỹ năng: Linh Tiễn đòi hỏi cấp 5 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Yêu Tinh, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Linh Tiễn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 62, "items": [["sach_kn_th1", 1]]},
+      "choices": null,
+      "skill": "th1",
+      "fee": 1500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-th5",
+      "name": "Học Triệu Hồi Linh Thú",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"soi_tre": 15}, "level": 5},
+      "start": [
+        "Sư phụ kỹ năng: Triệu Hồi Linh Thú đòi hỏi cấp 5 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Yêu Tinh, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Triệu Hồi Linh Thú là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 62, "items": [["sach_kn_th5", 1]]},
+      "choices": null,
+      "skill": "th5",
+      "fee": 1500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tk1",
+      "name": "Học Khiên Phá",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"soi_tre": 15}, "level": 5},
+      "start": [
+        "Sư phụ kỹ năng: Khiên Phá đòi hỏi cấp 5 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Yêu Tinh, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Khiên Phá là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 62, "items": [["sach_kn_tk1", 1]]},
+      "choices": null,
+      "skill": "tk1",
+      "fee": 1500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl1",
+      "name": "Học Chữa Lành",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"soi_tre": 15}, "level": 5},
+      "start": [
+        "Sư phụ kỹ năng: Chữa Lành đòi hỏi cấp 5 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Yêu Tinh, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Chữa Lành là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 62, "items": [["sach_kn_tl1", 1]]},
+      "choices": null,
+      "skill": "tl1",
+      "fee": 1500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tn1",
+      "name": "Học Sóng Băng",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"soi_tre": 15}, "level": 5},
+      "start": [
+        "Sư phụ kỹ năng: Sóng Băng đòi hỏi cấp 5 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Yêu Tinh, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Sóng Băng là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 62, "items": [["sach_kn_tn1", 1]]},
+      "choices": null,
+      "skill": "tn1",
+      "fee": 1500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hl2",
+      "name": "Học Tam Tiễn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"doi_hang": 15}, "level": 8},
+      "start": [
+        "Sư phụ kỹ năng: Tam Tiễn đòi hỏi cấp 8 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Dơi Hang, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tam Tiễn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 137, "items": [["sach_kn_hl2", 1]]},
+      "choices": null,
+      "skill": "hl2",
+      "fee": 3840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-pa2",
+      "name": "Học Liên Trảm",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"doi_hang": 15}, "level": 8},
+      "start": [
+        "Sư phụ kỹ năng: Liên Trảm đòi hỏi cấp 8 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Dơi Hang, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Liên Trảm là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 137, "items": [["sach_kn_pa2", 1]]},
+      "choices": null,
+      "skill": "pa2",
+      "fee": 3840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-st2",
+      "name": "Học Nhát Kép",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"doi_hang": 15}, "level": 8},
+      "start": [
+        "Sư phụ kỹ năng: Nhát Kép đòi hỏi cấp 8 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Dơi Hang, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Nhát Kép là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 137, "items": [["sach_kn_st2", 1]]},
+      "choices": null,
+      "skill": "st2",
+      "fee": 3840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-th2",
+      "name": "Học Linh Thể Hộ Vệ",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"doi_hang": 15}, "level": 8},
+      "start": [
+        "Sư phụ kỹ năng: Linh Thể Hộ Vệ đòi hỏi cấp 8 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Dơi Hang, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Linh Thể Hộ Vệ là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 137, "items": [["sach_kn_th2", 1]]},
+      "choices": null,
+      "skill": "th2",
+      "fee": 3840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tk2",
+      "name": "Học Vòng Thép",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"doi_hang": 15}, "level": 8},
+      "start": [
+        "Sư phụ kỹ năng: Vòng Thép đòi hỏi cấp 8 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Dơi Hang, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Vòng Thép là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 137, "items": [["sach_kn_tk2", 1]]},
+      "choices": null,
+      "skill": "tk2",
+      "fee": 3840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl2",
+      "name": "Học Sóng Thánh",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"doi_hang": 15}, "level": 8},
+      "start": [
+        "Sư phụ kỹ năng: Sóng Thánh đòi hỏi cấp 8 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Dơi Hang, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Sóng Thánh là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 137, "items": [["sach_kn_tl2", 1]]},
+      "choices": null,
+      "skill": "tl2",
+      "fee": 3840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tn2",
+      "name": "Học Hồi Phục",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"doi_hang": 15}, "level": 8},
+      "start": [
+        "Sư phụ kỹ năng: Hồi Phục đòi hỏi cấp 8 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Dơi Hang, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Hồi Phục là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 137, "items": [["sach_kn_tn2", 1]]},
+      "choices": null,
+      "skill": "tn2",
+      "fee": 3840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hl8",
+      "name": "Học Tên Băng",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"nhen_da": 15}, "level": 10},
+      "start": [
+        "Sư phụ kỹ năng: Tên Băng đòi hỏi cấp 10 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Bộ Xương Pha Lê, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tên Băng là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 200, "items": [["sach_kn_hl8", 1]]},
+      "choices": null,
+      "skill": "hl8",
+      "fee": 6000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-pa8",
+      "name": "Học Đâm Xuyên",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"nhen_da": 15}, "level": 10},
+      "start": [
+        "Sư phụ kỹ năng: Đâm Xuyên đòi hỏi cấp 10 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Bộ Xương Pha Lê, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Đâm Xuyên là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 200, "items": [["sach_kn_pa8", 1]]},
+      "choices": null,
+      "skill": "pa8",
+      "fee": 6000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-st8",
+      "name": "Học Phi Tiêu Độc",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"nhen_da": 15}, "level": 10},
+      "start": [
+        "Sư phụ kỹ năng: Phi Tiêu Độc đòi hỏi cấp 10 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Bộ Xương Pha Lê, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Phi Tiêu Độc là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 200, "items": [["sach_kn_st8", 1]]},
+      "choices": null,
+      "skill": "st8",
+      "fee": 6000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-th6",
+      "name": "Học Tiếng Gọi Linh Hồn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"nhen_da": 15}, "level": 10},
+      "start": [
+        "Sư phụ kỹ năng: Tiếng Gọi Linh Hồn đòi hỏi cấp 10 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Bộ Xương Pha Lê, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tiếng Gọi Linh Hồn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 200, "items": [["sach_kn_th6", 1]]},
+      "choices": null,
+      "skill": "th6",
+      "fee": 6000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tk8",
+      "name": "Học Xung Phong",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"nhen_da": 15}, "level": 10},
+      "start": [
+        "Sư phụ kỹ năng: Xung Phong đòi hỏi cấp 10 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Bộ Xương Pha Lê, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Xung Phong là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 200, "items": [["sach_kn_tk8", 1]]},
+      "choices": null,
+      "skill": "tk8",
+      "fee": 6000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl8",
+      "name": "Học Giọt Thánh",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"nhen_da": 15}, "level": 10},
+      "start": [
+        "Sư phụ kỹ năng: Giọt Thánh đòi hỏi cấp 10 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Bộ Xương Pha Lê, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Giọt Thánh là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 200, "items": [["sach_kn_tl8", 1]]},
+      "choices": null,
+      "skill": "tl8",
+      "fee": 6000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tn8",
+      "name": "Học Hỏa Cầu",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"nhen_da": 15}, "level": 10},
+      "start": [
+        "Sư phụ kỹ năng: Hỏa Cầu đòi hỏi cấp 10 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Bộ Xương Pha Lê, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Hỏa Cầu là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 200, "items": [["sach_kn_tn8", 1]]},
+      "choices": null,
+      "skill": "tn8",
+      "fee": 6000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hl4",
+      "name": "Học Lùi Né",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"th_luoi_dam": 15}, "level": 12},
+      "start": [
+        "Sư phụ kỹ năng: Lùi Né đòi hỏi cấp 12 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Thằn Lằn Đầm, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Lùi Né là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 273, "items": [["sach_kn_hl4", 1]]},
+      "choices": null,
+      "skill": "hl4",
+      "fee": 8640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-pa4",
+      "name": "Học Khiên Ý Chí",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"th_luoi_dam": 15}, "level": 12},
+      "start": [
+        "Sư phụ kỹ năng: Khiên Ý Chí đòi hỏi cấp 12 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Thằn Lằn Đầm, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Khiên Ý Chí là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 273, "items": [["sach_kn_pa4", 1]]},
+      "choices": null,
+      "skill": "pa4",
+      "fee": 8640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-st4",
+      "name": "Học Ẩn Thân",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"th_luoi_dam": 15}, "level": 12},
+      "start": [
+        "Sư phụ kỹ năng: Ẩn Thân đòi hỏi cấp 12 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Thằn Lằn Đầm, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Ẩn Thân là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 273, "items": [["sach_kn_st4", 1]]},
+      "choices": null,
+      "skill": "st4",
+      "fee": 8640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-th3",
+      "name": "Học Nổ Linh Lực",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"th_luoi_dam": 15}, "level": 12},
+      "start": [
+        "Sư phụ kỹ năng: Nổ Linh Lực đòi hỏi cấp 12 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Thằn Lằn Đầm, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Nổ Linh Lực là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 273, "items": [["sach_kn_th3", 1]]},
+      "choices": null,
+      "skill": "th3",
+      "fee": 8640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tk4",
+      "name": "Học Giáp Sắt",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"th_luoi_dam": 15}, "level": 12},
+      "start": [
+        "Sư phụ kỹ năng: Giáp Sắt đòi hỏi cấp 12 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Thằn Lằn Đầm, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Giáp Sắt là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 273, "items": [["sach_kn_tk4", 1]]},
+      "choices": null,
+      "skill": "tk4",
+      "fee": 8640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl4",
+      "name": "Học Khiên Ánh Sáng",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"th_luoi_dam": 15}, "level": 12},
+      "start": [
+        "Sư phụ kỹ năng: Khiên Ánh Sáng đòi hỏi cấp 12 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Thằn Lằn Đầm, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Khiên Ánh Sáng là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 273, "items": [["sach_kn_tl4", 1]]},
+      "choices": null,
+      "skill": "tl4",
+      "fee": 8640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tn4",
+      "name": "Học Khiên Năng Lượng",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"th_luoi_dam": 15}, "level": 12},
+      "start": [
+        "Sư phụ kỹ năng: Khiên Năng Lượng đòi hỏi cấp 12 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 15 Thằn Lằn Đầm, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Khiên Năng Lượng là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 273, "items": [["sach_kn_tn4", 1]]},
+      "choices": null,
+      "skill": "tn4",
+      "fee": 8640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hl3",
+      "name": "Học Mắt Ưng",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"linh_thuy_co": 20}, "level": 15},
+      "start": [
+        "Sư phụ kỹ năng: Mắt Ưng đòi hỏi cấp 15 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Lính Thủy Cổ, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Mắt Ưng là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 399, "items": [["sach_kn_hl3", 1]]},
+      "choices": null,
+      "skill": "hl3",
+      "fee": 13500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-pa3",
+      "name": "Học Cuồng Nộ",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"linh_thuy_co": 20}, "level": 15},
+      "start": [
+        "Sư phụ kỹ năng: Cuồng Nộ đòi hỏi cấp 15 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Lính Thủy Cổ, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Cuồng Nộ là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 399, "items": [["sach_kn_pa3", 1]]},
+      "choices": null,
+      "skill": "pa3",
+      "fee": 13500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-st3",
+      "name": "Học Cuồng Sát",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"linh_thuy_co": 20}, "level": 15},
+      "start": [
+        "Sư phụ kỹ năng: Cuồng Sát đòi hỏi cấp 15 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Lính Thủy Cổ, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Cuồng Sát là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 399, "items": [["sach_kn_st3", 1]]},
+      "choices": null,
+      "skill": "st3",
+      "fee": 13500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tk3",
+      "name": "Học Thịnh Nộ",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"linh_thuy_co": 20}, "level": 15},
+      "start": [
+        "Sư phụ kỹ năng: Thịnh Nộ đòi hỏi cấp 15 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Lính Thủy Cổ, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thịnh Nộ là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 399, "items": [["sach_kn_tk3", 1]]},
+      "choices": null,
+      "skill": "tk3",
+      "fee": 13500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl3",
+      "name": "Học Ân Sủng",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"linh_thuy_co": 20}, "level": 15},
+      "start": [
+        "Sư phụ kỹ năng: Ân Sủng đòi hỏi cấp 15 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Lính Thủy Cổ, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Ân Sủng là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 399, "items": [["sach_kn_tl3", 1]]},
+      "choices": null,
+      "skill": "tl3",
+      "fee": 13500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tn3",
+      "name": "Học Băng Ngục",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"linh_thuy_co": 20}, "level": 15},
+      "start": [
+        "Sư phụ kỹ năng: Băng Ngục đòi hỏi cấp 15 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Lính Thủy Cổ, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Băng Ngục là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 399, "items": [["sach_kn_tn3", 1]]},
+      "choices": null,
+      "skill": "tn3",
+      "fee": 13500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-vn4",
+      "name": "Học Thế Cân Bằng",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"linh_thuy_co": 20}, "level": 15},
+      "start": [
+        "Sư phụ kỹ năng: Thế Cân Bằng đòi hỏi cấp 15 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Lính Thủy Cổ, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thế Cân Bằng là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 399, "items": [["sach_kn_vn4", 1]]},
+      "choices": null,
+      "skill": "vn4",
+      "fee": 13500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hl9",
+      "name": "Học Xạ Liên Hoàn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sat_thu_bong_toi": 20}, "level": 18},
+      "start": [
+        "Sư phụ kỹ năng: Xạ Liên Hoàn đòi hỏi cấp 18 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Sát Thủ Bóng Tối, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Xạ Liên Hoàn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 545, "items": [["sach_kn_hl9", 1]]},
+      "choices": null,
+      "skill": "hl9",
+      "fee": 19440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-pa9",
+      "name": "Học Kiếm Phản Kích",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sat_thu_bong_toi": 20}, "level": 18},
+      "start": [
+        "Sư phụ kỹ năng: Kiếm Phản Kích đòi hỏi cấp 18 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Sát Thủ Bóng Tối, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Kiếm Phản Kích là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 545, "items": [["sach_kn_pa9", 1]]},
+      "choices": null,
+      "skill": "pa9",
+      "fee": 19440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-st9",
+      "name": "Học Xóa Dấu",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sat_thu_bong_toi": 20}, "level": 18},
+      "start": [
+        "Sư phụ kỹ năng: Xóa Dấu đòi hỏi cấp 18 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Sát Thủ Bóng Tối, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Xóa Dấu là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 545, "items": [["sach_kn_st9", 1]]},
+      "choices": null,
+      "skill": "st9",
+      "fee": 19440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-th4",
+      "name": "Học Hiệu Lệnh Triệu Hồi",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sat_thu_bong_toi": 20}, "level": 18},
+      "start": [
+        "Sư phụ kỹ năng: Hiệu Lệnh Triệu Hồi đòi hỏi cấp 18 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Sát Thủ Bóng Tối, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Hiệu Lệnh Triệu Hồi là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 545, "items": [["sach_kn_th4", 1]]},
+      "choices": null,
+      "skill": "th4",
+      "fee": 19440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tk9",
+      "name": "Học Tiếng Gầm Uy Hiếp",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sat_thu_bong_toi": 20}, "level": 18},
+      "start": [
+        "Sư phụ kỹ năng: Tiếng Gầm Uy Hiếp đòi hỏi cấp 18 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Sát Thủ Bóng Tối, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tiếng Gầm Uy Hiếp là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 545, "items": [["sach_kn_tk9", 1]]},
+      "choices": null,
+      "skill": "tk9",
+      "fee": 19440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl9",
+      "name": "Học Thánh Ấn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sat_thu_bong_toi": 20}, "level": 18},
+      "start": [
+        "Sư phụ kỹ năng: Thánh Ấn đòi hỏi cấp 18 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Sát Thủ Bóng Tối, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thánh Ấn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 545, "items": [["sach_kn_tl9", 1]]},
+      "choices": null,
+      "skill": "tl9",
+      "fee": 19440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tn9",
+      "name": "Học Tia Sét Xuyên",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sat_thu_bong_toi": 20}, "level": 18},
+      "start": [
+        "Sư phụ kỹ năng: Tia Sét Xuyên đòi hỏi cấp 18 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Sát Thủ Bóng Tối, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tia Sét Xuyên là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 545, "items": [["sach_kn_tn9", 1]]},
+      "choices": null,
+      "skill": "tn9",
+      "fee": 19440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-th7",
+      "name": "Học Linh Giới Hộ Thân",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"soi_tuyet": 20}, "level": 22},
+      "start": [
+        "Sư phụ kỹ năng: Linh Giới Hộ Thân đòi hỏi cấp 22 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Sói Tuyết, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Linh Giới Hộ Thân là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 766, "items": [["sach_kn_th7", 1]]},
+      "choices": null,
+      "skill": "th7",
+      "fee": 29040,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-vn5",
+      "name": "Học Tinh Lực Dồi Dào",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"soi_tuyet": 20}, "level": 22},
+      "start": [
+        "Sư phụ kỹ năng: Tinh Lực Dồi Dào đòi hỏi cấp 22 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 20 Sói Tuyết, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tinh Lực Dồi Dào là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 766, "items": [["sach_kn_vn5", 1]]},
+      "choices": null,
+      "skill": "vn5",
+      "fee": 29040,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-av25",
+      "name": "Học Ảnh Bộ Đoạt Mệnh",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Ảnh Bộ Đoạt Mệnh đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Ảnh Bộ Đoạt Mệnh là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_av25", 1]]},
+      "choices": null,
+      "skill": "av25",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-av30",
+      "name": "Học Phi Đao U Ảnh",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Phi Đao U Ảnh đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Phi Đao U Ảnh là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_av30", 1]]},
+      "choices": null,
+      "skill": "av30",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hl6",
+      "name": "Học Tam Tiễn Truy Kích",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Tam Tiễn Truy Kích đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tam Tiễn Truy Kích là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_hl6", 1]]},
+      "choices": null,
+      "skill": "hl6",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hv25",
+      "name": "Học Khiên Phi Trảm",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Khiên Phi Trảm đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Khiên Phi Trảm là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_hv25", 1]]},
+      "choices": null,
+      "skill": "hv25",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hv30",
+      "name": "Học Thuẫn Trận Phản Chấn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Thuẫn Trận Phản Chấn đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thuẫn Trận Phản Chấn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_hv30", 1]]},
+      "choices": null,
+      "skill": "hv30",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ks25",
+      "name": "Học Kiếm Khí Hoành Tảo",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Kiếm Khí Hoành Tảo đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Kiếm Khí Hoành Tảo là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_ks25", 1]]},
+      "choices": null,
+      "skill": "ks25",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ks30",
+      "name": "Học Kiếm Tâm Phản Kích",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Kiếm Tâm Phản Kích đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Kiếm Tâm Phản Kích là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_ks30", 1]]},
+      "choices": null,
+      "skill": "ks30",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-nl1",
+      "name": "Học Lời Nguyền Tàn Lụi",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Lời Nguyền Tàn Lụi đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Lời Nguyền Tàn Lụi là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_nl1", 1]]},
+      "choices": null,
+      "skill": "nl1",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-nl2",
+      "name": "Học Triệu Hồi Bóng",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Triệu Hồi Bóng đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Triệu Hồi Bóng là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_nl2", 1]]},
+      "choices": null,
+      "skill": "nl2",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-pa6",
+      "name": "Học Kiếm Vũ Liên Hoàn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Kiếm Vũ Liên Hoàn đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Kiếm Vũ Liên Hoàn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_pa6", 1]]},
+      "choices": null,
+      "skill": "pa6",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ps25",
+      "name": "Học Song Lôi Xuyên",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Song Lôi Xuyên đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Song Lôi Xuyên là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_ps25", 1]]},
+      "choices": null,
+      "skill": "ps25",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ps30",
+      "name": "Học Hỏa Tường",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Hỏa Tường đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Hỏa Tường là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_ps30", 1]]},
+      "choices": null,
+      "skill": "ps30",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-st6",
+      "name": "Học Ảnh Trảm Liên Kích",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Ảnh Trảm Liên Kích đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Ảnh Trảm Liên Kích là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_st6", 1]]},
+      "choices": null,
+      "skill": "st6",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tk6",
+      "name": "Học Địa Chấn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Địa Chấn đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Địa Chấn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_tk6", 1]]},
+      "choices": null,
+      "skill": "tk6",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl25",
+      "name": "Học Thánh Vực",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Thánh Vực đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thánh Vực là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_tl25", 1]]},
+      "choices": null,
+      "skill": "tl25",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl30",
+      "name": "Học Quang Tiễn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Quang Tiễn đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Quang Tiễn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_tl30", 1]]},
+      "choices": null,
+      "skill": "tl30",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl6",
+      "name": "Học Thánh Quang Hộ Thể",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Thánh Quang Hộ Thể đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thánh Quang Hộ Thể là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_tl6", 1]]},
+      "choices": null,
+      "skill": "tl6",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tn6",
+      "name": "Học Băng Lưu Bạo",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Băng Lưu Bạo đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Băng Lưu Bạo là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_tn6", 1]]},
+      "choices": null,
+      "skill": "tn6",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-xa25",
+      "name": "Học Ấn Tâm Tiễn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Ấn Tâm Tiễn đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Ấn Tâm Tiễn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_xa25", 1]]},
+      "choices": null,
+      "skill": "xa25",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-xa30",
+      "name": "Học Bước Lùi Liên Xạ",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"yeu_tinh_bang": 25}, "level": 25},
+      "start": [
+        "Sư phụ kỹ năng: Bước Lùi Liên Xạ đòi hỏi cấp 25 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Yêu Tinh Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Bước Lùi Liên Xạ là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 952, "items": [["sach_kn_xa30", 1]]},
+      "choices": null,
+      "skill": "xa30",
+      "fee": 37500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-av27",
+      "name": "Học Ảnh Độn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"dai_thach_nhan": 25}, "level": 27},
+      "start": [
+        "Sư phụ kỹ năng: Ảnh Độn đòi hỏi cấp 27 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Quỷ Búa Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Ảnh Độn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1085, "items": [["sach_kn_av27", 1]]},
+      "choices": null,
+      "skill": "av27",
+      "fee": 43740,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hv27",
+      "name": "Học Thuẫn Kích",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"dai_thach_nhan": 25}, "level": 27},
+      "start": [
+        "Sư phụ kỹ năng: Thuẫn Kích đòi hỏi cấp 27 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Quỷ Búa Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thuẫn Kích là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1085, "items": [["sach_kn_hv27", 1]]},
+      "choices": null,
+      "skill": "hv27",
+      "fee": 43740,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ks27",
+      "name": "Học Nhất Kiếm Thiên Phong",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"dai_thach_nhan": 25}, "level": 27},
+      "start": [
+        "Sư phụ kỹ năng: Nhất Kiếm Thiên Phong đòi hỏi cấp 27 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Quỷ Búa Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Nhất Kiếm Thiên Phong là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1085, "items": [["sach_kn_ks27", 1]]},
+      "choices": null,
+      "skill": "ks27",
+      "fee": 43740,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-nl7",
+      "name": "Học Vuốt Quỷ",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"dai_thach_nhan": 25}, "level": 27},
+      "start": [
+        "Sư phụ kỹ năng: Vuốt Quỷ đòi hỏi cấp 27 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Quỷ Búa Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Vuốt Quỷ là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1085, "items": [["sach_kn_nl7", 1]]},
+      "choices": null,
+      "skill": "nl7",
+      "fee": 43740,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ps27",
+      "name": "Học Hỏa Cầu Nổ",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"dai_thach_nhan": 25}, "level": 27},
+      "start": [
+        "Sư phụ kỹ năng: Hỏa Cầu Nổ đòi hỏi cấp 27 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Quỷ Búa Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Hỏa Cầu Nổ là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1085, "items": [["sach_kn_ps27", 1]]},
+      "choices": null,
+      "skill": "ps27",
+      "fee": 43740,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tg27",
+      "name": "Học Thánh Quang Chiếu",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"dai_thach_nhan": 25}, "level": 27},
+      "start": [
+        "Sư phụ kỹ năng: Thánh Quang Chiếu đòi hỏi cấp 27 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Quỷ Búa Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thánh Quang Chiếu là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1085, "items": [["sach_kn_tg27", 1]]},
+      "choices": null,
+      "skill": "tg27",
+      "fee": 43740,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-xa27",
+      "name": "Học Tiễn Thần Tốc",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"dai_thach_nhan": 25}, "level": 27},
+      "start": [
+        "Sư phụ kỹ năng: Tiễn Thần Tốc đòi hỏi cấp 27 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Quỷ Búa Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tiễn Thần Tốc là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1085, "items": [["sach_kn_xa27", 1]]},
+      "choices": null,
+      "skill": "xa27",
+      "fee": 43740,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-nl8",
+      "name": "Học Xiềng Xích Âm Hồn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"dai_thach_nhan": 25}, "level": 28},
+      "start": [
+        "Sư phụ kỹ năng: Xiềng Xích Âm Hồn đòi hỏi cấp 28 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Quỷ Búa Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Xiềng Xích Âm Hồn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1154, "items": [["sach_kn_nl8", 1]]},
+      "choices": null,
+      "skill": "nl8",
+      "fee": 47040,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-th8",
+      "name": "Học Linh Điểu Truy Kích",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"dai_thach_nhan": 25}, "level": 28},
+      "start": [
+        "Sư phụ kỹ năng: Linh Điểu Truy Kích đòi hỏi cấp 28 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Quỷ Búa Băng, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Linh Điểu Truy Kích là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1154, "items": [["sach_kn_th8", 1]]},
+      "choices": null,
+      "skill": "th8",
+      "fee": 47040,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-av35",
+      "name": "Học Thế Thân Bóng Tối",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Thế Thân Bóng Tối đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thế Thân Bóng Tối là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_av35", 1]]},
+      "choices": null,
+      "skill": "av35",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hl10",
+      "name": "Học Tiễn Xuyên Tâm",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Tiễn Xuyên Tâm đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tiễn Xuyên Tâm là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_hl10", 1]]},
+      "choices": null,
+      "skill": "hl10",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hv35",
+      "name": "Học Chấn Địa",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Chấn Địa đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Chấn Địa là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_hv35", 1]]},
+      "choices": null,
+      "skill": "hv35",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ks35",
+      "name": "Học Long Ảnh Liên Trảm",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Long Ảnh Liên Trảm đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Long Ảnh Liên Trảm là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_ks35", 1]]},
+      "choices": null,
+      "skill": "ks35",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-nl3",
+      "name": "Học Hút Linh",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Hút Linh đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Hút Linh là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_nl3", 1]]},
+      "choices": null,
+      "skill": "nl3",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-pa10",
+      "name": "Học Cuồng Phong Trảm",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Cuồng Phong Trảm đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Cuồng Phong Trảm là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_pa10", 1]]},
+      "choices": null,
+      "skill": "pa10",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ps35",
+      "name": "Học Tinh Thạch Hộ Thể",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Tinh Thạch Hộ Thể đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tinh Thạch Hộ Thể là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_ps35", 1]]},
+      "choices": null,
+      "skill": "ps35",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-st10",
+      "name": "Học Tử Huyệt",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Tử Huyệt đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tử Huyệt là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_st10", 1]]},
+      "choices": null,
+      "skill": "st10",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tk10",
+      "name": "Học Phản Giáp",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Phản Giáp đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Phản Giáp là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_tk10", 1]]},
+      "choices": null,
+      "skill": "tk10",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl10",
+      "name": "Học Thanh Tẩy",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Thanh Tẩy đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thanh Tẩy là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_tl10", 1]]},
+      "choices": null,
+      "skill": "tl10",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl35",
+      "name": "Học Kết Giới Thánh Quang",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Kết Giới Thánh Quang đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Kết Giới Thánh Quang là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_tl35", 1]]},
+      "choices": null,
+      "skill": "tl35",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tn10",
+      "name": "Học Dịch Chuyển Nguyên Tố",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Dịch Chuyển Nguyên Tố đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Dịch Chuyển Nguyên Tố là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_tn10", 1]]},
+      "choices": null,
+      "skill": "tn10",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-vn2",
+      "name": "Học Hợp Nhất Nguyên Tố",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Hợp Nhất Nguyên Tố đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Hợp Nhất Nguyên Tố là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_vn2", 1]]},
+      "choices": null,
+      "skill": "vn2",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-xa35",
+      "name": "Học Thần Nhãn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 30},
+      "start": [
+        "Sư phụ kỹ năng: Thần Nhãn đòi hỏi cấp 30 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thần Nhãn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1298, "items": [["sach_kn_xa35", 1]]},
+      "choices": null,
+      "skill": "xa35",
+      "fee": 54000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-av32",
+      "name": "Học Ảnh Phân Thân",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 32},
+      "start": [
+        "Sư phụ kỹ năng: Ảnh Phân Thân đòi hỏi cấp 32 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Ảnh Phân Thân là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1448, "items": [["sach_kn_av32", 1]]},
+      "choices": null,
+      "skill": "av32",
+      "fee": 61440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hv32",
+      "name": "Học Ý Chí Hộ Vệ",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 32},
+      "start": [
+        "Sư phụ kỹ năng: Ý Chí Hộ Vệ đòi hỏi cấp 32 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Ý Chí Hộ Vệ là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1448, "items": [["sach_kn_hv32", 1]]},
+      "choices": null,
+      "skill": "hv32",
+      "fee": 61440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ks32",
+      "name": "Học Kiếm Ý Hộ Thân",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 32},
+      "start": [
+        "Sư phụ kỹ năng: Kiếm Ý Hộ Thân đòi hỏi cấp 32 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Kiếm Ý Hộ Thân là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1448, "items": [["sach_kn_ks32", 1]]},
+      "choices": null,
+      "skill": "ks32",
+      "fee": 61440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-nl9",
+      "name": "Học Hồn Phách Hộ Thể",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 32},
+      "start": [
+        "Sư phụ kỹ năng: Hồn Phách Hộ Thể đòi hỏi cấp 32 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Hồn Phách Hộ Thể là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1448, "items": [["sach_kn_nl9", 1]]},
+      "choices": null,
+      "skill": "nl9",
+      "fee": 61440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ps32",
+      "name": "Học Băng Phong Trận",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 32},
+      "start": [
+        "Sư phụ kỹ năng: Băng Phong Trận đòi hỏi cấp 32 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Băng Phong Trận là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1448, "items": [["sach_kn_ps32", 1]]},
+      "choices": null,
+      "skill": "ps32",
+      "fee": 61440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tg32",
+      "name": "Học Phước Lành",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 32},
+      "start": [
+        "Sư phụ kỹ năng: Phước Lành đòi hỏi cấp 32 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Phước Lành là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1448, "items": [["sach_kn_tg32", 1]]},
+      "choices": null,
+      "skill": "tg32",
+      "fee": 61440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-th9",
+      "name": "Học Cộng Hưởng Linh Thú",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 32},
+      "start": [
+        "Sư phụ kỹ năng: Cộng Hưởng Linh Thú đòi hỏi cấp 32 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Cộng Hưởng Linh Thú là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1448, "items": [["sach_kn_th9", 1]]},
+      "choices": null,
+      "skill": "th9",
+      "fee": 61440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-xa32",
+      "name": "Học Tên Phá Giáp",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"ho_ve_may": 25}, "level": 32},
+      "start": [
+        "Sư phụ kỹ năng: Tên Phá Giáp đòi hỏi cấp 32 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 25 Hộ Vệ Mây Đá, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tên Phá Giáp là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1448, "items": [["sach_kn_xa32", 1]]},
+      "choices": null,
+      "skill": "xa32",
+      "fee": 61440,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-av40",
+      "name": "Học Bách Ảnh Sát",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Bách Ảnh Sát đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Bách Ảnh Sát là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_av40", 1]]},
+      "choices": null,
+      "skill": "av40",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hl7",
+      "name": "Học Bão Tên Định Mệnh",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Bão Tên Định Mệnh đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Bão Tên Định Mệnh là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_hl7", 1]]},
+      "choices": null,
+      "skill": "hl7",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hv40",
+      "name": "Học Pháo Đài Tiến Quân",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Pháo Đài Tiến Quân đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Pháo Đài Tiến Quân là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_hv40", 1]]},
+      "choices": null,
+      "skill": "hv40",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ks40",
+      "name": "Học Vạn Kiếm Quy Tông",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Vạn Kiếm Quy Tông đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Vạn Kiếm Quy Tông là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_ks40", 1]]},
+      "choices": null,
+      "skill": "ks40",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-nl4",
+      "name": "Học Đội Quân U Ảnh",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Đội Quân U Ảnh đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Đội Quân U Ảnh là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_nl4", 1]]},
+      "choices": null,
+      "skill": "nl4",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-pa7",
+      "name": "Học Phá Quân Trảm",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Phá Quân Trảm đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Phá Quân Trảm là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_pa7", 1]]},
+      "choices": null,
+      "skill": "pa7",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ps40",
+      "name": "Học Bão Nguyên Tố",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Bão Nguyên Tố đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Bão Nguyên Tố là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_ps40", 1]]},
+      "choices": null,
+      "skill": "ps40",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-st7",
+      "name": "Học Huyết Ảnh Truy Sát",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Huyết Ảnh Truy Sát đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Huyết Ảnh Truy Sát là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_st7", 1]]},
+      "choices": null,
+      "skill": "st7",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tk7",
+      "name": "Học Pháo Đài Bất Khuất",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Pháo Đài Bất Khuất đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Pháo Đài Bất Khuất là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_tk7", 1]]},
+      "choices": null,
+      "skill": "tk7",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl40",
+      "name": "Học Bình Minh Tái Sinh",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Bình Minh Tái Sinh đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Bình Minh Tái Sinh là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_tl40", 1]]},
+      "choices": null,
+      "skill": "tl40",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl7",
+      "name": "Học Kết Giới Sinh Mệnh",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Kết Giới Sinh Mệnh đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Kết Giới Sinh Mệnh là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_tl7", 1]]},
+      "choices": null,
+      "skill": "tl7",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tn7",
+      "name": "Học Hỏa Tinh Bạo Liệt",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Hỏa Tinh Bạo Liệt đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Hỏa Tinh Bạo Liệt là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_tn7", 1]]},
+      "choices": null,
+      "skill": "tn7",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-vn6",
+      "name": "Học Thủ Ấn Toàn Năng",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Thủ Ấn Toàn Năng đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thủ Ấn Toàn Năng là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_vn6", 1]]},
+      "choices": null,
+      "skill": "vn6",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-xa40",
+      "name": "Học Thiên Võng Xạ Kích",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"tri_thuc_ma": 30}, "level": 35},
+      "start": [
+        "Sư phụ kỹ năng: Thiên Võng Xạ Kích đòi hỏi cấp 35 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Tri Thức Ma Thần, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thiên Võng Xạ Kích là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1686, "items": [["sach_kn_xa40", 1]]},
+      "choices": null,
+      "skill": "xa40",
+      "fee": 73500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-av37",
+      "name": "Học Mưa Phi Đao Bóng",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"linh_hon_ky_uc": 30}, "level": 37},
+      "start": [
+        "Sư phụ kỹ năng: Mưa Phi Đao Bóng đòi hỏi cấp 37 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Linh Hồn Ký Ức, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Mưa Phi Đao Bóng là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1854, "items": [["sach_kn_av37", 1]]},
+      "choices": null,
+      "skill": "av37",
+      "fee": 82140,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hv37",
+      "name": "Học Khiên Xoáy",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"linh_hon_ky_uc": 30}, "level": 37},
+      "start": [
+        "Sư phụ kỹ năng: Khiên Xoáy đòi hỏi cấp 37 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Linh Hồn Ký Ức, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Khiên Xoáy là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1854, "items": [["sach_kn_hv37", 1]]},
+      "choices": null,
+      "skill": "hv37",
+      "fee": 82140,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ks37",
+      "name": "Học Tam Kiếm Hợp Nhất",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"linh_hon_ky_uc": 30}, "level": 37},
+      "start": [
+        "Sư phụ kỹ năng: Tam Kiếm Hợp Nhất đòi hỏi cấp 37 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Linh Hồn Ký Ức, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tam Kiếm Hợp Nhất là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1854, "items": [["sach_kn_ks37", 1]]},
+      "choices": null,
+      "skill": "ks37",
+      "fee": 82140,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ps37",
+      "name": "Học Lôi Cầu Xoáy",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"linh_hon_ky_uc": 30}, "level": 37},
+      "start": [
+        "Sư phụ kỹ năng: Lôi Cầu Xoáy đòi hỏi cấp 37 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Linh Hồn Ký Ức, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Lôi Cầu Xoáy là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1854, "items": [["sach_kn_ps37", 1]]},
+      "choices": null,
+      "skill": "ps37",
+      "fee": 82140,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tg37",
+      "name": "Học Thiên Sứ Hộ Tống",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"linh_hon_ky_uc": 30}, "level": 37},
+      "start": [
+        "Sư phụ kỹ năng: Thiên Sứ Hộ Tống đòi hỏi cấp 37 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Linh Hồn Ký Ức, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thiên Sứ Hộ Tống là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1854, "items": [["sach_kn_tg37", 1]]},
+      "choices": null,
+      "skill": "tg37",
+      "fee": 82140,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-xa37",
+      "name": "Học Liên Châu Ngũ Tiễn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"linh_hon_ky_uc": 30}, "level": 37},
+      "start": [
+        "Sư phụ kỹ năng: Liên Châu Ngũ Tiễn đòi hỏi cấp 37 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Linh Hồn Ký Ức, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Liên Châu Ngũ Tiễn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1854, "items": [["sach_kn_xa37", 1]]},
+      "choices": null,
+      "skill": "xa37",
+      "fee": 82140,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-av38",
+      "name": "Học Sát Ý Dâng Trào",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"thu_thu_vo_dien": 30}, "level": 38},
+      "start": [
+        "Sư phụ kỹ năng: Sát Ý Dâng Trào đòi hỏi cấp 38 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Thủ Thư Vô Diện, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Sát Ý Dâng Trào là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1940, "items": [["sach_kn_av38", 1]]},
+      "choices": null,
+      "skill": "av38",
+      "fee": 86640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hv38",
+      "name": "Học Thành Lũy Bất Diệt",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"thu_thu_vo_dien": 30}, "level": 38},
+      "start": [
+        "Sư phụ kỹ năng: Thành Lũy Bất Diệt đòi hỏi cấp 38 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Thủ Thư Vô Diện, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thành Lũy Bất Diệt là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1940, "items": [["sach_kn_hv38", 1]]},
+      "choices": null,
+      "skill": "hv38",
+      "fee": 86640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ks38",
+      "name": "Học Kiếm Khí Trường Hà",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"thu_thu_vo_dien": 30}, "level": 38},
+      "start": [
+        "Sư phụ kỹ năng: Kiếm Khí Trường Hà đòi hỏi cấp 38 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Thủ Thư Vô Diện, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Kiếm Khí Trường Hà là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1940, "items": [["sach_kn_ks38", 1]]},
+      "choices": null,
+      "skill": "ks38",
+      "fee": 86640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-nl10",
+      "name": "Học Hồn Nổ Dây Chuyền",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"thu_thu_vo_dien": 30}, "level": 38},
+      "start": [
+        "Sư phụ kỹ năng: Hồn Nổ Dây Chuyền đòi hỏi cấp 38 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Thủ Thư Vô Diện, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Hồn Nổ Dây Chuyền là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1940, "items": [["sach_kn_nl10", 1]]},
+      "choices": null,
+      "skill": "nl10",
+      "fee": 86640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ps38",
+      "name": "Học Hồi Nguyên",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"thu_thu_vo_dien": 30}, "level": 38},
+      "start": [
+        "Sư phụ kỹ năng: Hồi Nguyên đòi hỏi cấp 38 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Thủ Thư Vô Diện, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Hồi Nguyên là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1940, "items": [["sach_kn_ps38", 1]]},
+      "choices": null,
+      "skill": "ps38",
+      "fee": 86640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tg38",
+      "name": "Học Thánh Dụ",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"thu_thu_vo_dien": 30}, "level": 38},
+      "start": [
+        "Sư phụ kỹ năng: Thánh Dụ đòi hỏi cấp 38 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Thủ Thư Vô Diện, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thánh Dụ là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1940, "items": [["sach_kn_tg38", 1]]},
+      "choices": null,
+      "skill": "tg38",
+      "fee": 86640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-th10",
+      "name": "Học Linh Long Xung",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"thu_thu_vo_dien": 30}, "level": 38},
+      "start": [
+        "Sư phụ kỹ năng: Linh Long Xung đòi hỏi cấp 38 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Thủ Thư Vô Diện, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Linh Long Xung là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1940, "items": [["sach_kn_th10", 1]]},
+      "choices": null,
+      "skill": "th10",
+      "fee": 86640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-xa38",
+      "name": "Học Bẫy Linh Quang",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"thu_thu_vo_dien": 30}, "level": 38},
+      "start": [
+        "Sư phụ kỹ năng: Bẫy Linh Quang đòi hỏi cấp 38 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Thủ Thư Vô Diện, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Bẫy Linh Quang là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 1940, "items": [["sach_kn_xa38", 1]]},
+      "choices": null,
+      "skill": "xa38",
+      "fee": 86640,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hl11",
+      "name": "Học Hỏa Vũ Liên Châu",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 40},
+      "start": [
+        "Sư phụ kỹ năng: Hỏa Vũ Liên Châu đòi hỏi cấp 40 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Hỏa Vũ Liên Châu là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2116, "items": [["sach_kn_hl11", 1]]},
+      "choices": null,
+      "skill": "hl11",
+      "fee": 96000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-nl6",
+      "name": "Học Phân Hồn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 40},
+      "start": [
+        "Sư phụ kỹ năng: Phân Hồn đòi hỏi cấp 40 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Phân Hồn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2116, "items": [["sach_kn_nl6", 1]]},
+      "choices": null,
+      "skill": "nl6",
+      "fee": 96000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-pa11",
+      "name": "Học Kiếm Khí Tung Hoành",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 40},
+      "start": [
+        "Sư phụ kỹ năng: Kiếm Khí Tung Hoành đòi hỏi cấp 40 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Kiếm Khí Tung Hoành là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2116, "items": [["sach_kn_pa11", 1]]},
+      "choices": null,
+      "skill": "pa11",
+      "fee": 96000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-st11",
+      "name": "Học Bóng Đêm Bao Phủ",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 40},
+      "start": [
+        "Sư phụ kỹ năng: Bóng Đêm Bao Phủ đòi hỏi cấp 40 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Bóng Đêm Bao Phủ là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2116, "items": [["sach_kn_st11", 1]]},
+      "choices": null,
+      "skill": "st11",
+      "fee": 96000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tk11",
+      "name": "Học Búa Thiên Lôi",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 40},
+      "start": [
+        "Sư phụ kỹ năng: Búa Thiên Lôi đòi hỏi cấp 40 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Búa Thiên Lôi là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2116, "items": [["sach_kn_tk11", 1]]},
+      "choices": null,
+      "skill": "tk11",
+      "fee": 96000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tl11",
+      "name": "Học Quang Vũ Tái Sinh",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 40},
+      "start": [
+        "Sư phụ kỹ năng: Quang Vũ Tái Sinh đòi hỏi cấp 40 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Quang Vũ Tái Sinh là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2116, "items": [["sach_kn_tl11", 1]]},
+      "choices": null,
+      "skill": "tl11",
+      "fee": 96000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tn11",
+      "name": "Học Địa Ngục Liệt Hỏa",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 40},
+      "start": [
+        "Sư phụ kỹ năng: Địa Ngục Liệt Hỏa đòi hỏi cấp 40 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Địa Ngục Liệt Hỏa là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2116, "items": [["sach_kn_tn11", 1]]},
+      "choices": null,
+      "skill": "tn11",
+      "fee": 96000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-vn3",
+      "name": "Học Dòng Chảy Toàn Năng",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 40},
+      "start": [
+        "Sư phụ kỹ năng: Dòng Chảy Toàn Năng đòi hỏi cấp 40 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Dòng Chảy Toàn Năng là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2116, "items": [["sach_kn_vn3", 1]]},
+      "choices": null,
+      "skill": "vn3",
+      "fee": 96000,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-av42",
+      "name": "Học Huyết Ảnh Liên Hoàn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 42},
+      "start": [
+        "Sư phụ kỹ năng: Huyết Ảnh Liên Hoàn đòi hỏi cấp 42 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Huyết Ảnh Liên Hoàn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2299, "items": [["sach_kn_av42", 1]]},
+      "choices": null,
+      "skill": "av42",
+      "fee": 105840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hv42",
+      "name": "Học Phản Chấn Địa Long",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 42},
+      "start": [
+        "Sư phụ kỹ năng: Phản Chấn Địa Long đòi hỏi cấp 42 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Phản Chấn Địa Long là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2299, "items": [["sach_kn_hv42", 1]]},
+      "choices": null,
+      "skill": "hv42",
+      "fee": 105840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ks42",
+      "name": "Học Phong Vân Kiếm Vũ",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 42},
+      "start": [
+        "Sư phụ kỹ năng: Phong Vân Kiếm Vũ đòi hỏi cấp 42 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Phong Vân Kiếm Vũ là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2299, "items": [["sach_kn_ks42", 1]]},
+      "choices": null,
+      "skill": "ks42",
+      "fee": 105840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-nl11",
+      "name": "Học Tử Khí Tràn Ngập",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 42},
+      "start": [
+        "Sư phụ kỹ năng: Tử Khí Tràn Ngập đòi hỏi cấp 42 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tử Khí Tràn Ngập là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2299, "items": [["sach_kn_nl11", 1]]},
+      "choices": null,
+      "skill": "nl11",
+      "fee": 105840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ps42",
+      "name": "Học Dịch Chuyển Tức Thời",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 42},
+      "start": [
+        "Sư phụ kỹ năng: Dịch Chuyển Tức Thời đòi hỏi cấp 42 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Dịch Chuyển Tức Thời là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2299, "items": [["sach_kn_ps42", 1]]},
+      "choices": null,
+      "skill": "ps42",
+      "fee": 105840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tg42",
+      "name": "Học Ánh Sáng Phán Xét",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 42},
+      "start": [
+        "Sư phụ kỹ năng: Ánh Sáng Phán Xét đòi hỏi cấp 42 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Ánh Sáng Phán Xét là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2299, "items": [["sach_kn_tg42", 1]]},
+      "choices": null,
+      "skill": "tg42",
+      "fee": 105840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-xa42",
+      "name": "Học Tinh Tú Truy Hồn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"quai_hu_khong": 30}, "level": 42},
+      "start": [
+        "Sư phụ kỹ năng: Tinh Tú Truy Hồn đòi hỏi cấp 42 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 30 Quái Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tinh Tú Truy Hồn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2299, "items": [["sach_kn_xa42", 1]]},
+      "choices": null,
+      "skill": "xa42",
+      "fee": 105840,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-av45",
+      "name": "Học Vạn Ảnh Tuyệt Sát",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sv_ky_sinh_hk": 35}, "level": 45},
+      "start": [
+        "Sư phụ kỹ năng: Vạn Ảnh Tuyệt Sát đòi hỏi cấp 45 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 35 Ký Sinh Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Vạn Ảnh Tuyệt Sát là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2585, "items": [["sach_kn_av45", 1]]},
+      "choices": null,
+      "skill": "av45",
+      "fee": 121500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-hv45",
+      "name": "Học Tuyên Chiến",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sv_ky_sinh_hk": 35}, "level": 45},
+      "start": [
+        "Sư phụ kỹ năng: Tuyên Chiến đòi hỏi cấp 45 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 35 Ký Sinh Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Tuyên Chiến là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2585, "items": [["sach_kn_hv45", 1]]},
+      "choices": null,
+      "skill": "hv45",
+      "fee": 121500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ks45",
+      "name": "Học Chân Kiếm Thức Tỉnh",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sv_ky_sinh_hk": 35}, "level": 45},
+      "start": [
+        "Sư phụ kỹ năng: Chân Kiếm Thức Tỉnh đòi hỏi cấp 45 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 35 Ký Sinh Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Chân Kiếm Thức Tỉnh là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2585, "items": [["sach_kn_ks45", 1]]},
+      "choices": null,
+      "skill": "ks45",
+      "fee": 121500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-ps45",
+      "name": "Học Thiên Địa Hợp Nhất Pháp",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sv_ky_sinh_hk": 35}, "level": 45},
+      "start": [
+        "Sư phụ kỹ năng: Thiên Địa Hợp Nhất Pháp đòi hỏi cấp 45 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 35 Ký Sinh Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thiên Địa Hợp Nhất Pháp là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2585, "items": [["sach_kn_ps45", 1]]},
+      "choices": null,
+      "skill": "ps45",
+      "fee": 121500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-tg45",
+      "name": "Học Phục Sinh Ánh Quang",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sv_ky_sinh_hk": 35}, "level": 45},
+      "start": [
+        "Sư phụ kỹ năng: Phục Sinh Ánh Quang đòi hỏi cấp 45 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 35 Ký Sinh Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Phục Sinh Ánh Quang là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2585, "items": [["sach_kn_tg45", 1]]},
+      "choices": null,
+      "skill": "tg45",
+      "fee": 121500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-vn7",
+      "name": "Học Trảm Hợp Nhất",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sv_ky_sinh_hk": 35}, "level": 45},
+      "start": [
+        "Sư phụ kỹ năng: Trảm Hợp Nhất đòi hỏi cấp 45 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 35 Ký Sinh Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Trảm Hợp Nhất là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2585, "items": [["sach_kn_vn7", 1]]},
+      "choices": null,
+      "skill": "vn7",
+      "fee": 121500,
+      "minLevel": 0
+    },
+    {
+      "id": "sk-xa45",
+      "name": "Học Thiên Hỏa Thần Tiễn",
+      "npc": "su_pho",
+      "req": ["q6"],
+      "obj": {"kill": {"sv_ky_sinh_hk": 35}, "level": 45},
+      "start": [
+        "Sư phụ kỹ năng: Thiên Hỏa Thần Tiễn đòi hỏi cấp 45 trở lên. Ta không dạy suông.",
+        "Sư phụ kỹ năng: Trả học phí, hạ 35 Ký Sinh Hư Không, rồi mang về đây. Ta trao sách chiêu này cho cậu."
+      ],
+      "end": [
+        "Sư phụ kỹ năng: Đạt. Sách Thiên Hỏa Thần Tiễn là của cậu. Đọc trong Túi đồ để học, hoặc giữ lại cho người cần."
+      ],
+      "reward": {"exp": 2585, "items": [["sach_kn_xa45", 1]]},
+      "choices": null,
+      "skill": "xa45",
+      "fee": 121500,
+      "minLevel": 0
     }
   ]
 }

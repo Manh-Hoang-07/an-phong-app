@@ -26,7 +26,8 @@
         "M": "lu_khach",
         "T": "tram",
         "C": "cho",
-        "J": "tran_bao"
+        "J": "tran_bao",
+        "W": "su_pho"
       },
       "gate": ">",
       "portals": {
@@ -102,7 +103,8 @@
         "G": "tap_hoa_2",
         "K": "thu_kho_2",
         "T": "tram_2",
-        "C": "cho_2"
+        "C": "cho_2",
+        "W": "su_pho"
       },
       "gate": ")",
       "portals": {
@@ -195,7 +197,8 @@
         "G": "tap_hoa_3",
         "K": "thu_kho_3",
         "T": "tram_3",
-        "C": "cho_3"
+        "C": "cho_3",
+        "W": "su_pho"
       },
       "gate": ")",
       "portals": {
@@ -209,7 +212,7 @@
       "theme": "cave",
       "require": "c3q2",
       "home": "tan_do_3",
-      "spawns": {"a": "soi_tuyet", "b": "nguoi_tuyet"},
+      "spawns": {"a": "soi_tuyet", "b": "nguoi_tuyet", "z": "soi_dau_do"},
       "npcs": {"V": "vy"},
       "portals": {
         "<": {"to": "tan_do_3", "at": ")"},
@@ -292,7 +295,8 @@
         "G": "tap_hoa_4",
         "K": "thu_kho_4",
         "T": "tram_4",
-        "C": "cho_4"
+        "C": "cho_4",
+        "W": "su_pho"
       },
       "gate": ")",
       "portals": {
@@ -361,7 +365,8 @@
         "G": "tap_hoa_5",
         "K": "thu_kho_5",
         "T": "tram_5",
-        "C": "cho_5"
+        "C": "cho_5",
+        "W": "su_pho"
       },
       "gate": ")",
       "portals": {
@@ -441,7 +446,8 @@
         "G": "tap_hoa_6",
         "K": "thu_kho_6",
         "T": "tram_6",
-        "C": "cho_6"
+        "C": "cho_6",
+        "W": "su_pho"
       },
       "gate": ")",
       "portals": {
@@ -612,7 +618,8 @@
         "V": "vy",
         "Q": "lam_suong",
         "M": "lu_khach",
-        "C": "cho_7"
+        "C": "cho_7",
+        "W": "su_pho"
       },
       "gate": ")",
       "portals": {

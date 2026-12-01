@@ -211,6 +211,13 @@
         "sach_mo_rong_tuyet_ky"
       ]
     },
+    "su_pho": {
+      "name": "Sư phụ kỹ năng",
+      "role": "quest",
+      "color": 3111514,
+      "look": "lao_su",
+      "greet": "Muốn học một chiêu thì phải chứng minh mình đủ sức. Chọn chiêu cậu cần, trả học phí, rồi ra trận."
+    },
     "tap_hoa": {
       "name": "Chủ tiệm Tư",
       "role": "shop",

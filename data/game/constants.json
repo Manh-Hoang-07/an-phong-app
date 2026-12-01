@@ -10,6 +10,31 @@
     "RANK_ORDER": ["E", "D", "C", "B", "A", "S", "SS", "SSS", "X", "EX"],
     "CRIT_BASE": {"normal": 1.6, "cung_thu": 1.8, "sat_thu_first_after_dash": 2.5},
     "CRIT_CAP": 60,
-    "CRIT_DMG_CAP": 120
+    "CRIT_DMG_CAP": 120,
+    "SKILL_BASE_CAP": 5,
+    "SKILL_EXPAND_MAX": 2,
+    "SKILL_BASE_CAP_ULT": 2,
+    "SKILL_EXPAND_MAX_ULT": 1,
+    "SLOTS": ["weapon", "mu", "ao", "gang_tay", "dai_lung", "quan", "giay", "nhan", "day_chuyen", "ngoc_boi"],
+    "GEAR_SKILL_KEY": "V",
+    "SOCKET_MIN_Q": 2,
+    "WEEKLY_KILLS": 200,
+    "WEEKLY_BOSSES": 5,
+    "WEEKLY_NGOC": {"kills": 5, "bosses": 15},
+    "NGOC_MILESTONES": {
+      "q9": 5,
+      "c2q11": 8,
+      "c3q7": 10,
+      "c4q6": 12,
+      "c5q9": 15,
+      "c6q8": 18,
+      "c7q8": 20,
+      "c8q8": 22,
+      "c9q8": 25,
+      "c10q7": 25,
+      "c10q8": 25
+    },
+    "DAILY_GOLD_KILLS": 14,
+    "WEEKLY_GOLD_KILLS": {"kills": 60, "bosses": 90}
   }
 }

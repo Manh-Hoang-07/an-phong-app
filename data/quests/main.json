@@ -21,6 +21,8 @@
       ],
       "reward": {"exp": 4, "gold": 50, "items": [["binh_mau_nho", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 1
     },
     {
@@ -40,6 +42,8 @@
       ],
       "reward": {"exp": 4, "gold": 50, "items": [["kiem_go", 1]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 1
     },
     {
@@ -55,6 +59,8 @@
       "end": ["Hội trưởng Khải: Dược sư Lan gửi cậu mấy bình thuốc. Vào cổng nhớ dùng (phím Q)."],
       "reward": {"exp": 12, "gold": 100, "items": [["binh_mau_nho", 5], ["binh_nl_nho", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 1
     },
     {
@@ -73,6 +79,8 @@
       "end": ["Hội trưởng Khải: Gặp Vy trước khi vào cổng. Đừng có liều."],
       "reward": {"exp": 6, "gold": 48, "items": []},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 1
     },
     {
@@ -91,6 +99,8 @@
       ],
       "reward": {"exp": 23, "gold": 150, "items": [["binh_mau_nho", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 1
     },
     {
@@ -110,6 +120,8 @@
       ],
       "reward": {"exp": 38, "gold": 200, "items": [["ao_da", 1]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 1
     },
     {
@@ -128,6 +140,8 @@
       ],
       "reward": {"exp": 31, "gold": 120, "items": [], "schoolWeapon": true},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 1
     },
     {
@@ -146,6 +160,8 @@
       ],
       "reward": {"exp": 98, "gold": 350, "items": [["da_cuong_hoa", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 4
     },
     {
@@ -164,6 +180,8 @@
       ],
       "reward": {"exp": 123, "gold": 400, "items": [["binh_mau_vua", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 6
     },
     {
@@ -184,8 +202,10 @@
         "Vy: Là hắn... Kẻ Đeo Mặt Nạ Trăng.",
         "[Hệ thống] Phát hiện thực thể không xác định. Dữ liệu không đủ để phân tích."
       ],
-      "reward": {"exp": 601, "gold": 2000, "items": [["manh_an_1", 1], ["nhan_thach_quy", 1]]},
+      "reward": {"exp": 601, "gold": 2000, "items": [["manh_an_1", 1], ["nhan_thach_quy", 1]], "linhNgoc": 5},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 9
     },
     {
@@ -207,6 +227,8 @@
       ],
       "reward": {"exp": 100, "gold": 240, "items": [["sach_tiem_nang", 1]], "skillPoints": 2},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 9
     },
     {
@@ -227,6 +249,8 @@
       ],
       "reward": {"exp": 118, "gold": 270, "items": []},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 9
     },
     {
@@ -245,6 +269,8 @@
       ],
       "reward": {"exp": 246, "gold": 625, "items": [["binh_mau_vua", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 9
     },
     {
@@ -263,6 +289,8 @@
       ],
       "reward": {"exp": 246, "gold": 625, "items": [["da_cuong_hoa_trung", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 9
     },
     {
@@ -280,6 +308,8 @@
       ],
       "reward": {"exp": 407, "gold": 1100, "items": [["da_cuong_hoa_trung", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 11
     },
     {
@@ -301,6 +331,8 @@
       ],
       "reward": {"exp": 462, "gold": 1200, "items": [["song_dao_lam_suong", 1]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 12
     },
     {
@@ -321,6 +353,8 @@
       ],
       "reward": {"exp": 320, "gold": 750, "items": [["binh_mau_lon", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 12
     },
     {
@@ -340,6 +374,8 @@
       ],
       "reward": {"exp": 200, "gold": 390, "items": [["da_cuong_hoa_trung", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 12
     },
     {
@@ -357,6 +393,8 @@
       ],
       "reward": {"exp": 401, "gold": 875, "items": [["binh_mau_lon", 5], ["binh_nl_lon", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 12
     },
     {
@@ -372,6 +410,8 @@
       "end": ["Vy: Đủ chìa rồi. Tôi nghe tiếng gọi từ phía sâu.", "Vy: Nhanh lên. Nước đang dâng."],
       "reward": {"exp": 445, "gold": 938, "items": [["da_cuong_hoa_trung", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 13
     },
     {
@@ -391,6 +431,8 @@
       ],
       "reward": {"exp": 445, "gold": 938, "items": [["binh_mau_lon", 10]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 13
     },
     {
@@ -410,8 +452,15 @@
         "Vy: Lõi cổng... Nó đập. Giống như nó còn sống.",
         "Vy: Mang theo. Về Tân Đô. Tôi cần đọc thứ Lam Sương để lại."
       ],
-      "reward": {"exp": 1634, "gold": 4000, "items": [["valy_thuy_xa", 1], ["loi_cong_xanh", 1]]},
+      "reward": {
+        "exp": 1634,
+        "gold": 4000,
+        "items": [["valy_thuy_xa", 1], ["loi_cong_xanh", 1]],
+        "linhNgoc": 8
+      },
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 15
     },
     {
@@ -429,6 +478,8 @@
       ],
       "reward": {"exp": 326, "gold": 540, "items": [["sach_tiem_nang", 1]], "skillPoints": 2},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 15
     },
     {
@@ -448,6 +499,8 @@
       ],
       "reward": {"exp": 354, "gold": 570, "items": [["binh_mau_lon", 5], ["binh_nl_lon", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 15
     },
     {
@@ -462,6 +515,8 @@
       "end": ["Vy: Đường sạch. Nhưng gió từ hẻm núi thổi buốt. Cẩn thận bục đá trơn."],
       "reward": {"exp": 637, "gold": 1188, "items": [["binh_mau_dac", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 18
     },
     {
@@ -477,6 +532,8 @@
       "end": ["Vy: Đủ rồi. Lò Rèn Cổ ở phía trong hẻm. Nóng và lạnh cùng lúc... kỳ lạ."],
       "reward": {"exp": 743, "gold": 1313, "items": [["da_cuong_hoa_cao", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 18
     },
     {
@@ -496,6 +553,8 @@
       ],
       "reward": {"exp": 743, "gold": 1313, "items": [["da_cuong_hoa_cao", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 20
     },
     {
@@ -518,6 +577,8 @@
       ],
       "reward": {"exp": 3462, "gold": 6500, "items": [["trai_tim_bang_long", 1]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 25
     },
     {
@@ -539,6 +600,8 @@
       ],
       "reward": {"exp": 689, "gold": 1250, "items": [["ao_bang_long", 1]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 25
     },
     {
@@ -559,8 +622,10 @@
         "Lam Sương: Hắn gom lõi đỏ... để mở Cổng Vĩnh Hằng. Tiêu diệt nguồn gốc Hệ thống...",
         "Vy cúi xuống, nhìn Lam Sương rất lâu."
       ],
-      "reward": {"exp": 1237, "gold": 2300, "items": [["manh_loi_do_co_dai", 1]]},
+      "reward": {"exp": 1237, "gold": 2300, "items": [["manh_loi_do_co_dai", 1]], "linhNgoc": 10},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 25
     },
     {
@@ -580,6 +645,8 @@
       ],
       "reward": {"exp": 476, "gold": 690, "items": []},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 25
     },
     {
@@ -601,6 +668,8 @@
       ],
       "reward": {"exp": 509, "gold": 720, "items": [["sach_tiem_nang", 1]], "perk": "y_chi_thay"},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 25
     },
     {
@@ -622,6 +691,8 @@
         "craftWeapon": true
       },
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 25
     },
     {
@@ -642,6 +713,8 @@
       ],
       "reward": {"exp": 613, "gold": 810, "items": [["binh_mau_dac", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 25
     },
     {
@@ -663,6 +736,8 @@
       ],
       "reward": {"exp": 649, "gold": 840, "items": [["binh_mau_dac", 5], ["binh_nl_dac", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 25
     },
     {
@@ -682,6 +757,8 @@
       ],
       "reward": {"exp": 649, "gold": 840, "items": [["da_cuong_hoa_cao", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 25
     },
     {
@@ -700,6 +777,8 @@
       ],
       "reward": {"exp": 1235, "gold": 1975, "items": [["binh_mau_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 28
     },
     {
@@ -718,6 +797,8 @@
       ],
       "reward": {"exp": 1373, "gold": 2425, "items": [["da_cuong_hoa_cao", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 30
     },
     {
@@ -738,6 +819,8 @@
       ],
       "reward": {"exp": 1518, "gold": 2875, "items": [["tri_thuc_co_dai", 1]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 30
     },
     {
@@ -755,6 +838,8 @@
       ],
       "reward": {"exp": 2192, "gold": 4600, "items": [["binh_mau_than_thoai", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 32
     },
     {
@@ -775,6 +860,8 @@
       ],
       "reward": {"exp": 885, "gold": 1488, "items": [["sach_tiem_nang", 1]], "perk": "nhan_thuc_ky_sinh"},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 32
     },
     {
@@ -794,8 +881,10 @@
         "Lữ khách: Vương Miện Tri Thức. Giảm hồi chiêu toàn bộ kỹ năng. Cậu cần nó cho Chương 5.",
         "Lữ khách: Về Tân Đô. Chương cuối đợi cậu."
       ],
-      "reward": {"exp": 5819, "gold": 14200, "items": [["vuong_mien_tri_thuc", 1]]},
+      "reward": {"exp": 5819, "gold": 14200, "items": [["vuong_mien_tri_thuc", 1]], "linhNgoc": 12},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 35
     },
     {
@@ -835,6 +924,8 @@
           "text": "[Hệ thống] Giọng nói: ...Ngươi giống Thiên hơn ngươi nghĩ."
         }
       ],
+      "skill": null,
+      "fee": 0,
       "minLevel": 35
     },
     {
@@ -854,6 +945,8 @@
       ],
       "reward": {"exp": 1058, "gold": 1920, "items": [["binh_mau_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 35
     },
     {
@@ -873,6 +966,8 @@
       ],
       "reward": {"exp": 1103, "gold": 2208, "items": [["binh_mau_than_thoai", 5], ["binh_nl_than_thoai", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 35
     },
     {
@@ -885,6 +980,8 @@
       "end": ["Vy: Đường sạch. Sảnh Chờ ở phía trên.", "Vy: Lam Sương đang ở đó. Cô ta... đổi phe rồi."],
       "reward": {"exp": 1986, "gold": 4600, "items": [["da_cuong_hoa_than_thoai", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 38
     },
     {
@@ -903,6 +1000,8 @@
       ],
       "reward": {"exp": 2154, "gold": 5800, "items": [["da_cuong_hoa_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 40
     },
     {
@@ -921,6 +1020,8 @@
       ],
       "reward": {"exp": 2327, "gold": 7000, "items": [["binh_mau_than_thoai", 4]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 42
     },
     {
@@ -942,6 +1043,8 @@
         "perk": "lien_minh"
       },
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 42
     },
     {
@@ -976,6 +1079,8 @@
           "text": "Hội trưởng Khải: Hắn có một điểm yếu duy nhất: hắn vẫn là con người. Tìm nó."
         }
       ],
+      "skill": null,
+      "fee": 0,
       "minLevel": 42
     },
     {
@@ -999,6 +1104,8 @@
       ],
       "reward": {"exp": 7756, "gold": 28000, "items": [["mat_na_trang_khuyet", 1]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 42
     },
     {
@@ -1022,6 +1129,8 @@
       ],
       "reward": {"exp": 9277, "gold": 40000, "items": [["manh_he_thong", 1]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 47
     },
     {
@@ -1044,6 +1153,8 @@
       ],
       "reward": {"exp": 1546, "gold": 4800, "items": [], "skillPoints": 10, "perk": "tu_do"},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 47
     },
     {
@@ -1062,6 +1173,8 @@
       ],
       "reward": {"exp": 2783, "gold": 10000, "items": [["da_cuong_hoa_than_thoai", 4]], "skillPoints": 4},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 47
     },
     {
@@ -1077,6 +1190,8 @@
       "end": ["Trưởng làng Vực: Cậu đã giải phóng nơi đó. Một tín hiệu mới xuất hiện ở Tâm Điểm Dị Giới."],
       "reward": {"exp": 4020, "gold": 16000, "items": [["sach_tiem_nang", 3]], "skillPoints": 4},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 47
     },
     {
@@ -1093,8 +1208,16 @@
         "Trưởng làng Vực: Lần này thì thật sự yên bình rồi. Tân Đô sẽ luôn mở cửa chào đón cậu.",
         "[Hệ thống] Hậu truyện hoàn thành. Cổng SS vẫn mở để thợ săn tiếp tục khám phá."
       ],
-      "reward": {"exp": 9277, "gold": 40000, "items": [["da_cuong_hoa_than_thoai", 8]], "skillPoints": 6},
+      "reward": {
+        "exp": 9277,
+        "gold": 40000,
+        "items": [["da_cuong_hoa_than_thoai", 8]],
+        "skillPoints": 6,
+        "linhNgoc": 15
+      },
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 47
     },
     {
@@ -1111,6 +1234,8 @@
       "end": ["Trưởng Thịnh: Bãi Thiên Thạch đã mở. Đừng đi quá xa khi chưa biết gì."],
       "reward": {"exp": 1599, "gold": 5160, "items": [["binh_mau_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 47
     },
     {
@@ -1126,6 +1251,8 @@
       "end": ["Trưởng Thịnh: Số liệu cậu mang về rất hữu ích. Đồi Khôi Đỏ đã mở."],
       "reward": {"exp": 2878, "gold": 10750, "items": [["da_cuong_hoa_than_thoai", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 49
     },
     {
@@ -1141,6 +1268,8 @@
       "end": ["Trưởng Thịnh: Đủ rồi. Thiết sẽ rèn ngay. Còn lại là phần của cậu."],
       "reward": {"exp": 2975, "gold": 11500, "items": [["loi_tinh_van", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 49
     },
     {
@@ -1156,6 +1285,8 @@
       "end": ["Trưởng Thịnh: Mỏ đã sạch lối vào. Nhưng trong mỏ còn thợ mỏ bị kẹt."],
       "reward": {"exp": 3273, "gold": 13750, "items": [["da_cuong_hoa_than_thoai", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 51
     },
     {
@@ -1174,6 +1305,8 @@
       ],
       "reward": {"exp": 3375, "gold": 14500, "items": [["binh_mau_than_thoai", 4]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 51
     },
     {
@@ -1189,6 +1322,8 @@
       "end": ["Trưởng Thịnh: Thành Khôi Sụp ở phía sau đã mở. Nơi đó có thứ cậu cần thấy."],
       "reward": {"exp": 5023, "gold": 24400, "items": [["da_cuong_hoa_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 52
     },
     {
@@ -1207,6 +1342,8 @@
       ],
       "reward": {"exp": 5174, "gold": 25600, "items": [["loi_tinh_van", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 55
     },
     {
@@ -1229,9 +1366,12 @@
         "exp": 12648,
         "gold": 70000,
         "items": [["ao_thien_khoi", 1], ["loi_tinh_van", 4]],
-        "skillPoints": 3
+        "skillPoints": 3,
+        "linhNgoc": 18
       },
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 57
     },
     {
@@ -1251,6 +1391,8 @@
       ],
       "reward": {"exp": 2108, "gold": 8400, "items": [["binh_mau_than_thoai", 4]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 57
     },
     {
@@ -1266,6 +1408,8 @@
       "end": ["Trưởng Thịnh: Cửa Long Mạch đã mở. Giữ lấy dây an toàn, đá ở đó trơn."],
       "reward": {"exp": 2168, "gold": 8760, "items": [["binh_mau_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 57
     },
     {
@@ -1281,6 +1425,8 @@
       "end": ["Trưởng Thịnh: Suối Long Cốt đã mở. Nước ở đó đục như sữa, đừng uống."],
       "reward": {"exp": 3903, "gold": 18250, "items": [["da_cuong_hoa_than_thoai", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 60
     },
     {
@@ -1296,6 +1442,8 @@
       "end": ["Trưởng Thịnh: Ngọc này ấm lắm, như còn mạch đập bên trong. Thiết sẽ vui."],
       "reward": {"exp": 4012, "gold": 19000, "items": [["loi_tinh_van", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 60
     },
     {
@@ -1311,6 +1459,8 @@
       "end": ["Trưởng Thịnh: Mạch Ngầm Lam đã mở. Ở đó có thứ Vy muốn cậu nhìn."],
       "reward": {"exp": 4348, "gold": 21250, "items": [["da_cuong_hoa_than_thoai", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 61
     },
     {
@@ -1329,6 +1479,8 @@
       ],
       "reward": {"exp": 4462, "gold": 22000, "items": [["binh_mau_than_thoai", 4]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 61
     },
     {
@@ -1344,6 +1496,8 @@
       "end": ["Trưởng Thịnh: Điện Vảy Rồng đã mở. Mạch chảy về phía đó, và Vy nói tiếng gọi cũng từ đó ra."],
       "reward": {"exp": 6612, "gold": 36400, "items": [["da_cuong_hoa_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 62
     },
     {
@@ -1362,6 +1516,8 @@
       ],
       "reward": {"exp": 6781, "gold": 37600, "items": [["loi_tinh_van", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 65
     },
     {
@@ -1384,9 +1540,12 @@
         "exp": 16438,
         "gold": 100000,
         "items": [["ao_long_mach", 1], ["loi_tinh_van", 4]],
-        "skillPoints": 3
+        "skillPoints": 3,
+        "linhNgoc": 20
       },
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 67
     },
     {
@@ -1405,6 +1564,8 @@
       ],
       "reward": {"exp": 2740, "gold": 12000, "items": [["binh_mau_than_thoai", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 67
     },
     {
@@ -1420,6 +1581,8 @@
       "end": ["Minh Triết: Bến Sao Rơi đã mở. Đem về mọi thứ lạ lùng cậu thấy."],
       "reward": {"exp": 2807, "gold": 12360, "items": [["binh_mau_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 67
     },
     {
@@ -1435,6 +1598,8 @@
       "end": ["Minh Triết: Dải Tinh Vân Tím đã mở. Màu tím đó là bụi sao đang kết tinh."],
       "reward": {"exp": 5052, "gold": 25750, "items": [["da_cuong_hoa_than_thoai", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 70
     },
     {
@@ -1450,6 +1615,8 @@
       "end": ["Minh Triết: Đẹp quá. Chạm vào nghe tiếng ù xa xăm, như bài hát cổ."],
       "reward": {"exp": 5173, "gold": 26500, "items": [["loi_tinh_van", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 70
     },
     {
@@ -1465,6 +1632,8 @@
       "end": ["Minh Triết: Trạm Quan Trắc Hỏng đã mở. Có một số trợ lý của tôi vẫn bị kẹt trong đó."],
       "reward": {"exp": 5545, "gold": 28750, "items": [["da_cuong_hoa_than_thoai", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 71
     },
     {
@@ -1483,6 +1652,8 @@
       ],
       "reward": {"exp": 5671, "gold": 29500, "items": [["binh_mau_than_thoai", 4]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 71
     },
     {
@@ -1498,6 +1669,8 @@
       "end": ["Minh Triết: Vành Đai đã mở. Đó là nơi cuối cùng bản vẽ chỉ tới."],
       "reward": {"exp": 8376, "gold": 48400, "items": [["da_cuong_hoa_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 72
     },
     {
@@ -1516,6 +1689,8 @@
       ],
       "reward": {"exp": 8562, "gold": 49600, "items": [["loi_tinh_van", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 75
     },
     {
@@ -1537,9 +1712,12 @@
         "exp": 20627,
         "gold": 130000,
         "items": [["ao_tinh_van", 1], ["loi_tinh_van", 4]],
-        "skillPoints": 3
+        "skillPoints": 3,
+        "linhNgoc": 22
       },
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 77
     },
     {
@@ -1559,6 +1737,8 @@
       ],
       "reward": {"exp": 3438, "gold": 15600, "items": [["binh_mau_than_thoai", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 77
     },
     {
@@ -1574,6 +1754,8 @@
       "end": ["Minh Triết: Cổng Mộng đã mở. Nhớ rằng những gì cậu thấy không phải lúc nào cũng thật."],
       "reward": {"exp": 3511, "gold": 15900, "items": [["binh_mau_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 77
     },
     {
@@ -1589,6 +1771,8 @@
       "end": ["Minh Triết: Vườn Hoa Ảo đã mở. Hoa có mùi hơn rồi, tôi nghĩ vậy."],
       "reward": {"exp": 6320, "gold": 33125, "items": [["da_cuong_hoa_than_thoai", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 80
     },
     {
@@ -1604,6 +1788,8 @@
       "end": ["Minh Triết: Mỏng như giấc mơ. Thiết sẽ rèn được thứ nhẹ như không khí."],
       "reward": {"exp": 6453, "gold": 33750, "items": [["loi_tinh_van", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 80
     },
     {
@@ -1619,6 +1805,8 @@
       "end": ["Minh Triết: Tháp Mộng Đảo đã hiện ra giữa mê cung. Một cánh cổng đen nằm ở đỉnh tháp."],
       "reward": {"exp": 6860, "gold": 35625, "items": [["da_cuong_hoa_than_thoai", 2]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 81
     },
     {
@@ -1653,6 +1841,8 @@
           "text": "Vy: ...Họ sẽ quý cậu đấy. Minh chắc chắn sẽ trêu cậu."
         }
       ],
+      "skill": null,
+      "fee": 0,
       "minLevel": 81
     },
     {
@@ -1668,6 +1858,8 @@
       "end": ["Minh Triết: Thang lên đỉnh tháp đã mở. Mộng Điệp ở trên đó."],
       "reward": {"exp": 10308, "gold": 59000, "items": [["da_cuong_hoa_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 82
     },
     {
@@ -1686,6 +1878,8 @@
       ],
       "reward": {"exp": 10511, "gold": 60000, "items": [["loi_tinh_van", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 85
     },
     {
@@ -1707,9 +1901,12 @@
         "exp": 25199,
         "gold": 155000,
         "items": [["ao_than_mong", 1], ["loi_tinh_van", 4]],
-        "skillPoints": 3
+        "skillPoints": 3,
+        "linhNgoc": 25
       },
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 87
     },
     {
@@ -1728,6 +1925,8 @@
       ],
       "reward": {"exp": 4200, "gold": 18600, "items": [["binh_mau_than_thoai", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 87
     },
     {
@@ -1743,6 +1942,8 @@
       "end": ["Minh Triết: Đồng Bằng Khởi Nguyên đã mở. Cậu đi trước. Tôi viết lại mọi thứ ở đây."],
       "reward": {"exp": 4280, "gold": 18900, "items": [["binh_mau_than_thoai", 4]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 87
     },
     {
@@ -1758,6 +1959,8 @@
       "end": ["Minh Triết: Rừng Ánh Sáng đã mở. Ánh sáng ở đó không làm hại, nhưng cũng không dễ chịu."],
       "reward": {"exp": 7703, "gold": 39375, "items": [["da_cuong_hoa_than_thoai", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 90
     },
     {
@@ -1773,6 +1976,8 @@
       "end": ["Minh Triết: Mỗi mảnh là một khoảnh khắc ai đó từng hạnh phúc. Tôi sẽ cất giữ cẩn thận."],
       "reward": {"exp": 7993, "gold": 40625, "items": [["loi_tinh_van", 3]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 90
     },
     {
@@ -1791,6 +1996,8 @@
       ],
       "reward": {"exp": 8288, "gold": 41875, "items": [["binh_mau_than_thoai", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 91
     },
     {
@@ -1806,6 +2013,8 @@
       "end": ["Minh Triết: Ngai Sáng Thế đã hiện ra. Ở đó có một người đang đợi cậu."],
       "reward": {"exp": 12186, "gold": 68000, "items": [["da_cuong_hoa_than_thoai", 4]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 92
     },
     {
@@ -1813,19 +2022,34 @@
       "name": "Lăng",
       "npc": "lang_hinh",
       "req": null,
-      "obj": {},
+      "obj": {
+        "collect": {
+          "manh_an_1": 1,
+          "valy_thuy_xa": 1,
+          "loi_cong_xanh": 1,
+          "trai_tim_bang_long": 1,
+          "manh_loi_do_co_dai": 1,
+          "tri_thuc_co_dai": 1,
+          "mat_na_trang_khuyet": 1,
+          "manh_he_thong": 1
+        }
+      },
       "start": [
         "Lăng: Ngươi tới rồi. Ta đã đợi ba trăm năm.",
         "Lăng: Ba trăm năm trước, Thực Thể tìm tới thế giới này. Ta là người thức tỉnh đầu tiên. Ta biến ý thức của mình thành một ổ khóa để giam nó lại. Các ngươi gọi ổ khóa đó là Hệ thống.",
         "Lăng: Hệ thống tuyển thợ săn mạnh làm chìa để gia cố ổ khóa, không phải để mở nó. Nhưng ba trăm năm qua, ổ khóa tự ăn mòn thành cơn đói. Mỗi chìa đều bị nuốt. Ta xin lỗi.",
-        "Lăng: Hãy giải thoát ta. Hoặc quyết định thay ta. Trước đó, hãy thử sức mình với phần cuối của ổ khóa này."
+        "Lăng: Hãy giải thoát ta. Hoặc quyết định thay ta. Nhưng ổ khóa chỉ mở cho người mang đủ dấu ấn của cả hành trình.",
+        "Lăng: Tám kỷ vật ngươi giữ trong túi, mỗi món là một lần ngươi sống sót trước Hệ thống: lõi cổng, vảy rắn, trái tim băng, lõi đỏ cổ đại, tri thức, mặt nạ, mảnh hệ thống. Đặt chúng lên bệ cho ta."
       ],
       "end": [
+        "Tám kỷ vật tan vào bệ đá thành tám vệt sáng, nối thẳng vào ổ khóa.",
         "Lăng: Ngươi không giống sáu người trước. Họ tin ta. Ngươi thì hỏi ta.",
         "Lăng: Ta sẽ không cản ngươi. Nhưng phần còn lại của ổ khóa sẽ cản, vì nó chỉ biết tự vệ."
       ],
       "reward": {"exp": 4854, "gold": 21000, "items": [["binh_mau_than_thoai", 5]]},
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 92
     },
     {
@@ -1847,9 +2071,12 @@
         "exp": 30143,
         "gold": 180000,
         "items": [["ao_sang_the", 1], ["loi_tinh_van", 6]],
-        "skillPoints": 5
+        "skillPoints": 5,
+        "linhNgoc": 25
       },
       "choices": null,
+      "skill": null,
+      "fee": 0,
       "minLevel": 97
     },
     {
@@ -1866,7 +2093,13 @@
         "[Hệ thống] ...", "[Hệ thống] Người chơi số 7. Lựa chọn đã được ghi nhận.",
         "— Hết Phần Hai: Năm Trụ Mộng —"
       ],
-      "reward": {"exp": 5024, "gold": 21600, "items": [["da_cuong_hoa_than_thoai", 8]], "skillPoints": 8},
+      "reward": {
+        "exp": 5024,
+        "gold": 21600,
+        "items": [["da_cuong_hoa_than_thoai", 8]],
+        "skillPoints": 8,
+        "linhNgoc": 25
+      },
       "choices": [
         {
           "id": "pha_chuoi",
@@ -1890,6 +2123,8 @@
           "text": "Ánh sáng quấn quanh cậu. Từ bên kia cổng, Thiên bước ra, nhận phần giữ cổng thay cậu. Ổ khóa mới không còn đói.\n[Hệ thống] Nội tại mới: Người Viết Lại — sức mạnh kỹ năng +12%, chí mạng +8%."
         }
       ],
+      "skill": null,
+      "fee": 0,
       "minLevel": 97
     }
   ]
