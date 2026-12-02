@@ -648,6 +648,11 @@ func passives_of(pl: Dictionary) -> Array:
 	return []
 
 # ---------------------------------------------------------------- Thợ rèn (khớp shared/logic/items.js + inventory.js của web)
+## Hệ số chỉ số chính theo bậc nhiễm đỏ (khớp G.nhiemStatMul).
+func nhiem_stat_mul(tier: int) -> float:
+	var muls: Array = calc.get("NHIEM_STAT_MULS", [1.0, 1.18, 1.24, 1.3])
+	return float(muls[clampi(tier, 0, muls.size() - 1)])
+
 const SMITH_UPGRADE_MAX := 12
 const SMITH_PERFECT_MIN := 80
 const SMITH_UPGRADE_RATES := [1.0, 1.0, 1.0, 1.0, 0.85, 0.78, 0.7, 0.62, 0.55, 0.48, 0.4, 0.3]

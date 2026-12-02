@@ -38,7 +38,7 @@ const out = { MOUNT_INFO: mountInfo, PET_CURVE: G.PET_CURVE, PET_SKILLS: G.PET_S
   QUALITY_MUL: G.QUALITY_MUL, SET_LEVELS: G.SET_LEVELS, SET_BONUS: G.SET_BONUS, SET_TIER_LOW: G.SET_TIER_LOW, SET_TIER_HIGH: G.SET_TIER_HIGH,
   SETS: G.SETS.map(s => ({ id: s.id, min: s.min, max: s.max, name: s.name })), PERKS: perks, KY_NGUYEN: ky, KY_FX: kyfx, REGEN: G.REGEN,
   NOVICE_CURVE: G.NOVICE_CURVE, EVOLUTION_MUL: G.EVOLUTION_MUL, STAMINA: G.STAMINA, SLOTS: G.SLOTS,
-  NHIEM_STAT_MUL: 1.18, NHIEM_HP_PENALTY: 0.06,
+  NHIEM_STAT_MULS: G.NHIEM_STAT_MULS, NHIEM_HP_PENALTY: G.NHIEM_HP_PENALTY,
 };
 require('./lib').writeJson('D:/Source/AnPhong-App/data/calc.json', out);
 console.log('calc ok', Object.keys(perks).length, 'perks', Object.keys(ky).length, 'ky nguyen');

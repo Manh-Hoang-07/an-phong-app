@@ -57,7 +57,7 @@ func _inst_stats(it: Dictionary) -> Dictionary:
 	var q := int(qv) if qv != null else int(item_def.get("minQ", 1))
 	var rv: Variant = it.get("roll", null)
 	var roll := float(rv) if rv != null else 1.0
-	var nh := float(Data.calc.get("NHIEM_STAT_MUL", 1.18)) if float(it.get("nhiem", 0)) > 0.0 else 1.0
+	var nh := Data.nhiem_stat_mul(int(it.get("nhiem", 0)))
 	var mul := roll * float(qm.get(str(q), 1.0)) * Formulas.upgrade_mul(int(item_def.get("level", 1)), int(it.get("plus", 0))) * nh
 	for k in st.keys():
 		if str(k) == "crit": all[k] = Formulas.r1(float(st[k]))
@@ -263,10 +263,10 @@ func recalc_stats() -> void:
 	crit += float(perk_add["crit"])
 	for k in set_add.keys(): perk_add[k] = float(perk_add.get(k, 0.0)) + float(set_add[k])
 	var speed_final := roundi(minf(290.0, minf(260.0, 190.0 + float(agi) * 2.0) * sc_speed + float(eq["speed"]) + float(perk_add["speed"])))
-	if nhiem > 0: hp_v *= maxf(0.7, 1.0 - float(Data.calc.get("NHIEM_HP_PENALTY", 0.06)) * float(nhiem))
+	if nhiem > 0: hp_v *= maxf(0.0, 1.0 - float(Data.calc.get("NHIEM_HP_PENALTY", 0.06)) * float(nhiem))
 	var fu := _fusion_bonus()
 	hp_v += float(fu["hp"]); mp_v += float(fu["mp"]); def_v += float(fu["def"])
-	var max_hp := roundi(hp_v)
+	var max_hp := maxi(1, roundi(hp_v))
 	var max_mp := roundi(mp_v)
 	var atk := roundi(atk_v)
 	var def := roundi(def_v)

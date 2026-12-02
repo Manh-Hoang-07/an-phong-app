@@ -100,7 +100,7 @@ func _nhiem_block(parent: Control, entry: Dictionary, params: Dictionary) -> voi
 	if typeof(bag) == TYPE_ARRAY:
 		for b in bag:
 			if typeof(b) == TYPE_DICTIONARY and str((b as Dictionary).get("id", "")) == "thuoc_nhiem_do": meds += int((b as Dictionary).get("qty", (b as Dictionary).get("n", 1)))
-	var warn := T.label("Nhiễm đỏ bậc %d: chỉ số chính +18%%, máu tối đa -%d%%, không hồi máu ngoài giao chiến." % [n, 6 * n], T.FS_S, T.C_RED)
+	var warn := T.label("Nhiễm đỏ bậc %d: chỉ số chính +%d%%, máu tối đa -%d%%, không hồi máu ngoài giao chiến." % [n, roundi((Data.nhiem_stat_mul(n) - 1.0) * 100.0), 6 * n], T.FS_S, T.C_RED)
 	warn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	parent.add_child(warn)
 	var pl := p()

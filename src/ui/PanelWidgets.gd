@@ -556,7 +556,7 @@ static func inst_main(entry: Dictionary) -> Dictionary:
 	var q := int(qv) if qv != null else int(d.get("minQ", 1))
 	var rv: Variant = entry.get("roll", null)
 	var roll := float(rv) if rv != null else 1.0
-	var nh := float(Data.calc.get("NHIEM_STAT_MUL", 1.18)) if float(entry.get("nhiem", 0)) > 0.0 else 1.0
+	var nh := Data.nhiem_stat_mul(int(entry.get("nhiem", 0)))
 	var mul := roll * float(qm.get(str(q), 1.0)) * Formulas.upgrade_mul(int(d.get("level", 1)), int(entry.get("plus", 0))) * nh
 	for k in st.keys():
 		out[k] = Formulas.r1(float(st[k])) if str(k) == "crit" else float(roundi(float(st[k]) * mul))
@@ -665,7 +665,7 @@ static func _inst_block(body: VBoxContainer, d: Dictionary, entry: Dictionary, c
 			body.add_child(T.label("Ô này đang trống ▲", T.FS_S, T.C_GREEN, true))
 	if float(entry.get("nhiem", 0)) > 0.0:
 		var nt := int(entry["nhiem"])
-		var nl := T.label("Nhiễm đỏ bậc %d: +%d%% chỉ số, −%d%% máu tối đa, không hồi máu ngoài giao chiến" % [nt, int(roundf((float(Data.calc.get("NHIEM_STAT_MUL", 1.18)) - 1.0) * 100.0)), int(roundf(float(Data.calc.get("NHIEM_HP_PENALTY", 0.06)) * float(nt) * 100.0))], T.FS_S, T.C_RED)
+		var nl := T.label("Nhiễm đỏ bậc %d: +%d%% chỉ số, −%d%% máu tối đa, không hồi máu ngoài giao chiến" % [nt, int(roundf((Data.nhiem_stat_mul(nt) - 1.0) * 100.0)), int(roundf(float(Data.calc.get("NHIEM_HP_PENALTY", 0.06)) * float(nt) * 100.0))], T.FS_S, T.C_RED)
 		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_child(nl)
 	# Kỹ năng khảm trên chính món (socketSkill) hoặc món độc nhất cũ (grantsSkill)
