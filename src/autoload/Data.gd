@@ -649,7 +649,7 @@ func passives_of(pl: Dictionary) -> Array:
 
 # ---------------------------------------------------------------- Thợ rèn (khớp shared/logic/items.js + inventory.js của web)
 const SMITH_UPGRADE_MAX := 12
-const SMITH_PERFECT_MIN := 95
+const SMITH_PERFECT_MIN := 80
 const SMITH_UPGRADE_RATES := [1.0, 1.0, 1.0, 1.0, 0.85, 0.78, 0.7, 0.62, 0.55, 0.48, 0.4, 0.3]
 
 ## Phí nâng cấp theo cấp món đồ (khớp G.upgradeCost / balance.js): xu quy ra số lần hạ quái cùng cấp, đá tăng theo bộ đồ.
