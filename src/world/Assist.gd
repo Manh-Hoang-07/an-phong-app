@@ -38,16 +38,13 @@ func _wanted() -> Dictionary:
 		if table.has(ch):
 			out["s:%s" % ch] = {"kind": "summon", "id": ch, "look": str(Game._as_dict(table[ch]).get("look", "")), "mob": "", "sprite": ""}
 	var sh: Dictionary = Game._as_dict(p.get("shadows", {}))
-	if bool(sh.get("enabled", false)) and typeof(sh.get("active", null)) == TYPE_ARRAY:
-		var roster: Array = sh.get("roster", []) if typeof(sh.get("roster", null)) == TYPE_ARRAY else []
-		var act: Array = sh["active"]
-		for i in range(mini(act.size(), 7)):
-			var uid := int(act[i])
-			for soul in roster:
-				if typeof(soul) == TYPE_DICTIONARY and int((soul as Dictionary).get("uid", -1)) == uid:
-					var mid := str((soul as Dictionary).get("monster", ""))
-					var d2: Dictionary = Data.monster(mid)
-					out["h:%d" % uid] = {"kind": "shadow", "id": str(uid), "look": str(d2.get("look", "")), "mob": mid, "sprite": str(d2.get("sprite", ""))}
+	if bool(sh.get("enabled", false)):
+		for soul in Data.shadow_team(p):
+			if bool((soul as Dictionary).get("dead", false)): continue   # bóng gục: không hiện tới khi gọi lại
+			var uid := int((soul as Dictionary).get("uid", -1))
+			var mid := str((soul as Dictionary).get("monster", ""))
+			var d2: Dictionary = Data.monster(mid)
+			out["h:%d" % uid] = {"kind": "shadow", "id": str(uid), "look": str(d2.get("look", "")), "mob": mid, "sprite": str(d2.get("sprite", ""))}
 	return out
 
 func sync() -> void:
@@ -131,7 +128,8 @@ func tick(delta: float) -> void:
 			_: tpos = ppos + Vector2((-1.0 if order % 2 == 1 else 1.0) * float(facing) * (50.0 + float(order / 2) * 36.0), 4.0)
 		var state := _state_of(u)
 		node.visible = true
-		if kind == "pet" and float(state.get("hp", 1)) <= 0.0:
+		# Thú / linh thú đã gục: ẩn đi, không đánh, tới khi chủ gọi lại
+		if (kind == "pet" and (bool(state.get("dead", false)) or float(state.get("hp", 1)) <= 0.0)) or (kind == "summon" and Socket.combat >= 2 and Data.summon_down(Game.player, str(u["id"]))):
 			node.visible = false
 			continue
 		if kind == "summon": _summon_regen(u, state, delta, now)
@@ -188,6 +186,7 @@ func _state_of(u: Dictionary) -> Dictionary:
 	return {}
 
 func _summon_regen(u: Dictionary, state: Dictionary, delta: float, now: int) -> void:
+	if Socket.combat >= 2: return   # server giữ máu / MP / thể lực và việc gục / gọi lại
 	var ss := _cached_stats("summon", str(u["id"]))
 	if float(state.get("hp", 0)) <= 0.0:
 		state["hp"] = maxf(1.0, roundf(float(ss["maxHp"]) * 0.5)); state["mp"] = ss["maxMp"]; state["sta"] = ss["maxSta"]

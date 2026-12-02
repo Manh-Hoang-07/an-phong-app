@@ -17,7 +17,7 @@ const TABS := ["bag", "equip", "char", "skills", "quest", "mount", "companion", 
 
 const TAB_LABELS := {
 	"bag": "Túi", "equip": "Trang bị", "char": "Nhân vật", "skills": "Kỹ năng", "quest": "Nhiệm vụ",
-	"mount": "Linh thú", "companion": "Thú cưng", "shadows": "Bóng ma", "map": "Bản đồ",
+	"mount": "Linh thú", "companion": "Thú đồng hành", "shadows": "Bóng ma", "map": "Bản đồ",
 	"shop": "Cửa hàng", "smith": "Lò rèn", "storage": "Kho", "teleport": "Dịch chuyển",
 	"daily": "Nhiệm vụ ngày", "npc": "NPC", "code": "Mật mã", "school": "Class", "gate": "Cổng", "config": "Cài đặt",
 	"social": "Xã hội", "trade": "Giao dịch", "kynguyen": "Kỳ Nguyên", "form": "Biến hình"
@@ -32,7 +32,7 @@ const TAB_ICONS := {
 }
 
 # Lưới menu chính (8 mục) + hàng dịch vụ (tạm thời cho tới khi chạm NPC trên bản đồ).
-const RAIL_SHORT := {"bag": "Túi", "equip": "Trang bị", "char": "Nhân vật", "skills": "Kỹ năng", "quest": "Nhiệm vụ", "map": "Bản đồ", "social": "Xã hội", "kynguyen": "Kỳ Nguyên", "companion": "Thú cưng", "config": "Cài đặt"}
+const RAIL_SHORT := {"bag": "Túi", "equip": "Trang bị", "char": "Nhân vật", "skills": "Kỹ năng", "quest": "Nhiệm vụ", "map": "Bản đồ", "social": "Xã hội", "kynguyen": "Kỳ Nguyên", "companion": "Đồng hành", "config": "Cài đặt"}
 
 const RAIL_TABS := ["bag", "equip", "char", "skills", "quest", "map", "social", "companion", "config"]
 

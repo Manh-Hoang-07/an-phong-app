@@ -790,6 +790,104 @@ const MOUNTS := {
 		"desc": "Dơi huyết đồng hành, bay lượn và cắn mục tiêu."},
 }
 
+# ------------------------------------------------------------------ Linh thú / thú đồng hành / bóng ma (khớp shared/data/pets)
+func _sub(d: Dictionary, key: String) -> Dictionary:
+	var v: Variant = d.get(key, {})
+	return v if typeof(v) == TYPE_DICTIONARY else {}
+
+## Đã gục: nằm đó tới khi chủ trả MP gọi lại.
+func _is_down(state: Dictionary) -> bool:
+	if state.is_empty(): return false
+	return bool(state.get("dead", false)) or (state.has("hp") and state["hp"] != null and float(state["hp"]) <= 0.0)
+
+func mount_info(id: String) -> Dictionary:
+	return _sub(_sub(calc, "MOUNT_INFO"), id)
+
+## Thú đồng hành đang theo (mỗi lần 1 con), "" nếu không có.
+func active_mount(pl: Dictionary) -> String:
+	var sm: Variant = _sub(pl, "mounts").get("summoned", [])
+	if typeof(sm) != TYPE_ARRAY or (sm as Array).is_empty(): return ""
+	var id := str((sm as Array)[0])
+	return id if MOUNTS.has(id) else ""
+
+func mount_down(pl: Dictionary, id: String) -> bool:
+	return _is_down(_sub(_sub(pl, "pets"), id))
+
+## Nội tại của thú đang theo; thú gục thì không có.
+func mount_passive(pl: Dictionary) -> Dictionary:
+	var id := active_mount(pl)
+	if id.is_empty() or mount_down(pl, id): return {}
+	return _sub(mount_info(id), "passive")
+
+func summon_choice(pl: Dictionary) -> String:
+	var table := _sub(calc, "SUMMONS")
+	var c := str(_sub(pl, "summons").get("choice", ""))
+	if not table.has(c) and not table.is_empty(): c = str(table.keys()[0])
+	return c
+
+func summon_down(pl: Dictionary, id: String) -> bool:
+	return _is_down(_sub(_sub(_sub(pl, "summons"), "states"), id))
+
+func _summon_unit_level(pl: Dictionary, id: String) -> int:
+	var un := _sub(_sub(_sub(pl, "summons"), "units"), id)
+	var lv := int(un["lv"]) if un.get("lv", null) != null else 1
+	return maxi(1, mini(maxi(1, int(pl.get("level", 1))), lv))
+
+func _recall_base(level: int, cost_mul: float) -> float:
+	var r := _sub(_sub(calc, "BALANCE"), "SUMMON_RECALL")
+	return maxf(float(r.get("min", 40)), Formulas.ref("mp", float(level)) * float(r.get("mp", 0.1)) * cost_mul)
+
+func summon_recall_cost(pl: Dictionary, id: String, cost_mul: float) -> int:
+	return int(roundf(_recall_base(_summon_unit_level(pl, id), cost_mul)))
+
+func mount_recall_cost(pl: Dictionary, cost_mul: float) -> int:
+	return int(roundf(_recall_base(maxi(1, int(pl.get("level", 1))), cost_mul) * float(_sub(calc, "BALANCE").get("PET_RECALL", 0.5))))
+
+func shadow_level(soul: Dictionary) -> int:
+	if soul.get("lv", null) != null: return maxi(1, int(floorf(float(soul["lv"]))))
+	return maxi(1, int(_sub(soul, "stats").get("level", 1)))
+
+func _shadow_mp(soul: Dictionary, rate_key: String, cost_mul: float) -> float:
+	var mon := _sub(_sub(calc, "FUSION_MON"), str(soul.get("monster", "")))
+	if mon.is_empty(): return 0.0
+	var c := _sub(_sub(calc, "BALANCE"), "SHADOW_COST")
+	var grade_mul := 1.0 if str(mon.get("grade", "normal")) == "normal" else float(c.get("elite", 1.5))
+	return Formulas.ref("mp", float(shadow_level(soul))) * float(c.get(rate_key, 0.0)) * grade_mul * cost_mul
+
+func shadow_summon_cost(soul: Dictionary, cost_mul: float) -> int:
+	return maxi(1, int(roundf(_shadow_mp(soul, "summon", cost_mul))))
+
+## MP duy trì mỗi giây.
+func shadow_upkeep(soul: Dictionary, cost_mul: float) -> float:
+	return _shadow_mp(soul, "upkeep", cost_mul)
+
+## Các bóng trong đội hình (còn sống hoặc đã gục).
+func shadow_team(pl: Dictionary) -> Array:
+	var sh := _sub(pl, "shadows")
+	var act: Variant = sh.get("active", [])
+	var out: Array = []
+	if typeof(act) != TYPE_ARRAY: return out
+	for i in range(mini((act as Array).size(), 7)):
+		for soul in sh.get("roster", []):
+			if typeof(soul) == TYPE_DICTIONARY and int((soul as Dictionary).get("uid", -1)) == int((act as Array)[i]):
+				out.append(soul)
+				break
+	return out
+
+func shadow_any_down(pl: Dictionary) -> bool:
+	for soul in shadow_team(pl):
+		if bool((soul as Dictionary).get("dead", false)): return true
+	return false
+
+func shadow_dismiss(pl: Dictionary) -> void:
+	var sh := _sub(pl, "shadows")
+	if sh.is_empty(): return
+	sh["enabled"] = false
+	for soul in sh.get("roster", []):
+		if typeof(soul) == TYPE_DICTIONARY:
+			(soul as Dictionary).erase("hp")
+			(soul as Dictionary).erase("dead")
+
 ## Một con thú đồng hành ({} nếu không có).
 func mount(id: String) -> Dictionary:
 	var v: Variant = MOUNTS.get(id, {})

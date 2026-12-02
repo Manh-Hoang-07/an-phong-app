@@ -145,6 +145,7 @@ func _on_action_done(data: Dictionary, type: String) -> void:
 		var plid := _pickup_lid
 		_pickup_pending.erase(plid)
 		if data.has("error"):
+			w.loot.pause_auto_loot()
 			if str(data["error"]) == "Món đồ đã biến mất." and _loots.has(plid):
 				(_loots[plid] as Node).queue_free()
 				_loots.erase(plid)
@@ -166,7 +167,7 @@ func _on_action_done(data: Dictionary, type: String) -> void:
 	if type in ["change_map", "teleport", "die", "respawn_choice"]:
 		_reload_after_move(type == "die")
 		return
-	if type == "mount_set": _sync_pet()
+	if type in ["mount_set", "mount_recall", "summon_toggle", "summon_pick", "summon_recall", "shadow_toggle", "shadow_party", "shadow_recall"]: _sync_pet()
 	if _hud_node:
 		_hud_node.refresh_panel()
 		_hud_node.refresh_dialog()
@@ -278,7 +279,7 @@ func _on_players(msg: Dictionary) -> void:
 	if t in ["party", "party_inv", "trade", "trade_inv", "trade_end", "chlist"]:
 		Social.on_message(msg); return
 	# Chiến đấu do server tính: LifeSystem dựng lại trạng thái / hiệu ứng từ các gói này
-	if t in ["ps", "pb", "php", "pdie", "pheal", "cast_ok", "cast_no", "ast", "aact", "pslow", "bsh", "bsx", "bfx", "form_end"]:
+	if t in ["ps", "pb", "php", "pdie", "pheal", "cast_ok", "cast_no", "ast", "aact", "pslow", "bsh", "bsx", "bfx", "form_end", "shoff"]:
 		w.life.on_server_msg(msg); return
 	match t:
 		"room":

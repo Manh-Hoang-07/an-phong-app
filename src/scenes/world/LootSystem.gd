@@ -2,6 +2,9 @@ extends "res://src/scenes/world/WorldPart.gd"
 ## Tương tác trên bản đồ: NPC, cổng, đồ rơi, dịch chuyển, nhặt đồ.
 ## Hệ thống của World (w = World). Trạng thái riêng khai báo ngay dưới; trạng thái dùng chung đọc qua thuộc tính chuyển tiếp.
 
+# Trạng thái riêng
+var _auto_loot_at := 0
+
 # Trạng thái dùng chung (lưu ở World)
 var _mob_layer: Node2D:
 	get: return w._mob_layer if is_instance_valid(w._mob_layer) else null
@@ -82,6 +85,7 @@ func _update_interact() -> void:
 		_interact = {}
 		if _interact_mark != null and is_instance_valid(_interact_mark): _interact_mark.visible = false
 		return
+	_pet_auto_loot()
 	var foot := _player.position + Vector2(0, 30)
 	var best: Dictionary = _entities.nearest(foot) if _entities else {}
 	# Đồ rơi gần nhất (ưu tiên sau cổng, trước NPC)
@@ -116,6 +120,23 @@ func _update_interact() -> void:
 	if t == "npc": _hud_node.hint_once("npc", "Chạm nút Đánh để nói chuyện với NPC (mũi tên vàng).")
 	elif t == "loot": _hud_node.hint_once("loot", "Đứng gần đồ rơi và chạm nút Đánh để nhặt.")
 	elif t == "portal": _hud_node.hint_once("portal", "Chạm nút Đánh để qua cổng. Một số cổng cần hoàn thành nhiệm vụ.")
+
+## Thú đồng hành có nội tại tự nhặt (Sói Xám): mỗi lần một món trong tầm (cùng tầm như web).
+func _pet_auto_loot() -> void:
+	var now := Time.get_ticks_msec()
+	if now < _auto_loot_at or not _pickup_pending.is_empty() or not bool(Data.mount_passive(Game.player).get("loot", false)): return
+	var foot := _player.position + Vector2(0, 30)
+	for lid in _loots.keys():
+		var l: LootNode = _loots[lid]
+		if not is_instance_valid(l): continue
+		if absf(l.position.x - _player.position.x) <= 150.0 and absf((l.position.y + 14.0) - foot.y) <= 110.0:
+			_auto_loot_at = now + 400
+			_pickup(str(lid))
+			return
+
+## Nhặt hụt (túi đầy...): thú nghỉ một lúc, không thử dồn dập.
+func pause_auto_loot() -> void:
+	_auto_loot_at = Time.get_ticks_msec() + 15000
 
 func _do_interact() -> void:
 	if _interact.is_empty() or _dead or _changing: return

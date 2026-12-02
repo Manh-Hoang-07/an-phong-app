@@ -222,6 +222,13 @@ func recalc_stats() -> void:
 			var pa: Dictionary = _as_dict(pk.get("add", {}))
 			for k in pm.keys(): perk_mul[k] = float(perk_mul.get(k, 1.0)) * float(pm[k])
 			for k in pa.keys(): perk_add[k] = float(perk_add.get(k, 0.0)) + float(pa[k])
+	# Nội tại thú đồng hành đang theo (đi qua cùng trần như các nguồn khác)
+	var pet: Dictionary = Data.mount_passive(player)
+	perk_add["goldfind"] += float(pet.get("goldfind", 0.0))
+	perk_add["boss"] += float(pet.get("boss", 0.0))
+	perk_add["speed"] += float(pet.get("speed", 0.0))
+	perk_add["lifestealAdd"] += float(pet.get("lifesteal", 0.0))
+	if pet.has("def"): perk_mul["def"] *= 1.0 + float(pet["def"])
 	var skill_mul := 1.0 + float(spi) / (float(spi) + 150.0)
 	if float(eq["skill"]) != 0.0: skill_mul *= 1.0 + float(eq["skill"]) / 100.0
 	if float(perk_add["skill"]) != 0.0: skill_mul *= 1.0 + float(perk_add["skill"]) / 100.0
@@ -300,7 +307,7 @@ func patch_is_quiet(patch: Dictionary) -> bool:
 		return false
 	return true
 
-const PATCH_STAT_KEYS := ["points", "equip", "level", "school", "formChoice", "formActive", "fusion", "perks", "kyNguyen"]
+const PATCH_STAT_KEYS := ["points", "equip", "level", "school", "formChoice", "formActive", "fusion", "perks", "kyNguyen", "mounts", "pets"]
 
 func apply_patch(patch: Dictionary, quiet: bool = false, defer: bool = false) -> void:
 	if player.is_empty(): return

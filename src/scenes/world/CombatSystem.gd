@@ -656,8 +656,13 @@ func _cast(index: int) -> void:
 			if stype == "aoe" and float(sk.get("heal", 0.0)) > 0.0: _skill_heal(float(sk["heal"]))
 			if not custom_fx: _fxs.ring(_player.position + Vector2(float(_facing) * 70.0, 28), Color(1.0, 0.6, 0.3), 120.0, 0.5, 5.0)
 		"summon", "shadow_toggle", "shadow_command":
-			if stype == "summon": Net.action("summon_toggle", {}, {"silent": true})
-			elif stype == "shadow_toggle": Net.action("shadow_toggle", {}, {"silent": true})
+			# Đang gọi mà có con gục: gọi lại; không thì bật / thu hồi
+			if stype == "summon":
+				var son := bool(Game._as_dict(Game.player.get("summons", {})).get("enabled", false))
+				Net.action("summon_recall" if son and Data.summon_down(Game.player, Data.summon_choice(Game.player)) else "summon_toggle")
+			elif stype == "shadow_toggle":
+				var shon := bool(Game._as_dict(Game.player.get("shadows", {})).get("enabled", false))
+				Net.action("shadow_recall" if shon and Data.shadow_any_down(Game.player) else "shadow_toggle")
 			if not custom_fx: _fxs.ring(_player.position + Vector2(0, 28), Color(0.7, 0.5, 1.0), 80.0, 0.6, 4.0)
 	if stype != "dash" and float(sk.get("power", 0.0)) > 0.0:
 		_skill_damage(id, sk, stype, kind)

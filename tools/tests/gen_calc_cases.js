@@ -113,6 +113,14 @@ console.log('cases', out.length, 'errors', out.filter(x => x.error).length);
   }
 }
 fs.writeFileSync('D:/Source/AnPhong-App/.calc_cases.json', JSON.stringify(out));
+// 10. Noi tai thu dong hanh dang theo (con song / da guc)
+for (const id of Object.keys(G.MOUNTS)) {
+  for (const down of [false, true]) {
+    const p = mkPlayer('sat_thu', 60, { vit: 20, agi: 20 }, {}, { mounts: { owned: [id], summoned: [id] }, pets: down ? { [id]: { hp: 0, dead: true } } : {} });
+    out.push({ label: 'pet ' + id + (down ? ' guc' : ''), player: p, expected: G.calcStats(p, {}) });
+  }
+}
+fs.writeFileSync('D:/Source/AnPhong-App/.calc_cases.json', JSON.stringify(out));
 // Bo sung fx + passives de tools/tests/fx_check.gd so Game.special_fx / has_passive voi web
 for (const o of out) {
   if (!o.player) continue;

@@ -20,6 +20,7 @@ const BALANCE = {
   STONE_MUL: Array.from({ length: 10 }, (_, i) => G.stoneMul(setLv(i + 1))),
   UPGRADE_KILLS: G.UPGRADE_KILLS, UPGRADE_FAIL_FACTOR: G.UPGRADE_FAIL_FACTOR, GOLD: G.GOLD, STONE_VALUE: G.STONE_VALUE,
   COMPANION_FRAC: G.COMPANION_FRAC, SHADOW_FRAC: G.SHADOW_FRAC, COMPANION_EXP: G.COMPANION_EXP,
+  SHADOW_COST: G.SHADOW_COST, SUMMON_RECALL: G.SUMMON_RECALL, PET_RECALL: G.PET_RECALL,
   RESET_KILLS: 50, TELEPORT_KILLS: 8, CRIT_DMG_CAP: 120,
 };
 // Chỉ số khai báo của từng loài thú đồng hành (hệ số loài = chỉ số / trung bình các loài)
@@ -30,7 +31,10 @@ const pgear = {};
 for (const [k, v] of Object.entries(G.ITEMS)) if (v.kind === 'pet_gear') pgear[k] = G.petGearBonusOf(v);
 const mountAtk = {};
 for (const [k, v] of Object.entries(G.MOUNTS)) mountAtk[k] = v.atk || 1;
-const out = { PET_CURVE: G.PET_CURVE, PET_SKILLS: G.PET_SKILLS, SUMMONS: G.SUMMONS, SUMMON_SKILLS: G.SUMMON_SKILLS, MOUNT_ATK: mountAtk, WEAPON_TYPES: G.WEAPON_TYPES, FUSION_MON: fmon, FUSION: G.FUSION, BALANCE, MOUNT_STATS: mountStats, PET_GEAR: pgear, SCHOOL_EXTRA: sx,
+// Thú đồng hành: tỉ lệ đỡ thay chủ và nội tại theo loài
+const mountInfo = {};
+for (const [k, v] of Object.entries(G.MOUNTS)) mountInfo[k] = { guard: v.guard || 0, passive: v.passive || {}, passiveText: v.passiveText || '' };
+const out = { MOUNT_INFO: mountInfo, PET_CURVE: G.PET_CURVE, PET_SKILLS: G.PET_SKILLS, SUMMONS: G.SUMMONS, SUMMON_SKILLS: G.SUMMON_SKILLS, MOUNT_ATK: mountAtk, WEAPON_TYPES: G.WEAPON_TYPES, FUSION_MON: fmon, FUSION: G.FUSION, BALANCE, MOUNT_STATS: mountStats, PET_GEAR: pgear, SCHOOL_EXTRA: sx,
   QUALITY_MUL: G.QUALITY_MUL, SET_LEVELS: G.SET_LEVELS, SET_BONUS: G.SET_BONUS, SET_TIER_LOW: G.SET_TIER_LOW, SET_TIER_HIGH: G.SET_TIER_HIGH,
   SETS: G.SETS.map(s => ({ id: s.id, min: s.min, max: s.max, name: s.name })), PERKS: perks, KY_NGUYEN: ky, KY_FX: kyfx, REGEN: G.REGEN,
   NOVICE_CURVE: G.NOVICE_CURVE, EVOLUTION_MUL: G.EVOLUTION_MUL, STAMINA: G.STAMINA, SLOTS: G.SLOTS,

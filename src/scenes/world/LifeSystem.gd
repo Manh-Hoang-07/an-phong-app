@@ -282,6 +282,8 @@ func on_server_msg(msg: Dictionary) -> void:
 		"ast":
 			# Máu / MP / thể lực của thú và linh thú do server giữ
 			var pets: Dictionary = Game._as_dict(msg.get("pets", {}))
+			var active := Data.active_mount(Game.player)
+			var was_down := not active.is_empty() and Data.mount_down(Game.player, active)
 			if not pets.is_empty():
 				if typeof(Game.player.get("pets", null)) != TYPE_DICTIONARY: Game.player["pets"] = {}
 				for pid in pets.keys():
@@ -296,6 +298,29 @@ func on_server_msg(msg: Dictionary) -> void:
 					var ss: Dictionary = Game._as_dict((sm["states"] as Dictionary).get(sid, {}))
 					ss.merge(Game._as_dict(sum[sid]), true)
 					(sm["states"] as Dictionary)[sid] = ss
+			# Thú đồng hành gục / đứng dậy thì nội tại đổi: tính lại chỉ số
+			if not active.is_empty() and was_down != Data.mount_down(Game.player, active):
+				Game.recalc_stats()
+				_hud_dirty = true
+			# Máu / trạng thái gục của đội bóng
+			var shd: Dictionary = Game._as_dict(msg.get("sh", {}))
+			if not shd.is_empty():
+				for soul in Game._as_dict(Game.player.get("shadows", {})).get("roster", []):
+					if typeof(soul) != TYPE_DICTIONARY: continue
+					var sd := soul as Dictionary
+					var key := str(int(sd.get("uid", -1)))
+					if not shd.has(key): continue
+					var v: Array = shd[key]
+					if float(v[0]) < 0.0: sd.erase("hp")
+					else: sd["hp"] = float(v[0])
+					if int(v[1]) == 1: sd["dead"] = true
+					else: sd.erase("dead")
+				w.pets._sync_pet()   # bóng vừa gục: gỡ hình ngay
+		"shoff":
+			Data.shadow_dismiss(Game.player)
+			w.pets._sync_pet()
+			_hud_dirty = true
+			if _hud_node: _hud_node.refresh_panel()
 		"pslow":
 			_slow_until = maxi(_slow_until, now + int(msg.get("ms", 0)))
 			FloatText.spawn(_fx, _player.position + Vector2(0, -40), "Chậm!", Color(0.56, 0.88, 1.0), 14)

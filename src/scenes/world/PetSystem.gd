@@ -40,7 +40,7 @@ func _companion_ids() -> Array:
 	for id in ids:
 		var s := str(id)
 		if typeof(owned) == TYPE_ARRAY and (owned as Array).has(s) and not Data.mount(s).is_empty() and not out.has(s): out.append(s)
-	return out
+	return out.slice(0, 1)   # mỗi lần chỉ 1 thú đồng hành
 
 ## Chỉ số thú = đường cong thú theo cấp chủ × hệ số loài + trang bị thú (port companionStats).
 func _companion_stats(id: String) -> Dictionary:

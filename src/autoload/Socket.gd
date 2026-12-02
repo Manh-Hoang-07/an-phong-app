@@ -183,7 +183,7 @@ func _dispatch(m: Dictionary) -> void:
 		"chat": chat.emit(m)
 		"who", "join", "leave", "snap", "look", "msnap", "mspawn", "mhit", "mhp", "mdie", "mdel", "mresp", "mact", "sys", "chlist": players.emit(m)
 		# Chiến đấu do server tính: trạng thái người chơi, buff, bị đánh, chết, thú / linh thú, đạn trùm
-		"ps", "pb", "php", "pdie", "pheal", "cast_ok", "cast_no", "ast", "aact", "pslow", "bsh", "bsx", "bfx", "form_end": players.emit(m)
+		"ps", "pb", "php", "pdie", "pheal", "cast_ok", "cast_no", "ast", "aact", "pslow", "bsh", "bsx", "bfx", "form_end", "shoff": players.emit(m)
 		"party", "party_inv", "trade", "trade_inv", "trade_end": players.emit(m)
 		_: pass
 

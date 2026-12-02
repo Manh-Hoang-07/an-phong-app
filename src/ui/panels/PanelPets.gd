@@ -50,6 +50,7 @@ func build_mount() -> Control:
 	var th5lv := int((th5v as Dictionary).get("lv", 0)) if typeof(th5v) == TYPE_DICTIONARY else int(th5v)
 	var can_summon := th5lv > 0
 	var enabled := bool(summons.get("enabled", false))
+	vb.add_child(T.label("Linh thú đỡ thay chủ một phần sát thương và bị quái phản đòn. Gục thì trả MP để gọi lại.", T.FS_S, T.C_MUTED))
 	var toggle := W.action_button("Tắt linh thú" if enabled else "Bật linh thú", func(): act("summon_toggle", {}), not can_summon)
 	if not can_summon: toggle.tooltip_text = "Cần học kỹ năng Triệu Hồi Linh Thú (th5) từ sách kỹ năng."
 	vb.add_child(toggle)
@@ -62,6 +63,7 @@ func build_mount() -> Control:
 		var sid := str(mid)
 		var picked := sid == choice
 		var on := enabled and picked
+		var down := Data.summon_down(pl, sid)
 		var st := _summon_stats(pl, sid)
 		var card := _vb(6)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -71,12 +73,16 @@ func build_mount() -> Control:
 		head.add_child(_pet_avatar(sid, 56))
 		var tc := _vb(2)
 		tc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tc.add_child(T.label("%s · cấp %d%s" % [str(m.get("name", sid)), int(st["lv"]), " · đang theo chủ" if on else ""], T.FS_M, T.C_GOLD if on else T.C_TEXT, true))
+		tc.add_child(T.label("%s · cấp %d%s" % [str(m.get("name", sid)), int(st["lv"]), " · đã gục" if down else (" · đang theo chủ" if on else "")], T.FS_M, T.C_RED if down else (T.C_GOLD if on else T.C_TEXT), true))
 		tc.add_child(T.label(str(m.get("desc", "")), T.FS_S, T.C_MUTED))
+		tc.add_child(T.label("Đỡ thay chủ %d%% sát thương" % int(roundf(float(m.get("guard", 0.0)) * 100.0)), T.FS_S, T.C_GOLD))
 		tc.add_child(T.label("HP %d · MP %d · STA %d · Công %d · Thủ %d" % [int(st["maxHp"]), int(st["maxMp"]), int(st["maxSta"]), int(st["atk"]), int(st["def"])], T.FS_S, T.C_TEXT))
 		head.add_child(tc)
-		head.add_child(W.action_button("Đang dùng" if picked else ("Đổi sang" if enabled else "Chọn"), func(): act("summon_pick", {"id": sid}), picked))
+		head.add_child(_fixed_button(W.action_button("Đang dùng" if picked else ("Đổi sang" if enabled else "Chọn"), func(): act("summon_pick", {"id": sid}), picked)))
 		card.add_child(head)
+		if on and down:
+			var rc := Data.summon_recall_cost(pl, sid, float(Game.stats.get("costMul", 1.0)))
+			card.add_child(W.action_button("Gọi lại · %d MP" % rc, func(): act("summon_recall", {})))
 		if on:
 			var cur: Dictionary = states.get(sid, {}) if typeof(states.get(sid, null)) == TYPE_DICTIONARY else {}
 			card.add_child(W.bar("HP", int(cur.get("hp", st["maxHp"])), int(st["maxHp"]), T.C_GREEN))
@@ -119,13 +125,14 @@ func build_companion() -> Control:
 	if owned.is_empty():
 		vb.add_child(_empty("Bạn chưa có thú đồng hành.\nNhận thú qua mã quà tặng hoặc sự kiện.", "pet"))
 		return vb
-	vb.add_child(T.label("Thú đi theo và đánh cùng bạn. Chỉ số cố định theo loài, mạnh lên nhờ trang bị thú. Triệu hồi tốn 10 MP.", T.FS_S, T.C_MUTED))
+	vb.add_child(T.label("Mỗi lần gọi 1 thú (tốn 10 MP). Thú đánh quái bạn đang đánh, đỡ thay một phần sát thương. Nội tại có tác dụng khi thú còn sống; gục thì trả MP gọi lại.", T.FS_S, T.C_MUTED))
 	var pets: Dictionary = pl.get("pets", {}) if typeof(pl.get("pets", {})) == TYPE_DICTIONARY else {}
 	var skill_map: Dictionary = mounts.get("skills", {}) if typeof(mounts.get("skills", {})) == TYPE_DICTIONARY else {}
 	var pet_skills: Dictionary = Data.calc.get("PET_SKILLS", {})
 	for mid in owned:
 		var sid := str(mid)
-		var active := sid in summoned
+		var active := Data.active_mount(pl) == sid
+		var down := active and Data.mount_down(pl, sid)
 		var m := Data.mount(sid)
 		var st := _companion_stats(pl, sid)
 		var card := _vb(6)
@@ -141,7 +148,8 @@ func build_companion() -> Control:
 		tc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tc.custom_minimum_size = Vector2(120, 0)
 		tc.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		tc.add_child(T.label(Data.mount_name(sid) + (" · đã triệu hồi" if active else ""), T.FS_L, T.C_GOLD if active else T.C_TEXT, true))
+		tc.add_child(T.label(Data.mount_name(sid) + (" · đã gục" if down else (" · đang theo" if active else "")), T.FS_L, T.C_RED if down else (T.C_GOLD if active else T.C_TEXT), true))
+		tc.add_child(T.label("✦ " + str(Data.mount_info(sid).get("passiveText", "")), T.FS_S, T.C_GOLD))
 		if not m.is_empty(): tc.add_child(T.label(str(m.get("desc", "")), T.FS_S, T.C_MUTED))
 		tc.add_child(T.label("HP %d · Công %d · Thủ %d · MP %d" % [int(st["maxHp"]), int(st["atk"]), int(st["def"]), int(st["maxMp"])], T.FS_S, T.C_TEXT))
 		head.add_child(tc)
@@ -160,6 +168,9 @@ func build_companion() -> Control:
 		pb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		head.add_child(pb)
 		card.add_child(head)
+		if down:
+			var mc := Data.mount_recall_cost(pl, float(Game.stats.get("costMul", 1.0)))
+			card.add_child(W.action_button("Gọi lại · %d MP" % mc, func(): act("mount_recall", {})))
 		if active:
 			var cur: Dictionary = pets.get(sid, {}) if typeof(pets.get(sid, null)) == TYPE_DICTIONARY else {}
 			card.add_child(W.bar("HP", int(cur.get("hp", st["maxHp"])), int(st["maxHp"]), T.C_GREEN))
@@ -351,24 +362,65 @@ func _pet_gear_picker(pl: Dictionary, mid: String, slot: String, cur_id: String)
 	pc.add_child(inner)
 	return pc
 
+## Nút trong hàng ngang: giữ bề ngang cố định, không để chữ xuống dòng thành cột cao.
+func _fixed_button(b: Button) -> Button:
+	b.custom_minimum_size = Vector2(124, 40)
+	b.autowrap_mode = TextServer.AUTOWRAP_OFF
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return b
+
+## Máu tối đa của một bóng (khớp G.shadowStats).
+func _shadow_max_hp(soul: Dictionary) -> float:
+	var mons: Variant = Data.calc.get("FUSION_MON", {})
+	var mon: Variant = (mons as Dictionary).get(str(soul.get("monster", "")), {}) if typeof(mons) == TYPE_DICTIONARY else {}
+	if typeof(mon) != TYPE_DICTIONARY or (mon as Dictionary).is_empty(): return 0.0
+	return float(Formulas.shadow_stats(mon, Data.shadow_level(soul)).get("hp", 0))
+
 func build_shadows() -> Control:
 	var vb := _vb()
 	var sh: Dictionary = p().get("shadows", {})
 	var roster: Array = sh.get("roster", [])
 	var active: Array = sh.get("active", [])
-	vb.add_child(W.action_button("Gọi / giải trừ đội bóng", func(): act("shadow_toggle", {})))
+	var pl := p()
+	var cost_mul := float(Game.stats.get("costMul", 1.0))
+	var enabled := bool(sh.get("enabled", false))
+	var team := Data.shadow_team(pl)
+	var summon_team: Array = team if not team.is_empty() else roster.slice(0, 7)
+	var summon_cost := 0
+	for soul in summon_team: summon_cost += Data.shadow_summon_cost(soul, cost_mul)
+	var upkeep := 0.0
+	var down_count := 0
+	var recall_cost := 0
+	for soul in team:
+		if enabled and bool((soul as Dictionary).get("dead", false)):
+			down_count += 1
+			recall_cost += Data.shadow_summon_cost(soul, cost_mul)
+		else:
+			upkeep += Data.shadow_upkeep(soul, cost_mul)
+	vb.add_child(T.label("Gọi bóng tốn MP, duy trì tốn MP mỗi giây (cạn thì cả đội tan). Quái phản đòn bóng; bóng gục phải trả MP gọi lại.", T.FS_S, T.C_MUTED))
+	vb.add_child(W.chip_row([["Đang theo" if enabled else "Đang giải trừ", T.C_GREEN if enabled else T.C_MUTED], ["Duy trì  %.1f MP/giây" % upkeep, T.C_BLUE]]))
+	vb.add_child(W.action_button("Giải trừ đội bóng" if enabled else "Gọi đội bóng · %d MP" % summon_cost, func(): act("shadow_toggle", {})))
+	if down_count > 0:
+		vb.add_child(W.action_button("Gọi lại %d bóng gục · %d MP" % [down_count, recall_cost], func(): act("shadow_recall", {})))
 	if roster.is_empty(): vb.add_child(_empty("Chưa có bóng ma. Hạ quái để thu thập."))
 	for s in roster:
 		if typeof(s) != TYPE_DICTIONARY: continue
 		var sd := s as Dictionary
 		var uid := int(sd.get("uid", 0))
 		var on := uid in active
-		var h := W.list_row(null, "%s · Lv%d" % [W.monster_name(str(sd.get("monster", ""))), int(sd.get("lv", 1))], "Trong đội" if on else "Nghỉ", T.C_GOLD if on else T.C_TEXT)
-		h.add_child(W.action_button("Bỏ khỏi đội" if on else "Đưa vào đội", func(): act("shadow_party", {"uid": uid})))
+		var down := on and enabled and bool(sd.get("dead", false))
+		var state := "Nghỉ"
+		if on: state = "Trong đội"
+		if on and enabled:
+			var mx := float(_shadow_max_hp(sd))
+			state = "Đã gục" if down else "Máu %d/%d" % [int(roundf(float(sd.get("hp", mx)))), int(mx)]
+		var cost_line := "Gọi %d MP · duy trì %.1f MP/giây" % [Data.shadow_summon_cost(sd, cost_mul), Data.shadow_upkeep(sd, cost_mul)]
+		var h := W.list_row(null, "%s · Lv%d" % [W.monster_name(str(sd.get("monster", ""))), Data.shadow_level(sd)], "%s · %s" % [state, cost_line], T.C_RED if down else (T.C_GOLD if on else T.C_TEXT))
+		h.add_child(_fixed_button(W.action_button("Bỏ khỏi đội" if on else "Đưa vào đội", func(): act("shadow_party", {"uid": uid}))))
 		var do_rel := func(): act("shadow_release", {"uid": uid})
 		var rel := W.action_button("Giải phóng", func():
 			host.confirm("Giải phóng bóng ma?", "%s sẽ biến mất vĩnh viễn." % W.monster_name(str(sd.get("monster", ""))), "Giải phóng", do_rel, true))
 		rel.add_theme_color_override("font_color", T.C_RED)
-		h.add_child(rel)
+		h.add_child(_fixed_button(rel))
 		vb.add_child(W.card_row(h))
 	return vb

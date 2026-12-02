@@ -1,4 +1,19 @@
 {
+  "MOUNT_INFO": {
+    "soi_xam": {
+      "guard": 0.08,
+      "passive": {"loot": true, "goldfind": 10},
+      "passiveText": "Tự nhặt đồ rơi quanh người · +10% vàng"
+    },
+    "than_lan": {
+      "guard": 0.15,
+      "passive": {"def": 0.05},
+      "passiveText": "Đỡ thay 15% sát thương · +5% phòng thủ"
+    },
+    "soi_tuyet": {"guard": 0.08, "passive": {"speed": 15}, "passiveText": "+15 tốc độ chạy"},
+    "hac_may": {"guard": 0.08, "passive": {"boss": 6}, "passiveText": "+6% sát thương lên thủ lĩnh và trùm"},
+    "ky_lan": {"guard": 0.08, "passive": {"lifesteal": 2}, "passiveText": "+2% hút máu"}
+  },
   "PET_CURVE": {
     "hp": [
       [1, 60],
@@ -49,7 +64,7 @@
       "cooldown": 1800,
       "range": 74,
       "mult": 1.35,
-      "desc": "Cắn mục tiêu gần nhất."
+      "desc": "Đánh một mục tiêu, rẻ và nhanh."
     },
     "pounce": {
       "name": "Vồ Mồi",
@@ -58,8 +73,9 @@
       "sta": 14,
       "cooldown": 3600,
       "range": 115,
-      "mult": 1.9,
-      "desc": "Vồ tới mục tiêu và gây sát thương lớn."
+      "mult": 2.4,
+      "slow": 1.5,
+      "desc": "Đòn lớn vào một mục tiêu, làm chậm 1,5 giây."
     },
     "howl": {
       "name": "Gầm Hống",
@@ -68,8 +84,9 @@
       "sta": 20,
       "cooldown": 6000,
       "range": 150,
-      "mult": 1.25,
-      "desc": "Tiếng gầm dồn sức vào đòn đánh."
+      "mult": 1.8,
+      "radius": 140,
+      "desc": "Gây sát thương lan quanh mục tiêu."
     }
   },
   "SUMMONS": {
@@ -82,6 +99,7 @@
       "atk": 1,
       "def": 1,
       "aspd": 1,
+      "guard": 0.15,
       "desc": "Cân bằng, nhanh nhẹn."
     },
     "linh_hac": {
@@ -93,6 +111,7 @@
       "atk": 1.05,
       "def": 0.8,
       "aspd": 1.15,
+      "guard": 0.15,
       "desc": "Đánh nhanh nhưng mỏng máu."
     },
     "linh_than": {
@@ -104,6 +123,7 @@
       "atk": 0.95,
       "def": 1.25,
       "aspd": 1,
+      "guard": 0.3,
       "desc": "Khỏe, chuyên đỡ đòn."
     },
     "linh_ky": {
@@ -115,6 +135,7 @@
       "atk": 1.2,
       "def": 0.9,
       "aspd": 1,
+      "guard": 0.15,
       "desc": "Sát thương cao nhất."
     }
   },
@@ -601,6 +622,9 @@
     "COMPANION_FRAC": 0.7,
     "SHADOW_FRAC": {"atk": 0.38, "hp": 0.15, "def": 0.06, "mp": 0.15, "sta": 0.15},
     "COMPANION_EXP": {"summon": 60, "shadow": 25, "pow": 1.5},
+    "SHADOW_COST": {"summon": 0.04, "upkeep": 0.0015, "elite": 1.5},
+    "SUMMON_RECALL": {"mp": 0.1, "min": 40},
+    "PET_RECALL": 0.5,
     "RESET_KILLS": 50,
     "TELEPORT_KILLS": 8,
     "CRIT_DMG_CAP": 120
