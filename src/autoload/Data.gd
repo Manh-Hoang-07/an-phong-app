@@ -491,16 +491,101 @@ func side_available(player: Dictionary, q: Dictionary) -> bool:
 		var sk := skill(skid)
 		if sk.is_empty() or str(player.get("school", "")).is_empty() or not available_skills(player).has(skid): return false
 		if skill_learned_lv(player, skid) > 0 or int(player.get("level", 1)) < int(sk.get("level", 1)): return false
+	# Khảo hạch tuyệt kỹ: đã có class, đủ cấp tuyệt kỹ, chưa học nó
+	var ult := str(q.get("teaches", ""))
+	if not ult.is_empty():
+		var us := skill(ult)
+		if us.is_empty() or str(player.get("school", "")).is_empty(): return false
+		if skill_learned_lv(player, ult) > 0 or int(player.get("level", 1)) < int(us.get("level", 1)): return false
+	if bool(q.get("secret", false)) and hidden_npc_unlocked(player): return false
+	if typeof(q.get("gate", null)) == TYPE_DICTIONARY:
+		for l in side_gate_lines(player, q):
+			if not bool(l[1]): return false
+		return true
+	for r in (q.get("req", []) if typeof(q.get("req", [])) == TYPE_ARRAY else []):
+		if not side_req_done(player, str(r)) and not _side_taught(player, str(r)): return false
+	return true
+
+## Mắt xích trước coi như đã qua nếu tuyệt kỹ của nó đã học bằng đường khác.
+func _side_taught(player: Dictionary, id: String) -> bool:
+	var ult := str(quest_by_id(id).get("teaches", ""))
+	return not ult.is_empty() and skill_learned_lv(player, ult) > 0
+
+func side_req_done(player: Dictionary, id: String) -> bool:
+	return quest_done(player, id) if _quest_idx.has(id) else side_done(player, id)
+
+## Điều kiện nhận của phụ tuyến có `gate`: [[mô tả, đã đạt]] — khớp G.sideGateLines.
+func side_gate_lines(player: Dictionary, q: Dictionary, now_ms: int = -1) -> Array:
+	var g: Dictionary = q.get("gate", {}) if typeof(q.get("gate", {})) == TYPE_DICTIONARY else {}
+	var out: Array = []
+	if g.has("level"):
+		var lv := int(player.get("level", 1))
+		out.append(["Đạt cấp %d (đang cấp %d)" % [int(g["level"]), lv], lv >= int(g["level"])])
+	if g.has("rank"):
+		var order := const_arr("RANK_ORDER")
+		out.append(["Hạng thợ săn %s (đánh giá ở Hội trưởng Khải)" % str(g["rank"]), maxi(0, order.find(str(player.get("rank", "E")))) >= order.find(str(g["rank"]))])
 	for r in (q.get("req", []) if typeof(q.get("req", [])) == TYPE_ARRAY else []):
 		var rs := str(r)
-		var ok: bool = quest_done(player, rs) if _quest_idx.has(rs) else side_done(player, rs)
-		if not ok: return false
-	return true
+		var rq := quest_by_id(rs)
+		var text := "Xong chính tuyến \"%s\"" % str(rq.get("name", rs)) if _quest_idx.has(rs) \
+			else "Xong phụ tuyến \"%s\" của %s" % [str(rq.get("name", rs)), str(npc(str(rq.get("npc", ""))).get("name", ""))]
+		out.append([text, side_req_done(player, rs)])
+	if bool(g.get("diligence", false)):
+		for pair in [["day", "ngày liên tiếp làm đủ 3 nhiệm vụ ngày"], ["week", "tuần liên tiếp nhận đủ 2 thưởng tuần"]]:
+			var s := streak_state(player, str(pair[0]), now_ms)
+			var need := int(s["need"])
+			out.append(["%d %s: %d/%d" % [need, str(pair[1]), need if bool(s["done"]) else int(s["streak"]), need], bool(s["done"])])
+	return out
+
+# ---------------------------------------------------------------- Người Gác Màn (NPC ẩn) và chuỗi chăm chỉ
+const HIDDEN_NPC := "npc_an"
+const VN_OFFSET_MS := 7 * 3600 * 1000
+const DAY_MS := 86400000
+
+func hidden_npc_unlocked(player: Dictionary) -> bool:
+	var adv: Variant = player.get("advancement", {})
+	if typeof(adv) != TYPE_DICTIONARY: return false
+	var unl: Variant = (adv as Dictionary).get("unlocked", {})
+	return typeof(unl) == TYPE_DICTIONARY and bool((unl as Dictionary).get(HIDDEN_NPC, false))
+
+## Hiện trên bản đồ: đã mở vĩnh viễn, hoặc đang đi gặp theo lời giới thiệu.
+func hidden_npc_visible(player: Dictionary) -> bool:
+	return hidden_npc_unlocked(player) or side_active(player, "bm-2")
+
+## Ngày theo giờ Việt Nam, dạng 2026-11-04 (G.dailyDate).
+func daily_date(ms: int) -> String:
+	return Time.get_date_string_from_unix_time(floori((ms + VN_OFFSET_MS) / 1000.0))
+
+## Tuần ISO theo giờ Việt Nam, dạng 2026-W45 (G.weekKey).
+func week_key(ms: int) -> String:
+	var day_no := floori(float(ms + VN_OFFSET_MS) / DAY_MS)
+	var wd := int(Time.get_date_dict_from_unix_time(day_no * 86400)["weekday"])   # 0 = Chủ nhật
+	var thu := (day_no + 4 - (7 if wd == 0 else wd)) * 86400
+	var y := int(Time.get_date_dict_from_unix_time(thu)["year"])
+	var jan1 := int(Time.get_unix_time_from_datetime_dict({"year": y, "month": 1, "day": 1}))
+	return "%d-W%02d" % [y, floori((thu - jan1) / 86400.0 / 7.0) + 1]
+
+## Trạng thái một chuỗi chăm chỉ ("day" | "week"): {streak, need, done, counted} — khớp G.streakState.
+func streak_state(player: Dictionary, kind: String, now_ms: int = -1) -> Dictionary:
+	if now_ms < 0: now_ms = int(Time.get_unix_time_from_system() * 1000.0)
+	var all: Variant = player.get("diligence", {})
+	var raw_s: Variant = (all as Dictionary).get(kind, {}) if typeof(all) == TYPE_DICTIONARY else {}
+	var s: Dictionary = raw_s if typeof(raw_s) == TYPE_DICTIONARY else {}
+	var weekly := kind == "week"
+	var span := DAY_MS * (7 if weekly else 1)
+	var last := str(s.get("last", "")) if s.get("last", null) != null else ""
+	var counted := not last.is_empty() and last == (week_key(now_ms) if weekly else daily_date(now_ms))
+	var alive := counted or (not last.is_empty() and last == (week_key(now_ms - span) if weekly else daily_date(now_ms - span)))
+	var need := int(const_dict("DILIGENCE").get("weeks" if weekly else "days", 4 if weekly else 30))
+	return {"streak": int(s.get("streak", 0)) if alive else 0, "need": need, "done": bool(s.get("done", false)), "counted": counted}
 
 ## NPC có đang xuất hiện ở map này với tiến độ cốt truyện hiện tại không (giống G.npcHere của web).
 func npc_here(player: Dictionary, map_id: String, npc_id: String) -> bool:
 	var nd := npc(npc_id)
 	if nd.is_empty(): return false
+	if npc_id == HIDDEN_NPC:
+		var here: Variant = map_def(map_id).get("npcs", {})
+		return typeof(here) == TYPE_DICTIONARY and (here as Dictionary).values().has(npc_id) and hidden_npc_visible(player)
 	var ap: Variant = nd.get("appear", null)
 	if typeof(ap) != TYPE_DICTIONARY: return true
 	var ranges: Variant = (ap as Dictionary).get(map_id, null)

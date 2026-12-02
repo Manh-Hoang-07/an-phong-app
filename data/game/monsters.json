@@ -68,12 +68,7 @@
       "speed": 80,
       "respawn": 8,
       "look": "wolf",
-      "drops": [
-        ["binh_mau_nho", 0.15],
-        ["the_bai_minh", 0.4, null, "p1-1"],
-        ["hang_that_lac", 0.25, null, "p2"],
-        ["da_cuong_hoa", 0.167]
-      ],
+      "drops": [["binh_mau_nho", 0.15], ["hang_that_lac", 0.25, null, "p2"], ["da_cuong_hoa", 0.167]],
       "gear": [
         0.05,
         [
@@ -132,12 +127,7 @@
       "respawn": 10,
       "look": "spider",
       "sprite": "ff_skeleton",
-      "drops": [
-        ["tinh_the_xanh", 0.5, "q8"],
-        ["binh_nl_vua", 0.08],
-        ["doan_kiem_ga", 0.45, null, "p1-2"],
-        ["da_cuong_hoa", 0.194]
-      ],
+      "drops": [["tinh_the_xanh", 0.5, "q8"], ["binh_nl_vua", 0.08], ["da_cuong_hoa", 0.194]],
       "gear": [
         0.06,
         [
@@ -188,8 +178,6 @@
       "drops": [
         ["manh_ao_tho_san", 0.5, "c2q3"],
         ["binh_mau_vua", 0.1],
-        ["khan_binh_minh", 0.4, null, "p1-3"],
-        ["thao_duoc_do", 0.4, null, "p5-1"],
         ["chia_khoa_kho", 0.3, null, "p3"],
         ["da_cuong_hoa_trung", 0.07]
       ],
@@ -218,8 +206,6 @@
         ["manh_ao_tho_san", 0.4, "c2q3"],
         ["binh_mau_vua", 0.12],
         ["binh_nl_vua", 0.1],
-        ["khan_binh_minh", 0.4, null, "p1-3"],
-        ["thao_duoc_do", 0.45, null, "p5-1"],
         ["chia_khoa_kho", 0.3, null, "p3"],
         ["da_cuong_hoa_trung", 0.077]
       ],

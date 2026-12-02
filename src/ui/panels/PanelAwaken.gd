@@ -75,7 +75,7 @@ func build_form() -> Control:
 	# --- Cách mở khóa
 	var guide := _vb(3)
 	guide.add_child(T.label("Cách mở khóa", T.FS_S, T.C_MUTED, true))
-	guide.add_child(T.label("1. Ở Tân Đô, mở chat gõ \"npc an\" để gọi Người Gác Màn.\n2. Đạt đủ cấp, nhận thử thách (hạ quái) rồi quay lại trả.\n3. Dùng Sách Biến Hình trong Túi để mở khóa Ấn.", 12, T.C_TEXT))
+	guide.add_child(T.label("1. Được Lữ khách bí ẩn giới thiệu, rồi gặp Người Gác Màn ở Tân Đô I.\n2. Đạt đủ cấp, nhận thử thách (hạ quái) rồi quay lại trả.\n3. Dùng Sách Biến Hình trong Túi để mở khóa Ấn.", 12, T.C_TEXT))
 	vb.add_child(W.card_row(guide))
 	return vb
 

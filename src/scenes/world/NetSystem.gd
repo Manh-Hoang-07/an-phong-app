@@ -246,9 +246,6 @@ func _on_event(ev: Dictionary) -> void:
 func _on_chat(text: String) -> void:
 	var t := text.strip_edges()
 	if t.is_empty(): return
-	if t.to_lower() in ["npc an", "ncp an"]:
-		Net.action("hidden_chat", {"text": t})
-		return
 	if t.begins_with("/map"): _hud_node.open_panel("map"); return
 	if t.begins_with("/shop"): _hud_node.open_panel("shop", {"npc": _nearest_shop_npc()}); return
 	if t.begins_with("/npc"): _hud_node.open_panel("npc", {"id": _nearest_npc()}); return

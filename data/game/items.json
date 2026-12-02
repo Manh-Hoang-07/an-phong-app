@@ -448,30 +448,6 @@
       "stack": true,
       "desc": "Lõi năng lượng của Cổng hạng D, vẫn còn đập như tim sống."
     },
-    "the_bai_minh": {
-      "name": "Thẻ bài của Minh",
-      "kind": "quest",
-      "stack": true,
-      "desc": "Thẻ bài thợ săn đã sờn, khắc tên Minh — đồng đội cũ của Vy."
-    },
-    "doan_kiem_ga": {
-      "name": "Đoạn kiếm gãy",
-      "kind": "quest",
-      "stack": true,
-      "desc": "Phần lưỡi kiếm gãy của đội Bình Minh, còn vương băng."
-    },
-    "khan_binh_minh": {
-      "name": "Khăn Bình Minh",
-      "kind": "quest",
-      "stack": true,
-      "desc": "Chiếc khăn đỏ sẫm của đội Bình Minh, lẫn trong bùn đầm lầy."
-    },
-    "thao_duoc_do": {
-      "name": "Thảo dược đỏ",
-      "kind": "quest",
-      "stack": true,
-      "desc": "Loại cỏ chỉ mọc nơi nước nhiễm đỏ, nguyên liệu chữa bệnh của Lan."
-    },
     "doc_to_dac": {
       "name": "Độc tố đặc",
       "kind": "quest",

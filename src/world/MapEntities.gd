@@ -117,12 +117,12 @@ func _zone_floor_row(grid: Array, rows: int, cols: int, c: int) -> int:
 		if ok: return r
 	return -1
 
-## Ẩn / hiện NPC theo tiến độ cốt truyện (appear) — giống web. npc_an do World quản lý riêng.
+## Ẩn / hiện NPC theo tiến độ cốt truyện (appear) và điều kiện của NPC ẩn — giống web.
 func refresh_visibility(player: Dictionary, map_id: String) -> void:
 	for n in npcs:
 		var id := str(n["id"])
 		var show := true
-		if id != "npc_an" and id != "khu_su": show = Data.npc_here(player, map_id, id)
+		if id != "khu_su": show = Data.npc_here(player, map_id, id)
 		(n["node"] as Node2D).visible = show
 
 ## Hình NPC: ảnh gốc (nếu có) hoặc hình vẽ của web; chân ở (0,0), căn giữa theo chiều ngang.
@@ -200,20 +200,6 @@ func _add_npc(id: String, foot: Vector2) -> void:
 	tw.tween_property(mark, "position:y", -106.0, 0.5)
 	tw.tween_property(mark, "position:y", -100.0, 0.5)
 	npcs.append({"id": id, "pos": foot, "node": n, "role": role, "qmark": qm, "icon": icon_spr})
-
-func has_npc(id: String) -> bool:
-	for n in npcs:
-		if str(n["id"]) == id: return true
-	return false
-
-func spawn_npc(id: String, foot: Vector2) -> void:
-	if not has_npc(id): _add_npc(id, foot)
-
-func remove_npc(id: String) -> void:
-	for i in range(npcs.size() - 1, -1, -1):
-		if str(npcs[i]["id"]) == id:
-			(npcs[i]["node"] as Node).queue_free()
-			npcs.remove_at(i)
 
 ## Cập nhật dấu "!" / "?" theo nhiệm vụ chính hiện tại: chỉ NPC giao nhiệm vụ mới có dấu (giống web).
 func set_quest_marks(quest_npc: String, state: String) -> void:

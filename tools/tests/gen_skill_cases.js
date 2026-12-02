@@ -14,7 +14,7 @@ const normals = (school) => Object.keys(G.SKILLS).filter((id) => { const s = G.S
   .sort((a, b) => G.SKILLS[a].level - G.SKILLS[b].level);
 const ults = (school) => Object.keys(G.SKILLS).filter((id) => { const s = G.SKILLS[id]; return s.ult && !s.superUlt && G.ultFits({ school }, s); });
 
-const out = { gear: [], caps: [], side: [], block: [], cost: [], reward: [] };
+const out = { gear: [], caps: [], side: [], block: [], cost: [], reward: [], gate: [], streak: [] };
 
 // ---- Giới hạn học
 for (const [expN, expU] of [[0, 0], [1, 0], [2, 1], [9, 9], [0, 1]]) {
@@ -45,7 +45,7 @@ for (const [name, equip, level] of gearCases) {
 }
 
 // ---- Nhiệm vụ học kỹ năng khả dụng
-const sideCase = (name, p) => out.side.push({ name, player: p, expected: G.SIDE_QUESTS.filter((q) => q.skill && G.sideAvailable(p, q.id)).map((q) => q.id).sort() });
+const sideCase = (name, p) => out.side.push({ name, player: p, expected: G.SIDE_QUESTS.filter((q) => (q.skill || q.teaches) && G.sideAvailable(p, q.id)).map((q) => q.id).sort() });
 sideCase('Pháp Sư cấp 12', mkPlayer('phap_su', 12));
 sideCase('Pháp Sư cấp 45', mkPlayer('phap_su', 45));
 sideCase('Pháp Sư cấp 45 đã học 2 chiêu', mkPlayer('phap_su', 45, { skills: { tn1: 2, tn2: 1 } }));
@@ -56,6 +56,19 @@ sideCase('Toàn Năng cấp 45 (mọi kỹ năng thường)', mkPlayer('toan_nan
 sideCase('chưa chọn class', mkPlayer('', 45));
 sideCase('chưa qua q6', mkPlayer('phap_su', 45, { quest: { step: stepOf('q5'), state: 'none', progress: {} } }));
 sideCase('Pháp Sư cấp 45 đầy ô học vẫn thấy nhiệm vụ', mkPlayer('phap_su', 45, { skills: Object.fromEntries(normals('phap_su').slice(0, 5).map((id) => [id, 1])) }));
+
+// ---- Khảo hạch tuyệt kỹ ở Sư phụ: cấp, class, đã học, chuỗi
+const late = (level, extra = {}) => mkPlayer('phap_su', level, Object.assign({ quest: { step: stepOf('c6q8') + 1, state: 'none', progress: {} } }, extra));
+const done = (...ids) => ({ side: { done: ids, active: {} } });
+sideCase('khảo hạch: cấp 24 chưa đủ', late(24));
+sideCase('khảo hạch: cấp 25', late(25));
+sideCase('khảo hạch: đã học tuyệt kỹ I', late(60, { skills: { ulChung1: 1 } }));
+sideCase('khảo hạch: xong I', late(60, done('ut-1')));
+sideCase('khảo hạch: xong I, II', late(60, done('ut-1', 'ut-2')));
+sideCase('khảo hạch: xong cả ba', late(60, done('ut-1', 'ut-2', 'ut-3')));
+sideCase('khảo hạch: học I, II bằng đường khác', late(60, { skills: { ulChung1: 1, ulChung2: 1 } }));
+sideCase('khảo hạch: chưa có class', mkPlayer('', 60, { quest: { step: stepOf('c6q8') + 1, state: 'none', progress: {} } }));
+sideCase('khảo hạch: chưa tới chương', mkPlayer('phap_su', 60, { quest: { step: stepOf('c3q10'), state: 'none', progress: {} } }));
 
 // ---- Điều kiện khảm / tháo
 const inst = (id, extra = {}) => Object.assign({ id, q: 3, roll: 1, aff: [], plus: 0 }, extra);
@@ -79,6 +92,42 @@ for (const [lv, q] of [[5, 2], [31, 3], [91, 4]]) {
 // ---- Thưởng nhiệm vụ ngày / tuần theo làng
 for (const map of Object.keys(G.MAPS).filter((m) => G.MAPS[m].village)) {
   for (const level of [10, 50, 100]) out.reward.push({ map, level, daily: G.dailyReward(level, map), weekly: G.weeklyReward(level, map) });
+}
+
+// ---- Người Gác Màn: điều kiện giới thiệu, NPC ẩn hiện / mở
+const met = () => ({ day: { last: null, streak: 30, done: true }, week: { last: null, streak: 4, done: true } });
+const gateCase = (name, mod) => {
+  const p = mkPlayer('phap_su', 20, { rank: 'A', side: { done: ['p1-1', 'p1-2', 'p1-3', 'p7-1'], active: {} }, diligence: met(), advancement: { unlocked: {} } });
+  p.quest.step = stepOf('c2q12') + 1;
+  mod(p);
+  out.gate.push({ name, player: p, lines: G.sideGateLines(p, G.sideById('bm-1')),
+    available: ['bm-1', 'bm-2'].filter((id) => G.sideAvailable(p, id)),
+    unlocked: G.hiddenNpcUnlocked(p), here: G.npcHere(p, 'lang', 'npc_an'), elsewhere: G.npcHere(p, 'rung', 'npc_an') });
+};
+gateCase('đủ điều kiện', () => {});
+gateCase('cấp 19', (p) => { p.level = 19; });
+gateCase('hạng B', (p) => { p.rank = 'B'; });
+gateCase('chưa có hạng', (p) => { delete p.rank; });
+gateCase('chưa xong chương 2', (p) => { p.quest.step = stepOf('c2q12'); });
+gateCase('thiếu phụ tuyến', (p) => { p.side.done = ['p1-1']; });
+gateCase('chưa đủ chuỗi', (p) => { p.diligence = { day: { last: null, streak: 29, done: false } }; });
+gateCase('xong bm-1', (p) => { p.side.done.push('bm-1'); });
+gateCase('đang làm bm-2', (p) => { p.side.done.push('bm-1'); p.side.active['bm-2'] = { progress: {} }; });
+gateCase('đã mở', (p) => { p.advancement.unlocked.npc_an = true; });
+
+// ---- Chuỗi chăm chỉ: qua nửa đêm giờ Việt Nam, qua tuần và qua năm
+const stamps = ['2026-03-01T16:59:00Z', '2026-03-01T17:01:00Z', '2026-12-31T05:00:00Z', '2027-01-03T16:59:00Z', '2027-01-03T17:01:00Z', '2027-01-11T05:00:00Z', '2024-12-30T05:00:00Z', '2021-01-01T05:00:00Z'].map((s) => Date.parse(s));
+for (const kind of ['day', 'week']) {
+  const span = kind === 'day' ? 86400000 : 7 * 86400000;
+  for (const now of stamps) {
+    for (const back of [0, 1, 2]) {
+      const p = { diligence: {} };
+      const rec = G.streakRecord(p, kind, now - back * span);
+      if (!rec) throw new Error('không ghi được chuỗi');
+      p.diligence[kind].streak = 3;
+      out.streak.push({ kind, now, player: p, key: kind === 'day' ? G.dailyDate(now) : G.weekKey(now), expected: G.streakState(p, kind, now) });
+    }
+  }
 }
 
 fs.writeFileSync(__dirname + '/../../.skill_cases.json', JSON.stringify(out));

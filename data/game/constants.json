@@ -34,6 +34,7 @@
       "c10q7": 25,
       "c10q8": 25
     },
+    "DILIGENCE": {"days": 30, "weeks": 4},
     "DAILY_GOLD_KILLS": 14,
     "WEEKLY_GOLD_KILLS": {"kills": 60, "bosses": 90}
   }

@@ -39,7 +39,7 @@ func _initialize() -> void:
 		var p2: Dictionary = c["player"]
 		var got: Array = []
 		for sq in data.SIDE_QUESTS:
-			if typeof(sq) == TYPE_DICTIONARY and not str(sq.get("skill", "")).is_empty() and data.side_available(p2, sq):
+			if typeof(sq) == TYPE_DICTIONARY and (sq.has("skill") or sq.has("teaches")) and data.side_available(p2, sq):
 				got.append(str(sq["id"]))
 		got.sort()
 		var want2: Array = []
@@ -62,5 +62,27 @@ func _initialize() -> void:
 		var wr: Dictionary = data.weekly_reward(int(c["level"]), str(c["map"]))
 		for part in ["kills", "bosses"]:
 			for k in ["exp", "gold", "stones", "ngoc"]: _check("tuần " + part + " " + tag + k, int(wr[part][k]), int(c["weekly"][part][k]))
+	for c in cases["gate"]:
+		var p3: Dictionary = c["player"]
+		var tag3 := "giới thiệu: " + str(c["name"]) + " "
+		var lines: Array = data.side_gate_lines(p3, data.quest_by_id("bm-1"))
+		_check(tag3 + "số dòng", lines.size(), (c["lines"] as Array).size())
+		for i in range(mini(lines.size(), (c["lines"] as Array).size())):
+			_check(tag3 + "dòng %d" % i, "%s|%s" % [lines[i][0], lines[i][1]], "%s|%s" % [c["lines"][i][0], c["lines"][i][1]])
+		var av: Array = []
+		for sid in ["bm-1", "bm-2"]:
+			if data.side_available(p3, data.quest_by_id(sid)): av.append(sid)
+		_check(tag3 + "nhận được", av, c["available"])
+		_check(tag3 + "đã mở", data.hidden_npc_unlocked(p3), c["unlocked"])
+		_check(tag3 + "hiện ở Tân Đô", data.npc_here(p3, "lang", "npc_an"), c["here"])
+		_check(tag3 + "hiện ở rừng", data.npc_here(p3, "rung", "npc_an"), c["elsewhere"])
+	for c in cases["streak"]:
+		var kind := str(c["kind"])
+		var now := int(c["now"])
+		var tag4 := "chuỗi %s %d " % [kind, now]
+		_check(tag4 + "khóa", data.week_key(now) if kind == "week" else data.daily_date(now), c["key"])
+		var s: Dictionary = data.streak_state(c["player"], kind, now)
+		var e: Dictionary = c["expected"]
+		_check(tag4 + "trạng thái", [s["streak"], s["need"], s["done"], s["counted"]], [int(e["streak"]), int(e["need"]), e["done"], e["counted"]])
 	print("skill_rules_check: ", total - bad, "/", total, " khớp", "" if bad == 0 else " — CÓ %d LỆCH" % bad)
 	quit(1 if bad > 0 else 0)

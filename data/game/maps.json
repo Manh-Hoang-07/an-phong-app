@@ -27,7 +27,8 @@
         "T": "tram",
         "C": "cho",
         "J": "tran_bao",
-        "W": "su_pho"
+        "W": "su_pho",
+        "Q": "npc_an"
       },
       "gate": ">",
       "portals": {

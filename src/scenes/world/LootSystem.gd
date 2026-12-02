@@ -198,17 +198,6 @@ func _nearest_npc() -> String:
 	var npcs: Dictionary = _meta.get("npcs", {})
 	return str(npcs[npcs.keys()[0]]) if not npcs.is_empty() else ""
 
-func _sync_hidden_npc() -> void:
-	if _entities == null: return
-	var want: bool = str(Game.player.get("map", "")) == "lang" and bool(Game.player.get("hiddenNpcActive", false))
-	var has: bool = _entities.has_npc("npc_an")
-	if want and not has:
-		var x := clampf(_player.position.x + 100.0, 60.0, float(_cols) * TILE - 60.0)
-		var gy := _ground_y(x, _player.position.y)
-		_entities.spawn_npc("npc_an", Vector2(x, gy))
-	elif not want and has:
-		_entities.remove_npc("npc_an")
-
 ## Đổi khu: gỡ đồ rơi của khu cũ khỏi màn hình, dựng lại đồ đã rơi ở khu mới (mỗi khu một thế giới riêng).
 func _apply_loot_channel(ch: int) -> void:
 	for lid in _loots.keys():

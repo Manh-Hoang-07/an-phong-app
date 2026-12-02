@@ -194,7 +194,8 @@ func _rebuild_options() -> void:
 	var pl: Dictionary = Game.player
 	var id := npc_id
 	var map_id := str(pl.get("map", ""))
-	if id == "npc_an":
+	# Đang đi gặp theo lời giới thiệu thì chưa mở: chỉ trò chuyện như NPC thường
+	if id == "npc_an" and Data.hidden_npc_unlocked(pl):
 		_hidden_npc_options(pl)
 		_opt("Rời đi", "", false, close_dialog)
 		return
@@ -252,6 +253,7 @@ func _rebuild_options() -> void:
 			else: _opt("Phụ tuyến: %s (đang làm)" % str(sq.get("name", sid)), "quest", false, func(): _panel("quest"))
 		elif Data.side_available(pl, sq):
 			var skid := str(sq.get("skill", ""))
+			if sq.has("teaches"): trials += 1   # khảo hạch tuyệt kỹ cũng là chiêu đang mời học
 			if skid.is_empty():
 				_opt("Nhận phụ tuyến: %s" % str(sq.get("name", sid)), "quest", false, func(): Net.action("side_accept", {"id": sid}))
 			else:

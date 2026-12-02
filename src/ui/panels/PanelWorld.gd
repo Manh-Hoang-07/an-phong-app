@@ -26,6 +26,7 @@ func _map_info(box: VBoxContainer, id: String) -> void:
 		if not nm in mobs: mobs.append(nm)
 	var npcs: Array = []
 	for k in (m.get("npcs", {}) as Dictionary).keys():
+		if str(m["npcs"][k]) == Data.HIDDEN_NPC and not Data.hidden_npc_visible(p()): continue
 		var nn := W.npc_name(str(m["npcs"][k]))
 		if not nn in npcs: npcs.append(nn)
 	var near: Array = []

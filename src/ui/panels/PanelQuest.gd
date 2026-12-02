@@ -241,6 +241,21 @@ func _reward_text(exp: int, gold: int, stones: int, stone_name: String = "đá c
 	var t := "%s kinh nghiệm, %s xu, %d %s" % [W.fmt_num(exp), W.fmt_num(gold), stones, stone_name]
 	return t + (", %d Linh Ngọc" % ngoc if ngoc > 0 else "")
 
+## Chuỗi chăm chỉ liên tiếp (G.DILIGENCE): ẩn đi khi đã mở Người Gác Màn.
+func _streak_card(pl: Dictionary) -> Control:
+	var box := _vb(4)
+	box.add_child(T.label("🔥 Chuỗi chăm chỉ (lỡ một kỳ là đếm lại)", T.FS_S, T.C_GOLD, true))
+	for r in [["day", "ngày", "hôm nay chưa nhận thưởng thêm"], ["week", "tuần", "tuần này chưa nhận đủ 2 thưởng"]]:
+		var s := Data.streak_state(pl, str(r[0]))
+		var done := bool(s["done"])
+		var need := int(s["need"])
+		var text := "%s %d/%d %s liên tiếp" % ["Đạt ·" if done else "•", need if done else int(s["streak"]), need, str(r[1])]
+		if not done: text += " · " + ("đã tính kỳ này" if bool(s["counted"]) else str(r[2]))
+		var l := T.label(text, T.FS_S, T.C_GREEN if done else T.C_TEXT)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(l)
+	return W.card_row(box)
+
 func build_daily() -> Control:
 	var vb := _vb()
 	var pl := p()
@@ -292,6 +307,7 @@ func build_daily() -> Control:
 	else:
 		bonus_box.add_child(W.action_button("Nhận thưởng thêm", func(): act("daily_bonus", {}), not all))
 	vb.add_child(W.card_row(bonus_box))
+	if not Data.hidden_npc_unlocked(pl): vb.add_child(_streak_card(pl))
 	# Nhiệm vụ tuần
 	var weekly_v: Variant = pl.get("weeklyByMap", {})
 	var w: Dictionary = (weekly_v as Dictionary).get(here, {}) if typeof(weekly_v) == TYPE_DICTIONARY else {}

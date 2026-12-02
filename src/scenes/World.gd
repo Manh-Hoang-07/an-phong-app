@@ -350,5 +350,4 @@ func _refresh_hud() -> void:
 		usable.append(not sk2.is_empty() and Game.mp >= int(sk2.get("mp", 0)))
 	_hud_node.set_skill_styles(colors, usable)
 	_hud_node.set_form_state(int(p.get("awakenTier", 0)), maxi(1, Data.awaken_tier_of(p.get("formChoice", ""))), Game.form_active)
-	loot._sync_hidden_npc()
 	potions._update_potions()

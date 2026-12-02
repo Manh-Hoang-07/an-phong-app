@@ -4,7 +4,7 @@
       "name": "Người Gác Màn",
       "role": "hidden",
       "color": 11824127,
-      "greet": "Ta chỉ xuất hiện khi cậu gọi đúng mật hiệu."
+      "greet": "Ta chỉ để người bền chí nhìn thấy mình."
     },
     "he_thong": {
       "name": "Hệ thống",
@@ -270,7 +270,7 @@
       "color": 3811925,
       "greet": "Cậu cũng nghe thấy giọng nói của Hệ thống, phải không? Nó không chọn ngẫu nhiên đâu. Nếu cậu biết mật mã, ta sẽ chỉ cho cậu một con đường khác.",
       "appear": {
-        "lang": [["q0", "c3q10"], ["c5q1", "c10q8"]],
+        "lang": [["q0", "c3q10"], ["c5q1", 9999]],
         "tan_do_3": [["c3q11", "c4q1"]],
         "vac_da": [["c4q1", "c4q2"]],
         "cong_khai_hoan": [["c4q1", "c4q2"]],

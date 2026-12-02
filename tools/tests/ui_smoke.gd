@@ -1,6 +1,6 @@
 extends SceneTree
 ## Chụp ảnh giao diện để duyệt, không cần server.
-##   godot --path . --script res://tools/tests/ui_smoke.gd -- <login|boot|hud|bag|menu|char|skills> [out.png] [WxH]
+##   godot --path . --script res://tools/tests/ui_smoke.gd -- <login|boot|hud|bag|menu|char|skills|npcan|npcanmeet|npclk|gacman|gacmanlocked|...> [out.png] [WxH]  (weekly: SMOKE_SCROLL=330)
 ## (chạy có cửa sổ, KHÔNG dùng --headless vì cần render)
 
 var _what := "hud"
@@ -144,7 +144,7 @@ func _process(_d: float) -> bool:
 		w.net._on_event({"t": "loot", "loot": {"lid": "L1", "map": "lang", "x": px + 30, "y": py + 30, "inst": {"id": "binh_mau_nho", "q": 0}}})
 		w.net._on_event({"t": "msg", "text": "Nhận 120 xu", "color": "#ffd54f"})
 		w.net._on_event({"t": "levelup", "level": 19})
-	if _frames == 20 and _what in ["bag", "menu", "char", "skills", "bagsel", "shop", "equip", "smith", "map", "npc", "config", "storage", "school", "daily", "teleport", "quest", "social", "khu", "trade", "skillsel", "npcq", "npcs", "gate", "code", "mount", "companion", "shadows", "kynguyen", "companionown", "form", "npcan", "confirm", "hint", "bagcmp", "equipsel", "petgear", "npcsp", "smithsock", "socketed", "skillcap", "weekly"]:
+	if _frames == 20 and _what in ["bag", "menu", "char", "skills", "bagsel", "shop", "equip", "smith", "map", "npc", "config", "storage", "school", "daily", "teleport", "quest", "social", "khu", "trade", "skillsel", "npcq", "npcs", "gate", "code", "mount", "companion", "shadows", "kynguyen", "companionown", "form", "npcan", "npcanmeet", "npclk", "confirm", "hint", "bagcmp", "equipsel", "petgear", "npcsp", "smithsock", "socketed", "skillcap", "weekly"]:
 		var w := current_scene
 		if w and w.has_node("MobileHUD"):
 			_hud = w.get_node("MobileHUD").get_child(0)
@@ -187,8 +187,24 @@ func _process(_d: float) -> bool:
 				root.get_node("Game").player["formChoice"] = "awaken1"
 				_hud.open_panel("form")
 			elif _what == "npcan":
-				root.get_node("Game").player["advancement"] = {"done": {}, "quest": null}
+				root.get_node("Game").player["advancement"] = {"done": {}, "quest": null, "unlocked": {"npc_an": true}}
 				_hud.open_dialog("npc_an")
+			elif _what == "npcanmeet":
+				# Đang đi gặp theo lời giới thiệu (bm-2): chỉ trò chuyện, chưa có thử thách
+				root.get_node("Game").player["side"] = {"done": ["bm-1"], "active": {"bm-2": {"progress": {}}}}
+				_hud.open_dialog("npc_an")
+			elif _what == "npclk":
+				# Lữ khách: chưa đủ điều kiện thì không có gì; SMOKE_READY=1 đủ điều kiện thì hiện nhiệm vụ để nhận
+				var gl = root.get_node("Game").player
+				gl["level"] = 22
+				gl["rank"] = "A"
+				gl["side"] = {"done": ["p1-3"], "active": {}}
+				gl["diligence"] = {"day": {"last": null, "streak": 12, "done": false}, "week": {"last": null, "streak": 4, "done": true}}
+				if not OS.get_environment("SMOKE_READY").is_empty():
+					gl["quest"] = {"step": 60, "state": "none", "progress": {}}
+					gl["side"] = {"done": ["p1-1", "p1-2", "p1-3", "p7-1"], "active": {}}
+					gl["diligence"]["day"] = {"last": null, "streak": 30, "done": true}
+				_hud.open_dialog("lu_khach")
 			elif _what == "confirm":
 				_hud.confirm("Vứt vật phẩm?", "Bạn sắp vứt Cung gỗ sồi. Không thể lấy lại.", "Vứt", Callable(), true)
 				_hud.toast("Không đủ xu", "error")
@@ -207,7 +223,7 @@ func _process(_d: float) -> bool:
 			elif _what == "npcsp":
 				# Sư phụ kỹ năng: nhiệm vụ học kỹ năng theo class + cấp, kèm học phí
 				root.get_node("Game").player["level"] = 30
-				root.get_node("Game").player["quest"] = {"step": 9, "state": "none", "progress": {}}
+				root.get_node("Game").player["quest"] = {"step": (9 if OS.get_environment("SMOKE_STEP").is_empty() else int(OS.get_environment("SMOKE_STEP"))), "state": "none", "progress": {}}
 				_hud.open_dialog("su_pho")
 			elif _what == "smithsock" or _what == "socketed":
 				# Tab Khảm kỹ năng ở Thợ rèn: mũ phẩm chất Tốt + sách kỹ năng class khác trong túi
@@ -225,6 +241,8 @@ func _process(_d: float) -> bool:
 				# Bảng nhiệm vụ ngày + tuần: thưởng xu theo vàng một quái, Linh Ngọc theo làng
 				var gw = root.get_node("Game").player
 				gw["level"] = 60
+				var today: String = root.get_node("Data").daily_date(int(Time.get_unix_time_from_system() * 1000.0))
+				gw["diligence"] = {"day": {"last": today, "streak": 12, "done": false}, "week": {"last": null, "streak": 4, "done": true}}
 				gw["dailyByMap"] = {"lang": {"date": "2026-12-01", "list": [{"type": "kill", "target": "bong_do", "need": 5, "have": 5, "claimed": false}, {"type": "boss", "target": "thach_quy", "need": 1, "have": 0, "claimed": false}, {"type": "collect", "target": "da_cuong_hoa", "need": 3, "have": 0, "claimed": false}], "bonus": false}}
 				gw["weeklyByMap"] = {"lang": {"week": "2026-W49", "kills": 200, "bosses": 3, "claimedKills": false, "claimedBosses": false}}
 				_hud.open_panel("daily")
@@ -235,11 +253,22 @@ func _process(_d: float) -> bool:
 	if _frames == 50 and _what == "equipsel":
 		root.get_node("Game").player["equip"] = {"weapon": {"id": OS.get_environment("SMOKE_EQUIP") if not OS.get_environment("SMOKE_EQUIP").is_empty() else "cung_go", "plus": 3}}
 		_hud.open_panel("equip"); _hud._panels._select("equip", "weapon")
+	if _frames == 20 and _what in ["gacman", "gacmanlocked"]:
+		# Người Gác Màn trên bản đồ: chỉ hiện khi đã mở; đứng cạnh để chụp
+		if _what == "gacman": root.get_node("Game").player["advancement"] = {"unlocked": {"npc_an": true}}
+		current_scene._refresh_hud()
+		for n in current_scene._entities.npcs:
+			if n["id"] == "npc_an":
+				current_scene.get_node("Player").position = (n["pos"] as Vector2) + Vector2(-70, -40)
+				print("npc_an pos ", n["pos"], " visible ", (n["node"] as Node2D).visible)
+	if _frames == 100 and _what == "weekly" and not OS.get_environment("SMOKE_SCROLL").is_empty():
+		for sc in _hud.find_children("*", "ScrollContainer", true, false):
+			(sc as ScrollContainer).scroll_vertical = int(OS.get_environment("SMOKE_SCROLL"))
 	if _frames == 50 and _what == "petworld":
 		var pet_id := "ky_lan" if OS.get_environment("SMOKE_PET").is_empty() else OS.get_environment("SMOKE_PET")
 		root.get_node("Game").player["mounts"] = {"owned": [pet_id], "summoned": [pet_id], "skill": "bite", "skills": {pet_id: "bite"}}
 		current_scene.pets._sync_pet()
-	if _frames == (260 if _what == "combat" else (170 if _what == "khu" else (25 if _what == "fx" else (20 + int(OS.get_environment("SMOKE_FRAME")) if _what in ["skillfx", "buffs"] else (120 if (_what.begins_with("npc") or _what in ["smithsock", "socketed", "skillcap", "weekly"]) else 60))))):
+	if _frames == (260 if _what == "combat" else (170 if _what == "khu" else (25 if _what == "fx" else (20 + int(OS.get_environment("SMOKE_FRAME")) if _what in ["skillfx", "buffs"] else (120 if (_what.begins_with("npc") or _what in ["smithsock", "socketed", "skillcap", "weekly", "gacman", "gacmanlocked"]) else 60))))):
 		var img := root.get_texture().get_image()
 		img.save_png(_out)
 		print("saved ", _out, " ", img.get_size())

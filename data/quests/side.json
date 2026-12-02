@@ -1,78 +1,15 @@
 {
   "SIDE": [
     {
-      "id": "p1-1",
-      "name": "Kỷ vật thứ nhất",
-      "npc": "vy",
-      "req": ["c2q6"],
-      "obj": {"collect": {"the_bai_minh": 3}},
-      "start": [
-        "Vy: Ba năm trước, đội Bình Minh của tôi bị Hắc Nguyệt xóa sổ. Tôi là người duy nhất sống sót.",
-        "Vy: Minh, Đoạn, Khăn... mỗi người còn một kỷ vật nằm lại trong các cổng. Tôi chưa từng đủ can đảm đi tìm.",
-        "Vy: Giúp tôi mang thẻ bài của Minh về. Nó rơi trong Rừng Sương, chắc bọn Yêu Tinh nhặt được."
-      ],
-      "end": [
-        "Vy: ...Thẻ bài của Minh. Cậu ấy vẫn luôn đi đầu, đúng là đồ ngốc.",
-        "Vy: Cảm ơn. Tôi sẽ giữ nó cẩn thận."
-      ],
-      "reward": {"exp": 328, "gold": 750, "items": [["binh_mau_vua", 3]]},
-      "choices": null,
-      "skill": null,
-      "fee": 0,
-      "minLevel": 0
-    },
-    {
-      "id": "p1-2",
-      "name": "Kỷ vật thứ hai",
-      "npc": "vy",
-      "req": ["p1-1"],
-      "obj": {"collect": {"doan_kiem_ga": 2}},
-      "start": [
-        "Vy: Đoạn từng nói thanh kiếm của cậu ấy sẽ không bao giờ gãy. Rồi cậu ấy gãy trước thanh kiếm.",
-        "Vy: Nửa lưỡi kiếm còn nằm trong Hang Pha Lê. Bọn Bộ Xương canh giữ nó.",
-        "Vy: Mang về đây, tôi muốn tự tay lau sạch băng trên đó."
-      ],
-      "end": [
-        "Vy: Đoạn... cậu vẫn cứng đầu như ngày nào.",
-        "Vy: Tôi sẽ rèn lại nó thành một con dao nhỏ. Để không quên."
-      ],
-      "reward": {"exp": 426, "gold": 900, "items": [["da_cuong_hoa", 3]]},
-      "choices": null,
-      "skill": null,
-      "fee": 0,
-      "minLevel": 0
-    },
-    {
-      "id": "p1-3",
-      "name": "Kỷ vật thứ ba",
-      "npc": "vy",
-      "req": ["p1-2"],
-      "obj": {"collect": {"khan_binh_minh": 3}},
-      "start": [
-        "Vy: Khăn là người cuối cùng che cho tôi khi cổng sập. Chiếc khăn của cô ấy rơi lại Đầm Lầy Mục.",
-        "Vy: Nước ở đó nhiễm đỏ, quái vật canh khắp nơi. Nhưng tôi cần nó về.",
-        "Vy: Tìm ba chiếc khăn đỏ sẫm. Chúng dễ lẫn trong bùn lắm, cẩn thận."
-      ],
-      "end": [
-        "Vy: Khăn... Cô ấy luôn nói chiếc khăn này che được mọi thứ, trừ cái chết.",
-        "Vy: Còn một người nữa. Lam Sương. Cô ấy vẫn còn sống."
-      ],
-      "reward": {"exp": 593, "gold": 1125, "items": [["binh_mau_lon", 3]]},
-      "choices": null,
-      "skill": null,
-      "fee": 0,
-      "minLevel": 0
-    },
-    {
       "id": "p1-4",
       "name": "Người thứ tư",
       "npc": "vy",
-      "req": ["p1-3", "c3q8"],
+      "req": ["c3q8"],
       "obj": {"visit": ["vy"]},
       "start": [
         "Vy: Sau chuyện ở Kho bạc, tôi đã gặp lại Lam Sương. Cô ấy không còn là kẻ thù.",
         "Vy: Cô ấy nói đội Bình Minh chưa từng chết. Chỉ là chúng tôi đã quên cách sống cùng nhau.",
-        "Vy: Đây là mảnh cuối. Từ hôm nay, huy hiệu Bình Minh thuộc về cậu. Đừng để nó rơi vào tay Hắc Nguyệt."
+        "Vy: Đây là huy hiệu của đội. Từ hôm nay, nó thuộc về cậu. Đừng để nó rơi vào tay Hắc Nguyệt."
       ],
       "end": [
         "Vy: Đội Bình Minh không còn ai. Nhưng ít nhất, chúng tôi đã có người nhớ đến họ.",
@@ -80,7 +17,6 @@
       ],
       "reward": {"exp": 1142, "gold": 1725, "items": [["huy_hieu_binh_minh", 1]], "perk": "binh_minh"},
       "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
@@ -101,7 +37,6 @@
       ],
       "reward": {"exp": 240, "gold": 600, "shopDiscount": 0.1},
       "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
@@ -121,7 +56,6 @@
       ],
       "reward": {"exp": 535, "gold": 1050, "items": [["da_cuong_hoa_trung", 2]], "shopDiscount": 0.2},
       "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
@@ -138,7 +72,6 @@
       "end": ["Bảo: Đây rồi! Từ hôm nay cậu được thêm 10 ô túi. Đừng nhồi nhét quá, hỏng hết đồ đấy."],
       "reward": {"exp": 328, "gold": 750, "bagPlus": 1},
       "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
@@ -155,7 +88,6 @@
       "end": ["Bảo: Xong! Thêm 10 ô nữa. Cậu mà làm hỏng kho là tôi bắt đền đấy."],
       "reward": {"exp": 426, "gold": 900, "bagPlus": 1},
       "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
@@ -174,28 +106,6 @@
       ],
       "reward": {"exp": 535, "gold": 1050, "bagPlus": 1},
       "choices": null,
-      "skill": null,
-      "fee": 0,
-      "minLevel": 0
-    },
-    {
-      "id": "p5-1",
-      "name": "Thảo dược đỏ",
-      "npc": "ba_thuoc",
-      "req": ["c2q2"],
-      "obj": {"collect": {"thao_duoc_do": 5}},
-      "start": [
-        "Lan: Em trai tôi bị nước đỏ nhiễm vào người. Thuốc thường không chữa được.",
-        "Lan: Chỉ có thảo dược đỏ mọc trong Đầm Lầy Mục mới giữ được mạng cho nó. Tìm giúp tôi năm nhánh.",
-        "Lan: Cẩn thận, Ếch Độc canh mấy bụi cỏ đó."
-      ],
-      "end": [
-        "Lan: Đủ rồi... Cảm ơn cậu. Tôi sẽ bào chế ngay.",
-        "Lan: Nếu cậu tìm thêm độc tố đặc, tôi có thể làm thuốc mạnh hơn."
-      ],
-      "reward": {"exp": 328, "gold": 750, "items": [["binh_mau_vua", 5]]},
-      "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
@@ -203,10 +113,10 @@
       "id": "p5-2",
       "name": "Thuốc chữa nhiễm đỏ",
       "npc": "ba_thuoc",
-      "req": ["p5-1"],
+      "req": ["c2q2"],
       "obj": {"collect": {"doc_to_dac": 3}},
       "start": [
-        "Lan: Thuốc đã đỡ, nhưng em tôi vẫn sốt. Tôi cần độc tố đặc từ Nhện Cống Ngầm để trung hòa nước đỏ.",
+        "Lan: Em trai tôi bị nước đỏ nhiễm vào người, thuốc thường không chữa được. Tôi cần độc tố đặc từ Nhện Cống Ngầm để trung hòa nó.",
         "Lan: Ba lọ là đủ. Cậu vào Thành Phố Chìm giúp tôi nhé."
       ],
       "end": [
@@ -215,41 +125,6 @@
       ],
       "reward": {"exp": 479, "gold": 975, "items": [["thuoc_nhiem_do", 5]], "unlockShop": "thuoc_nhiem_do"},
       "choices": null,
-      "skill": null,
-      "fee": 0,
-      "minLevel": 0
-    },
-    {
-      "id": "p6-1",
-      "name": "Lưỡi rèn thử lửa",
-      "npc": "tho_ren",
-      "req": ["c3q10"],
-      "obj": {"kill": {"nguoi_tuyet": 15}},
-      "start": [
-        "Thợ chế tác Thiết: Lò Rèn Cổ nung được rồi, nhưng tôi chưa biết thép nó rèn ra bền cỡ nào.",
-        "Thợ chế tác Thiết: Hạ 15 Người Tuyết quanh lò, để tôi thử độ bền của đồ rèn qua vết cắt của cậu."
-      ],
-      "end": ["Thợ chế tác Thiết: Hay lắm. Thép này vừa dai vừa sắc. Cầm lấy ít đá cường hóa."],
-      "reward": {"exp": 952, "gold": 1438, "items": [["da_cuong_hoa_cao", 3]]},
-      "choices": null,
-      "skill": null,
-      "fee": 0,
-      "minLevel": 0
-    },
-    {
-      "id": "p6-2",
-      "name": "Than cho lò",
-      "npc": "tho_ren",
-      "req": ["p6-1"],
-      "obj": {"kill": {"yeu_tinh_bang": 20}},
-      "start": [
-        "Thợ chế tác Thiết: Lò muốn nóng đều thì cần than trộn tinh thể băng, thứ Yêu Tinh Băng hay giấu.",
-        "Thợ chế tác Thiết: Hạ 20 con Yêu Tinh Băng rồi quay lại."
-      ],
-      "end": ["Thợ chế tác Thiết: Than này cháy xanh. Lần đầu tôi thấy lửa mát."],
-      "reward": {"exp": 1526, "gold": 2400, "items": [["da_cuong_hoa_cao", 4]]},
-      "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
@@ -257,7 +132,7 @@
       "id": "p6-3",
       "name": "Khuôn rèn cổ",
       "npc": "tho_ren",
-      "req": ["p6-2"],
+      "req": ["c3q10"],
       "obj": {"kill": {"dai_thach_nhan": 6}},
       "start": [
         "Thợ chế tác Thiết: Khuôn rèn cổ của tổ tiên tôi bị Quỷ Búa Băng chiếm làm ổ trên đỉnh núi.",
@@ -268,24 +143,6 @@
       ],
       "reward": {"exp": 2308, "gold": 6500, "title": "Học Trò Thợ Rèn", "items": [["sach_tiem_nang", 1]]},
       "choices": null,
-      "skill": null,
-      "fee": 0,
-      "minLevel": 0
-    },
-    {
-      "id": "p7-1",
-      "name": "Truy nã: kẻ trốn",
-      "npc": "lao_su",
-      "req": ["c2q12"],
-      "obj": {"kill": {"linh_giao_hn": 10}},
-      "start": [
-        "Hội trưởng Khải: Bảng truy nã có tên mấy tên lính Hắc Nguyệt trốn khỏi Làng Chài. Hiệp Hội treo thưởng.",
-        "Hội trưởng Khải: Hạ 10 Lính Giáo Hắc Nguyệt. Mang chứng cứ về cho tôi, tôi thanh toán."
-      ],
-      "end": ["Hội trưởng Khải: Đúng danh sách rồi. Tiền thưởng đây. Cậu làm việc gọn."],
-      "reward": {"exp": 817, "gold": 1600, "items": [["binh_mau_lon", 5]]},
-      "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
@@ -293,7 +150,7 @@
       "id": "p7-2",
       "name": "Truy nã: kẻ cầm đầu",
       "npc": "lao_su",
-      "req": ["p7-1", "c3q7"],
+      "req": ["c3q7"],
       "obj": {"kill": {"sat_thu_bong_toi": 10}},
       "start": [
         "Hội trưởng Khải: Sau chuyện kho bạc, tôi muốn dọn nốt tàn dư của Hắc Nguyệt quanh Tân Đô.",
@@ -302,7 +159,6 @@
       "end": ["Hội trưởng Khải: Bảng truy nã sạch rồi. Cậu xứng đáng với danh hiệu này."],
       "reward": {"exp": 1526, "gold": 2400, "title": "Thợ Săn Truy Nã", "items": [["binh_mau_dac", 5]]},
       "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
@@ -321,35 +177,17 @@
       ],
       "reward": {"exp": 2035, "gold": 6000, "items": [["sach_tiem_nang", 1], ["da_cuong_hoa_cao", 3]]},
       "choices": null,
-      "skill": null,
-      "fee": 0,
-      "minLevel": 0
-    },
-    {
-      "id": "p8-1",
-      "name": "Nhật ký người Số 3 (1)",
-      "npc": "lu_khach",
-      "req": ["c4q5"],
-      "obj": {"kill": {"linh_hon_ky_uc": 15}},
-      "start": [
-        "Lữ khách: Ta từng viết nhật ký khi còn trong Hệ thống. Nhiều trang rơi trong Thư Viện, hóa thành Linh Hồn Ký Ức.",
-        "Lữ khách: Hạ 15 con để ta lấy lại những gì còn sót."
-      ],
-      "end": ["Lữ khách: Những dòng chữ... Ta không nhớ mình từng sợ hãi đến vậy."],
-      "reward": {"exp": 1854, "gold": 3325, "items": [["da_cuong_hoa_than_thoai", 3]]},
-      "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
     {
       "id": "p8-2",
-      "name": "Nhật ký người Số 3 (2)",
+      "name": "Nhật ký người Số 3 (1)",
       "npc": "lu_khach",
-      "req": ["p8-1", "c4q8"],
+      "req": ["c4q8"],
       "obj": {"kill": {"thu_thu_vo_dien": 4}},
       "start": [
-        "Lữ khách: Trang cuối của nhật ký nằm trong tay Thủ Thư Vô Diện ở Đỉnh Tháp. Hắn đọc từng chữ rồi xóa nó.",
+        "Lữ khách: Ta từng viết nhật ký khi còn trong Hệ thống. Trang cuối của nó nằm trong tay Thủ Thư Vô Diện ở Đỉnh Tháp. Hắn đọc từng chữ rồi xóa nó.",
         "Lữ khách: Hạ 4 tên Thủ Thư. Ta muốn đọc trang đó trước khi quên."
       ],
       "end": [
@@ -357,13 +195,12 @@
       ],
       "reward": {"exp": 3879, "gold": 14200, "title": "Người Đọc Ký Ức", "items": [["sach_tiem_nang", 2]]},
       "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
     {
       "id": "p8-3",
-      "name": "Nhật ký người Số 3 (3)",
+      "name": "Nhật ký người Số 3 (2)",
       "npc": "lu_khach",
       "req": ["p8-2"],
       "obj": {"collect": {"nhat_ky_nguoi_choi": 8}},
@@ -376,35 +213,17 @@
       ],
       "reward": {"exp": 2224, "gold": 3990, "items": [["sach_tiem_nang", 1], ["da_cuong_hoa_than_thoai", 2]]},
       "choices": null,
-      "skill": null,
-      "fee": 0,
-      "minLevel": 0
-    },
-    {
-      "id": "p9-1",
-      "name": "Lam Sương ở lại (1)",
-      "npc": "lam_suong",
-      "req": ["c5q9"],
-      "obj": {"kill": {"quai_hu_khong": 25}},
-      "start": [
-        "Lam Sương: Tôi muốn ở lại thật sự. Nhưng trước đó tôi cần làm một việc: dọn những thứ Hắc Nguyệt để lại ở Cổng SS.",
-        "Lam Sương: Hạ 25 Quái Hư Không giúp tôi."
-      ],
-      "end": ["Lam Sương: Cảm ơn. Lần đầu tôi thấy mình làm điều gì đó không vì ai ra lệnh."],
-      "reward": {"exp": 2885, "gold": 8800, "items": [["da_cuong_hoa_than_thoai", 3]]},
-      "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
     {
       "id": "p9-2",
-      "name": "Lam Sương ở lại (2)",
+      "name": "Lam Sương ở lại",
       "npc": "lam_suong",
-      "req": ["p9-1"],
+      "req": ["c5q9"],
       "obj": {"kill": {"ky_si_hu_khong": 10}},
       "start": [
-        "Lam Sương: Còn lũ Kỵ Sĩ Hư Không từng là thợ săn Hắc Nguyệt, bạn cũ của tôi.",
+        "Lam Sương: Tôi muốn ở lại thật sự. Nhưng lũ Kỵ Sĩ Hư Không từng là thợ săn Hắc Nguyệt, bạn cũ của tôi.",
         "Lam Sương: Hạ 10 tên. Tôi không dám tự tay làm."
       ],
       "end": ["Lam Sương: ...Xong rồi. Tôi sẽ ở lại Tân Đô, thật sự ở lại. Cảm ơn, đồng đội."],
@@ -415,41 +234,6 @@
         "items": [["da_cuong_hoa_than_thoai", 4]]
       },
       "choices": null,
-      "skill": null,
-      "fee": 0,
-      "minLevel": 0
-    },
-    {
-      "id": "p10-1",
-      "name": "Mài lại lưỡi kiếm",
-      "npc": "tho_ren",
-      "req": ["c6q8"],
-      "obj": {"kill": {"soi_lua_khoi": 20}},
-      "start": [
-        "Thợ chế tác Thiết: Lưỡi kiếm cũ của cậu cùn rồi. Tôi mài lại bằng bụi Mảnh Khôi, nhưng cần thử trên Sói Lửa Khôi.",
-        "Thợ chế tác Thiết: Hạ 20 con."
-      ],
-      "end": ["Thợ chế tác Thiết: Lưỡi bén như mới. Tôi ghi lại công thức này vào sổ rèn."],
-      "reward": {"exp": 3980, "gold": 16000, "items": [["loi_tinh_van", 2]]},
-      "choices": null,
-      "skill": null,
-      "fee": 0,
-      "minLevel": 0
-    },
-    {
-      "id": "p11-1",
-      "name": "Nước long mạch",
-      "npc": "ba_thuoc",
-      "req": ["c7q8"],
-      "obj": {"kill": {"linh_thuy_mach": 20}},
-      "start": [
-        "Lan: Nước ở Vùng Long Mạch có thể chữa nhiễm đỏ tận gốc, nhưng bị Linh Thủy Mạch giữ.",
-        "Lan: Hạ 20 con để tôi lấy nước ngọc về bào chế."
-      ],
-      "end": ["Lan: Thuốc này sẽ cứu được nhiều người. Cầm lấy phần của cậu."],
-      "reward": {"exp": 5216, "gold": 23500, "items": [["binh_mau_than_thoai", 5], ["binh_nl_than_thoai", 5]]},
-      "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
@@ -473,7 +257,6 @@
         "items": [["da_cuong_hoa_than_thoai", 3]]
       },
       "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
@@ -495,7 +278,6 @@
         "items": [["da_cuong_hoa_than_thoai", 5]]
       },
       "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
@@ -517,58 +299,93 @@
         "items": [["da_cuong_hoa_than_thoai", 5], ["loi_tinh_van", 3]]
       },
       "choices": null,
-      "skill": null,
       "fee": 0,
       "minLevel": 0
     },
     {
       "id": "ut-1",
       "name": "Khảo hạch Tuyệt Kỹ I",
-      "npc": "lao_su",
+      "npc": "su_pho",
       "req": ["c3q10"],
       "obj": {"kill": {"yeu_tinh_bang": 20, "dai_thach_nhan": 8}},
       "start": [
-        "Hội trưởng Khải: Có những tuyệt kỹ không thuộc riêng class nào, ai đủ sức cũng học được. Hiệp Hội giữ vài cuốn.",
-        "Hội trưởng Khải: Chứng minh cậu đủ sức: hạ 20 Yêu Tinh Băng và 8 Quỷ Búa Băng."
+        "Sư phụ kỹ năng: Có những tuyệt kỹ không thuộc riêng class nào, ai đủ sức cũng học được. Ta còn giữ vài cuốn.",
+        "Sư phụ kỹ năng: Chứng minh cậu đủ sức: hạ 20 Yêu Tinh Băng và 8 Quỷ Búa Băng."
       ],
-      "end": ["Hội trưởng Khải: Đạt. Cuốn này dạy Thiên Địa Chấn Động. Đọc trong Túi đồ."],
+      "end": ["Sư phụ kỹ năng: Đạt. Cuốn này dạy Thiên Địa Chấn Động. Đọc trong Túi đồ."],
       "reward": {"exp": 2308, "gold": 6500, "items": [["sach_tk_ulChung1", 1]]},
       "choices": null,
-      "skill": null,
+      "teaches": "ulChung1",
       "fee": 0,
       "minLevel": 1
     },
     {
       "id": "ut-2",
       "name": "Khảo hạch Tuyệt Kỹ II",
-      "npc": "lao_su",
+      "npc": "su_pho",
       "req": ["ut-1", "c5q5"],
       "obj": {"kill": {"thu_thu_vo_dien": 10}},
       "start": [
-        "Hội trưởng Khải: Khảo hạch thứ hai khó hơn. Thú Thủ Vô Diện lang thang ở nơi Hệ thống từng giấu dữ liệu.",
-        "Hội trưởng Khải: Hạ 10 con. Xong việc, tôi trao Ý Chí Bất Diệt."
+        "Sư phụ kỹ năng: Khảo hạch thứ hai khó hơn. Thú Thủ Vô Diện lang thang ở nơi Hệ thống từng giấu dữ liệu.",
+        "Sư phụ kỹ năng: Hạ 10 con. Xong việc, ta trao Ý Chí Bất Diệt."
       ],
-      "end": ["Hội trưởng Khải: Ý chí cậu đã được chứng minh. Cầm lấy."],
+      "end": ["Sư phụ kỹ năng: Ý chí cậu đã được chứng minh. Cầm lấy."],
       "reward": {"exp": 3174, "gold": 6400, "items": [["sach_tk_ulChung2", 1]]},
       "choices": null,
-      "skill": null,
+      "teaches": "ulChung2",
       "fee": 0,
       "minLevel": 1
     },
     {
       "id": "ut-3",
       "name": "Khảo hạch Tuyệt Kỹ III",
-      "npc": "lao_su",
+      "npc": "su_pho",
       "req": ["ut-2", "c6q8"],
       "obj": {"kill": {"ky_si_hu_khong": 10, "ma_than_trang_tron": 3}},
       "start": [
-        "Hội trưởng Khải: Khảo hạch cuối. Kỵ Sĩ Hư Không và Ma Thần Trắng Trơn xé toạc không gian mỗi khi xuất hiện.",
-        "Hội trưởng Khải: Hạ 10 Kỵ Sĩ Hư Không và 3 Ma Thần Trắng Trơn rồi tôi trao Hư Không Tuyệt Trảm."
+        "Sư phụ kỹ năng: Khảo hạch cuối. Kỵ Sĩ Hư Không và Ma Thần Trắng Trơn xé toạc không gian mỗi khi xuất hiện.",
+        "Sư phụ kỹ năng: Hạ 10 Kỵ Sĩ Hư Không và 3 Ma Thần Trắng Trơn rồi ta trao Hư Không Tuyệt Trảm."
       ],
-      "end": ["Hội trưởng Khải: Cậu đủ tư cách. Hư Không Tuyệt Trảm là của cậu."],
+      "end": ["Sư phụ kỹ năng: Cậu đủ tư cách. Hư Không Tuyệt Trảm là của cậu."],
       "reward": {"exp": 5455, "gold": 22000, "items": [["sach_tk_ulChung3", 1]]},
       "choices": null,
-      "skill": null,
+      "teaches": "ulChung3",
+      "fee": 0,
+      "minLevel": 1
+    },
+    {
+      "id": "bm-1",
+      "name": "Tiếng thì thầm sau màn",
+      "npc": "lu_khach",
+      "req": ["c2q12"],
+      "obj": {"kill": {"thach_quy": 15, "thuy_xa_vuong": 15}},
+      "start": [
+        "Lữ khách: Một tháng không bỏ ngày nào. Người kiên trì như cậu hiếm lắm.",
+        "Lữ khách: Có một người đứng sau tấm màn của Hệ thống. Ấn thức tỉnh, con đường chức nghiệp thứ hai, đều qua tay người đó.",
+        "Lữ khách: Nhưng ta không giới thiệu suông. Hạ 15 Thạch Vương và 15 Thủy Xà Vương rồi quay lại."
+      ],
+      "end": ["Lữ khách: Đủ rồi. Ta sẽ gửi lời. Phần còn lại cậu tự đi."],
+      "reward": {"exp": 1303, "gold": 4500},
+      "choices": null,
+      "gate": {"level": 20, "rank": "A", "diligence": true},
+      "secret": true,
+      "fee": 0,
+      "minLevel": 1
+    },
+    {
+      "id": "bm-2",
+      "name": "Lời giới thiệu",
+      "npc": "lu_khach",
+      "req": ["bm-1"],
+      "obj": {"visit": ["npc_an"]},
+      "start": [
+        "Lữ khách: Người Gác Màn đã đồng ý gặp. Hãy nhìn lên bục cao ở Khu Hiệp Hội, Tân Đô I.",
+        "Lữ khách: Nói chuyện với người đó, rồi quay lại cho ta biết cậu còn nguyên vẹn."
+      ],
+      "end": ["Lữ khách: Cậu đã được nhìn thấy. Từ nay người đó luôn đứng đó chờ cậu."],
+      "reward": {"exp": 782, "title": "Người Thấy Sau Màn", "unlockHidden": true},
+      "choices": null,
+      "secret": true,
       "fee": 0,
       "minLevel": 1
     },
