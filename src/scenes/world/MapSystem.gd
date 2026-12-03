@@ -171,6 +171,7 @@ func _load_player_map(arrive: String) -> void:
 		_cam.position = _cam.global_position
 		_cam.make_current()
 		_cam.reset_smoothing()
+	w._boss_fx.map_width = float(_cols) * TILE
 	_changing = false
 	_dead = false
 	_invuln_until = Time.get_ticks_msec() + 1200
@@ -183,6 +184,7 @@ func _load_player_map(arrive: String) -> void:
 
 func _clear_world() -> void:
 	if _assist != null: _assist.clear()
+	w._boss_fx.clear()
 	for u in _mobs.keys():
 		var n: Node = _mobs[u]
 		if is_instance_valid(n): n.queue_free()

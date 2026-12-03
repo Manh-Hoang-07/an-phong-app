@@ -685,7 +685,7 @@ func _dash(distance: float) -> void:
 	var steps := int(distance / 16.0)
 	for i in range(steps):
 		var nx := _player.position.x + float(_facing) * 16.0
-		if not _walkable(nx, _player.position.y + 28.0) or nx < 20.0 or nx > float(_cols) * TILE - 20.0: break
+		if w.motor._body_blocked(nx, _player.position.y, float(_facing)) or nx < 20.0 or nx > float(_cols) * TILE - 20.0: break
 		_player.position.x = nx
 	_fxs.dash_trail(from + Vector2(0, 8), _player.position + Vector2(0, 8))
 	_invuln_until = Time.get_ticks_msec() + 250

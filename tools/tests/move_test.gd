@@ -70,9 +70,89 @@ func _process(delta: float) -> bool:
 		_check("camera bám mượt (trễ ổn định < v/10)", _cam_lag < want * 0.1, "lag=%.2fpx (lý thuyết v/14=%.1f)" % [_cam_lag, want / 14.0])
 	if _frames == 180:
 		_deterministic()
+		_collision()
+		_falling()
 		print("move_test xong, fail=", _fails)
 		quit(1 if _fails > 0 else 0)
 	return false
+
+## Va chạm thân: dựng một lưới nhỏ (sàn hàng 10, tường cột 12, trần ô cột 4-6 hàng 6).
+func _collision() -> void:
+	var grid: Array = []
+	for r in range(14):
+		var row: Array = []
+		for c in range(20): row.append("#" if r >= 10 or (c == 12 and r >= 5) or (r == 6 and c >= 4 and c <= 6) else ".")
+		grid.append(row)
+	_w._grid = grid; _w._cols = 20; _w._rows = 14
+	_w.map._bake_collision_cache()
+	_w._move_dir = Vector2.ZERO
+	_w._vy = 0.0; _w._knock_until = 0; _w._slow_until = 0
+	_w._player.position = Vector2(300.0, 290.0)
+	_w._move_dir = Vector2(1, 0)
+	for i in range(120): _w.motor._move_step(1.0 / 60.0)
+	var edge: float = _w._player.position.x + 9.0
+	_check("đi vào tường: cạnh thân dừng ở mép tường (không lún nửa người)", edge <= 384.01 and edge > 379.0, "cạnh=%.1f tường=384" % edge)
+	_w._move_dir = Vector2.ZERO
+	for dt in [1.0 / 30.0, 1.0 / 60.0, 1.0 / 144.0]:
+		_w._player.position = Vector2(176.0, 290.0); _w._vy = 0.0
+		for i in range(10): _w.motor._move_step(dt)
+		_w._jump_req = true
+		var top := 1e9
+		for i in range(int(1.5 / dt)):
+			_w.motor._move_step(dt)
+			top = minf(top, _w._player.position.y - 16.0)
+		_check("nhảy dưới khối đất thì cụng đầu, không xuyên (dt=%.4f)" % dt, top >= 223.9 and absf(_w._player.position.y - 290.0) < 1.5, "đỉnh đầu=%.1f đáy khối=224, y cuối=%.1f" % [top, _w._player.position.y])
+	# Đứng sát mép bục: một phần thân còn trên bục thì không rơi
+	_w._player.position = Vector2(4 * 32.0 - 5.0, 6 * 32.0 - 30.0); _w._vy = 0.0
+	for i in range(30): _w.motor._move_step(1.0 / 60.0)
+	_check("thân còn chạm mép bục thì vẫn đứng được", absf(_w._player.position.y - 162.0) < 0.5, "y=%.1f" % _w._player.position.y)
+
+## Rơi từ cao: lưới có bục đất cao (hàng 10), hai bục gỗ (hàng 30, 40), sàn hàng 50.
+func _falling() -> void:
+	var grid: Array = []
+	for r in range(60):
+		var row: Array = []
+		for c in range(40): row.append("#" if r >= 50 or (r == 10 and c < 12) else ("=" if (r == 30 or r == 40) and c >= 20 and c < 30 else "."))
+		grid.append(row)
+	_w._grid = grid; _w._cols = 40; _w._rows = 60
+	_w.map._bake_collision_cache()
+	_w._vy = 0.0; _w._jump_req = false
+	_w._player.position = Vector2(370.0, 290.0)
+	_w._move_dir = Vector2(1, 0)
+	var prev := 290.0
+	var worst := 0.0
+	var top_v := 0.0
+	for i in range(180):
+		_w.motor._move_step(1.0 / 60.0)
+		worst = maxf(worst, _w._player.position.y - prev)
+		prev = _w._player.position.y
+		top_v = maxf(top_v, _w._vy)
+		if i == 20: _w._move_dir = Vector2.ZERO
+	_check("bước khỏi mép cao: rơi dần, không nhảy cóc", worst <= 1100.0 / 60.0 + 0.1 and absf(_w._player.position.y - 1570.0) < 0.5, "bước lớn nhất=%.1fpx y=%.1f" % [worst, _w._player.position.y])
+	_check("tốc độ rơi có trần", top_v <= 1100.0, "v=%.0f" % top_v)
+	var through := 0
+	for k in range(40):
+		_w._player.position = Vector2(780.0, 100.0 + k * 3.0); _w._vy = 0.0
+		for i in range(90): _w.motor._move_step(1.0 / 30.0)
+		if absf(_w._player.position.y - 930.0) > 0.5: through += 1
+	_check("rơi nhanh ở 30 FPS không xuyên bục mỏng", through == 0, "xuyên %d/40" % through)
+	_w._player.position = Vector2(780.0, 960.0 + 20.0 - 30.0); _w._vy = 0.0
+	_w.motor._move_step(1.0 / 60.0)
+	_check("đỉnh nhảy lưng chừng bục: không bị hút lên", _w._player.position.y >= 950.0, "y=%.1f" % _w._player.position.y)
+	_w._player.position = Vector2(780.0, 930.0); _w._vy = 0.0
+	Input.action_press("move_down")
+	_w._jump_req = true
+	_w.motor._move_step(1.0 / 60.0)
+	Input.action_release("move_down")
+	for i in range(90): _w.motor._move_step(1.0 / 60.0)
+	_check("xuống + nhảy trên bục gỗ thì tụt xuống bục dưới", absf(_w._player.position.y - 1250.0) < 0.5, "y=%.1f" % _w._player.position.y)
+	_w._player.position = Vector2(100.0, 290.0); _w._vy = 0.0
+	OS.delay_msec(300)
+	Input.action_press("move_down")
+	_w._jump_req = true
+	for i in range(30): _w.motor._move_step(1.0 / 60.0)
+	Input.action_release("move_down")
+	_check("trên đất đặc thì không tụt", absf(_w._player.position.y - 290.0) < 0.5, "y=%.1f" % _w._player.position.y)
 
 ## Mô phỏng tất định: gọi thẳng _move_step với nhiều bước thời gian khác nhau.
 func _deterministic() -> void:

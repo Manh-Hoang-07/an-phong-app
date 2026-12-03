@@ -5,6 +5,8 @@ extends Node2D
 
 const T := preload("res://src/ui/UITheme.gd")
 const MOB_DIR := "res://assets/mobs"
+const FOLLOW := 14.0          # độ bám vị trí server khi đi
+const LUNGE_FOLLOW := 30.0    # khi lao tới
 
 var mob_def: Dictionary = {}     # MOBS[sheet] của web (fw, fh, cx, fy, s, anims, faceLeft, fakeDeath, fly...)
 var grade: Dictionary = {}
@@ -33,6 +35,7 @@ var _anim: AnimatedSprite2D = null
 var _bar: Control = null
 var _bar_fill: ColorRect = null
 var _name: Label = null
+var _warn: Label = null
 var _tint: Color = Color.WHITE
 var _bar_until := 0
 var _flash_until := 0
@@ -97,7 +100,8 @@ func setup(u: int, id: String, look: String, sprite_override: String = "", as_pe
 	mob_def = mobs[sheet]
 	face_left = bool(mob_def.get("faceLeft", false))
 	fake_death = bool(mob_def.get("fakeDeath", false))
-	fly = bool(def.get("fly", false)) or bool(mob_def.get("fly", false))
+	# Bay hay đi bộ theo LUẬT (def.fly, như server). Vài quái đi bộ mượn bộ hình bay: xem _build.
+	fly = bool(def.get("fly", false))
 	# Màu: def.tint → màu hạng → màu theo kiểu dáng (chỉ khi còn mượn hình chung) — như tintOf của web
 	var tint_v: Variant = def.get("tint", null)
 	if tint_v == null: tint_v = grade.get("tint", null)
@@ -122,7 +126,11 @@ var enraged := false         # cờ phẫn nộ từ server (fl & 4): đòn đá
 func _build() -> void:
 	var def: Dictionary = mob_def
 	_scale = float(def.get("s", 1.0)) * float(grade.get("scale", 1.0))
-	var fy := float(def.get("cy", def.get("fy", 0.0))) if fly else float(def.get("fy", 0.0))
+	var fy := float(def.get("fy", 0.0))
+	if fly: fy = float(def.get("cy", fy))
+	elif bool(def.get("fly", false)):
+		# Hình bay mà quái đi bộ: gốc là ĐÁY khung va chạm (Sprites.fitMob của web); neo ở tâm thì chìm nửa thân vào đất
+		fy = float(def.get("cy", 0.0)) + float(def.get("bh", 0.0)) * 0.5 / maxf(0.01, float(def.get("s", 1.0)))
 	_height = fy * _scale + 6.0
 	# SpriteFrames chỉ đọc nên dùng chung cho mọi con cùng loại (trạng thái phát nằm ở AnimatedSprite2D).
 	var ckey := "%s|%s" % [sheet, pet_look]
@@ -217,7 +225,7 @@ func _process(delta: float) -> void:
 		if _has_target and alive: position = target
 		return
 	if _has_target and alive:
-		var k := 1.0 - exp(-14.0 * delta)
+		var k := 1.0 - exp(-(LUNGE_FOLLOW if state == 2 else FOLLOW) * delta)   # lao tới thì bám sát, kẻo hình tới sau đòn
 		var moving := position.distance_to(target) > 3.0
 		position = position.lerp(target, k)
 		if state == 0 and _hit_until < Time.get_ticks_msec():
@@ -238,11 +246,48 @@ func set_target(p: Vector2, snap: bool = false) -> void:
 
 func set_state(st: int) -> void:
 	if st == state: return
+	var prev := state
 	state = st
 	if st == 2: lunge_hit = false
+	_show_warn(alive and st == 1)
 	if alive and _anim:
-		if st == 1 or st == 2: play("attack")
+		if st == 1: _play_attack(_windup_sec() + _lunge_sec())
+		elif st == 2:
+			if prev != 1: _play_attack(_lunge_sec())   # lỡ gói gồng: vẫn diễn đòn
 		else: play("idle")
+
+## Thời gian gồng / lao của server (mobs.js), tính bằng giây.
+func _windup_sec() -> float:
+	if is_boss: return 0.45 if enraged else 0.6
+	return 0.42 if fly else 0.38
+
+func _lunge_sec() -> float:
+	return 0.32 if bool(Data.monster(mob_id).get("boss", false)) else 0.24
+
+## Hoạt ảnh đánh kéo giãn vừa khít cả đòn (như web), để lúc vung tới nơi trùng lúc lao.
+func _play_attack(sec: float) -> void:
+	if not _sprites.has("attack"): return
+	var sf: SpriteFrames = _sprites["attack"]
+	var natural := float(sf.get_frame_count("attack")) / maxf(1.0, sf.get_animation_speed("attack"))
+	_anim.sprite_frames = sf
+	_anim.stop()
+	_anim.play("attack", natural / maxf(0.05, sec))
+	# Co người lấy đà
+	var tw := create_tween()
+	tw.tween_property(_anim, "scale", Vector2(1.08, 0.88) * _scale, 0.12)
+	tw.tween_property(_anim, "scale", Vector2.ONE * _scale, 0.12)
+
+## Dấu "!" trên đầu quái trong lúc gồng đòn.
+func _show_warn(on: bool) -> void:
+	if on and _warn == null:
+		_warn = T.hud_label("!", 24, Color(1.0, 0.85, 0.15), true)
+		_warn.position = Vector2(-20, -_height - 54.0)
+		_warn.custom_minimum_size = Vector2(40, 0)
+		_warn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_warn.z_index = 30
+		add_child(_warn)
+		if is_boss: Audio.play("warn")
+	if _warn: _warn.visible = on
 
 func play(anim: String) -> void:
 	if _anim == null: return
@@ -290,6 +335,7 @@ func revive() -> void:
 	modulate.a = 1.0
 	if _anim: _anim.rotation = 0.0
 	state = 0
+	_show_warn(false)
 	play("idle")
 
 func die() -> void:
@@ -303,6 +349,7 @@ func die() -> void:
 		create_tween().tween_property(_anim, "rotation", side * 1.45, 0.35).set_trans(Tween.TRANS_QUAD)
 	if _bar: _bar.visible = false
 	if _name: _name.visible = false
+	_show_warn(false)
 	var tw := create_tween()
 	tw.tween_interval(1.0)
 	tw.tween_property(self, "modulate:a", 0.0, 0.5)

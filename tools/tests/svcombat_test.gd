@@ -79,6 +79,7 @@ func _process(_d: float) -> bool:
 			root.get_node("Socket").combat = 2   # như hello của server mới
 			_t_intent()
 		60: _t_state()
+		62: _t_boss_fx()
 		90:
 			print("svcombat_test xong, fail=", _fails)
 			root.get_node("Socket").combat = 0
@@ -119,6 +120,56 @@ func _t_intent() -> void:
 
 func void_use(_p: Array) -> void:
 	pass
+
+func _t_boss_fx() -> void:
+	print("--- đòn trùm và hoạt ảnh quái")
+	var bf: Node2D = _w._boss_fx
+	bf.clear()
+	var m := _mob_at(71, 200.0)
+	_msg({"t": "bsh", "u": 71, "l": [{"id": 5, "x": 100, "y": 200, "vx": 430, "vy": 0, "life": 3, "k": "proj_orb", "tint": 0x9b5cff}]})
+	_check("bsh dựng đạn trùm", bf.shots.size() == 1)
+	bf._process(0.1)
+	_check("đạn bay theo vận tốc server", absf((bf.shots[5]["p"] as Vector2).x - 143.0) < 0.5)
+	_msg({"t": "bsx", "l": [5]})
+	_check("bsx gỡ đạn", bf.shots.is_empty())
+	_msg({"t": "bfx", "u": 71, "a": "ice", "sp": [100, 250, 400]})
+	_msg({"t": "bfx", "u": 71, "a": "moon3", "px": 300, "py": 330})
+	_check("bfx dựng vùng cảnh báo (3 băng + 1 nổ)", bf.zones.size() == 4, str(bf.zones.size()))
+	bf.clear()
+	m.enraged = true
+	_w.net._on_mob_packet({"t": "mact", "u": 71, "a": "slam"})
+	_check("giậm đất có vùng cảnh báo", bf.zones.size() == 1)
+	bf.zones[0]["until"] = 0
+	bf._process(0.016)
+	_check("trùm phẫn nộ: nổ xong có hai sóng đá", bf.waves.size() == 2 and bf.zones.is_empty(), str(bf.waves.size()))
+	bf.clear()
+	m.mob_style = "water"
+	_w.net._on_mob_packet({"t": "mact", "u": 71, "a": "special"})
+	_check("nước dâng có vùng cảnh báo toàn sàn", bf.zones.size() == 1 and float(bf.zones[0]["hw"]) * 2.0 >= float(_w._cols) * 32.0 - 1.0)
+	m.die()
+	bf._process(0.016)
+	_check("trùm chết thì huỷ cảnh báo", bf.zones.is_empty())
+	var n := _mob_at(72, 80.0)
+	n.set_state(1)
+	_check("gồng đòn hiện dấu !", n._warn != null and n._warn.visible)
+	if n._anim != null:
+		var sf: SpriteFrames = n._anim.sprite_frames
+		var dur: float = float(sf.get_frame_count("attack")) / sf.get_animation_speed("attack") / n._anim.get_playing_speed()
+		_check("hoạt ảnh đánh dài bằng gồng + lao", absf(dur - (n._windup_sec() + n._lunge_sec())) < 0.02, "%.2f" % dur)
+	n.set_state(2)
+	_check("lao tới thì tắt dấu !", not n._warn.visible)
+	n.set_state(0)
+	# Quái đi bộ mượn hình bay không được chìm vào đất: hộp thân nằm trên mốc chân
+	var sunk: Array = []
+	var uid := 200
+	for id in root.get_node("Data").MONSTERS.keys():
+		var def: Dictionary = root.get_node("Data").MONSTERS[id]
+		if id not in ["bong_do", "tan_du_tinh_van", "tan_du_than_mong"]: continue
+		uid += 1
+		_w.net._spawn_mob({"u": uid, "id": id, "x": 500, "y": 400, "hp": 10, "mh": 10, "al": 1}, false)
+		var q: Node2D = _w._mobs[uid]
+		if q.fly or q.body_rect().end.y > 400.5 or q._anim.offset.y > -float(q.mob_def["cy"]) - 1.0: sunk.append(id)
+	_check("quái đi bộ mượn hình bay đứng trên mặt đất", uid == 203 and sunk.is_empty(), str(sunk))
 
 func _t_state() -> void:
 	print("--- dựng lại trạng thái từ gói server")

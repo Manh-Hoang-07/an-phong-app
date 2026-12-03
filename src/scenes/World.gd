@@ -10,6 +10,7 @@ const LootNode := preload("res://src/world/LootNode.gd")
 const RemotePlayer := preload("res://src/world/RemotePlayer.gd")
 const MapEntities := preload("res://src/world/MapEntities.gd")
 const Fx := preload("res://src/world/Fx.gd")
+const BossFx := preload("res://src/world/BossFx.gd")
 const Weather := preload("res://src/world/Weather.gd")
 const ATTACK_GAP_MS := 340
 const AssistScript := preload("res://src/world/Assist.gd")
@@ -56,6 +57,7 @@ var _entities: Node2D = null
 var _loot_layer: Node2D = null
 var _fade: ColorRect = null
 var _fxs: Node2D = null
+var _boss_fx: Node2D = null       # vùng cảnh báo / đạn / sóng đá của trùm
 var _weather: CanvasLayer = null
 var _mob_script: Script = null
 var _assist: Node = null         # thú đồng hành / linh thú / bóng ma tự đánh quái
@@ -135,6 +137,9 @@ func _ready() -> void:
 	_fxs = Fx.new()
 	_fxs.name = "Fx"
 	_fx.add_child(_fxs)
+	_boss_fx = BossFx.new()
+	_boss_fx.name = "BossFx"
+	_fx.add_child(_boss_fx)
 	var fx_script: Script = load("res://src/world/SkillFx.gd")
 	if fx_script:
 		_skill_fx = fx_script.new()

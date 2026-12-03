@@ -278,8 +278,10 @@ func _on_players(msg: Dictionary) -> void:
 		_on_mob_packet(msg); return
 	if t in ["party", "party_inv", "trade", "trade_inv", "trade_end", "chlist"]:
 		Social.on_message(msg); return
+	if t in ["bsh", "bsx", "bfx"]:
+		_on_boss_packet(msg); return
 	# Chiến đấu do server tính: LifeSystem dựng lại trạng thái / hiệu ứng từ các gói này
-	if t in ["ps", "pb", "php", "pdie", "pheal", "cast_ok", "cast_no", "ast", "aact", "pslow", "bsh", "bsx", "bfx", "form_end", "shoff"]:
+	if t in ["ps", "pb", "php", "pdie", "pheal", "cast_ok", "cast_no", "ast", "aact", "pslow", "form_end", "shoff"]:
 		w.life.on_server_msg(msg); return
 	match t:
 		"room":
@@ -320,6 +322,17 @@ func _on_players(msg: Dictionary) -> void:
 		"sys":
 			if _hud_node: _hud_node.log(str(msg.get("text", "")), Color(0.75, 0.85, 1.0))
 
+## Đạn và vùng nổ của trùm do server mô phỏng; ở đây chỉ vẽ.
+func _on_boss_packet(msg: Dictionary) -> void:
+	match str(msg.get("t", "")):
+		"bsh":
+			w._boss_fx.add_shots(msg.get("l", []))
+			Audio.play("warn", 1.4)
+		"bsx": w._boss_fx.remove_shots(msg.get("l", []))
+		"bfx":
+			w._boss_fx.area(msg, _mobs.get(int(msg.get("u", 0)), null))
+			Audio.play("warn")
+
 func _add_remote(info: Dictionary) -> void:
 	var id := int(info.get("id", 0))
 	if id == 0 or id == Socket.my_id or _players.has(id): return
@@ -331,6 +344,7 @@ func _add_remote(info: Dictionary) -> void:
 
 func _on_mobs(msg: Dictionary) -> void:
 	# Gói đầy đủ khi vào map: dựng lại toàn bộ quái.
+	w._boss_fx.clear()
 	for u in _mobs.keys():
 		var n: Node = _mobs[u]
 		if is_instance_valid(n): n.queue_free()
@@ -433,10 +447,17 @@ func _on_mob_packet(msg: Dictionary) -> void:
 			var dxm := absf(bm.position.x - _player.position.x)
 			match str(msg.get("a", "")):
 				"slam":
+					w._boss_fx.slam(bm)
+					Audio.play("warn")
 					shake(8.0, 0.35)
 					FloatText.spawn(_fx, bm.position + Vector2(0, -90), "Giậm đất!", Color(1.0, 0.6, 0.3), 18)
 					if dxm < 230.0 and absf(bm.position.y - _player.position.y) < 120.0: _hurt_player(bm, 1.5, false)
 				"special":
+					# Đạn (bsh) và vùng nổ (bfx) tới bằng gói riêng; hai kiểu quét sàn thì dựng cảnh báo ở đây
+					if bm.mob_style == "water" or bm.mob_style == "void":
+						w._boss_fx.sweep(bm, bm.mob_style)
+						Audio.play("warn")
+						if _hud_node: _hud_node.banner("Nước dâng! Nhảy lên bục!" if bm.mob_style == "water" else "Tia hư không quét sàn! Nhảy lên!", Color(0.6, 0.85, 1.0))
 					shake(5.0, 0.4)
 					FloatText.spawn(_fx, bm.position + Vector2(0, -90), "Tuyệt chiêu!", Color(1.0, 0.4, 0.8), 18)
 					if dxm < 300.0 and absf(bm.position.y - _player.position.y) < 160.0:

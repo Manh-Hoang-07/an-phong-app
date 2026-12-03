@@ -31,6 +31,8 @@ const SYNTH := {
 	"ui":      [540.0, 540.0, 0.04, "sine", 0.25],
 	"death":   [300.0, 50.0, 0.7, "square", 0.35],
 	"error":   [200.0, 150.0, 0.12, "square", 0.25],
+	"warn":    [740.0, 520.0, 0.18, "square", 0.22],
+	"boom":    [120.0, 40.0, 0.35, "noise", 0.40],
 }
 
 # Nhạc nền: mỗi theme là một hợp âm lặp (MIDI) + nhịp. Tự tổng hợp bằng code.
